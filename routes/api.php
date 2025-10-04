@@ -2,7 +2,8 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ProductController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -19,7 +20,17 @@ Route::middleware(['web', 'auth'])->group(function () {
 
         // Admin routes
         Route::middleware(['role:Admin'])->group(function () {
- 
+          Route::resource('category', CategoryController::class);
+        Route::get('category/status/change/{id}', [CategoryController::class, 'status_change'])->name('category.status_change');
+        
+        
+
+        
+      Route::resource('product', ProductController::class);
+
+Route::get('product/status/change/{id}', [ProductController::class, 'status_change'])
+     ->name('product.status_change');
+
         });
 
         // Employee routes

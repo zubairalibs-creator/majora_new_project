@@ -20,17 +20,28 @@
               <span class="nav-link-text ms-1">Dashboard</span>
           </a>
         </li>
+         
+       
+
+
 
 
       @if(userHasRole('Admin'))
 
-        <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('dashboard') ? 'active bg-dark text-white' : 'text-dark' }}" 
-            href="{{ route('dashboard') }}">
-              <i class="material-symbols-rounded opacity-5">dashboard</i>
-              <span class="nav-link-text ms-1">Admin Check</span>
-          </a>
-        </li>
+          <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('category.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('category.index') }}">
+              <i class="material-symbols-rounded opacity-5">table_view</i>
+              <span class="nav-link-text ms-1">Categories</span>
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('product.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('product.index') }}">
+              <i class="material-symbols-rounded opacity-5">table_view</i>
+              <span class="nav-link-text ms-1">Products</span>
+            </a>
+          </li>
+    
 
       @elseif(userHasRole('User'))
 
