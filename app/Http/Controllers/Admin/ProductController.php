@@ -3,114 +3,196 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Product; // Model ka name Product ho
+use App\Models\Product;
+use App\Models\ProductVariant;
 use App\Models\Category;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
+    // Display list of products
     public function index()
     {
-        $products = Product::with('category')->latest()->get();
+        $products = Product::with(['categories', 'variants'])->get();
         return view('admin-panel.product-manage.index', compact('products'));
     }
 
+    // Show form to create product
     public function create()
     {
-        $categories = Category::where('status', 1)->get();
+        $categories = Category::all();
         return view('admin-panel.product-manage.create', compact('categories'));
     }
 
+    // Store product
     public function store(Request $request)
     {
-        $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'title'       => 'required|string|max:255',
-            'price'       => 'required|numeric',
-            'image'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'description' => 'nullable|string',
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'is_coupon' => 'nullable|boolean',
+            'process' => 'nullable|string',
+            'variety' => 'nullable|string',
+            'length' => 'nullable|string',
+            'width' => 'nullable|string',
+            'height' => 'nullable|string',
+            'text' => 'nullable|string',
+            'categories' => 'nullable|string',
+            'variants_data' => 'nullable|string',
         ]);
 
-        $imageName = null;
+        // Debug request data
+        \Log::info('Store Request Data:', $request->all());
 
-        if ($request->hasFile('image')) {
-            $image = $request->file('image');
-            $destinationPath = public_path('uploads/products');
-            if (!file_exists($destinationPath)) mkdir($destinationPath, 0755, true);
-            $imageName = time().'_'.$image->getClientOriginalName();
-            $image->move($destinationPath, $imageName);
+        // Create product
+        $product = Product::create([
+            'title' => $validated['title'],
+            'price' => $validated['price'],
+            'is_coupon' => $validated['is_coupon'] ?? 0,
+            'process' => $validated['process'],
+            'variety' => $validated['variety'],
+            'length' => $validated['length'],
+            'width' => $validated['width'],
+            'height' => $validated['height'],
+            'description' => $validated['text'],
+        ]);
+
+        // Handle categories
+        $categoryIds = [];
+        if ($request->filled('categories')) {
+            $categoriesInput = $request->input('categories');
+            $categories = [];
+
+            // Try parsing as JSON
+            $categoriesJson = is_string($categoriesInput) ? json_decode($categoriesInput, true) : $categoriesInput;
+            if (is_array($categoriesJson)) {
+                $categories = array_map(fn($cat) => is_array($cat) && isset($cat['value']) ? trim($cat['value']) : trim($cat), $categoriesJson);
+            } else {
+                $categories = array_map('trim', explode(',', $categoriesInput));
+            }
+
+            foreach (array_filter($categories) as $name) {
+                $category = Category::firstOrCreate(['category' => $name]);
+                $categoryIds[] = $category->id;
+            }
         }
+        $product->categories()->sync($categoryIds);
 
-        Product::create([
-            'business_id' => auth()->user()->business_id ?? 1,
-            'category_id' => $request->category_id,
-            'title'       => $request->title,
-            'price'       => $request->price,
-            'description' => $request->description,
-            'status'      => 1, // default active
-            'image'       => $imageName,
-        ]);
+        // Save product variants
+        $variants = json_decode($request->variants_data, true) ?? [];
+        foreach ($variants as $index => $variant) {
+            $imageName = null;
+            if (isset($request->variants[$index]['image']) && $request->file("variants.$index.image")) {
+                $file = $request->file("variants.$index.image");
+                $imageName = $file->store('products/variants', 'public');
+            }
+
+            $product->variants()->create([
+                'type' => $variant['type'],
+                'name' => $variant['name'],
+                'price' => $variant['price'],
+                'inventory' => $variant['inventory'],
+                'image' => $imageName,
+            ]);
+        }
 
         return redirect()->route('product.index')->with('success', 'Product created successfully.');
     }
 
+    // Show form to edit product
     public function edit(Product $product)
     {
-        $categories = Category::where('status', 1)->get();
+        $categories = Category::all();
+        $product->load('variants', 'categories');
         return view('admin-panel.product-manage.edit', compact('product', 'categories'));
     }
 
+    // Update product
     public function update(Request $request, Product $product)
     {
-        $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'title'       => 'required|string|max:255',
-            'price'       => 'required|numeric',
-            'image'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'description' => 'nullable|string',
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'is_coupon' => 'nullable|boolean',
+            'process' => 'nullable|string',
+            'variety' => 'nullable|string',
+            'length' => 'nullable|string',
+            'width' => 'nullable|string',
+            'height' => 'nullable|string',
+            'text' => 'nullable|string',
+            'categories' => 'nullable|string',
+            'variants_data' => 'nullable|string',
         ]);
 
-        $imageName = $product->image;
+        // Debug request data
+        \Log::info('Update Request Data:', $request->all());
 
-        if ($request->hasFile('image')) {
-            if ($imageName && file_exists(public_path('uploads/products/'.$imageName))) {
-                unlink(public_path('uploads/products/'.$imageName));
-            }
-            $image = $request->file('image');
-            $imageName = time().'_'.$image->getClientOriginalName();
-            $image->move(public_path('uploads/products'), $imageName);
-        }
-
+        // Update product
         $product->update([
-            'category_id' => $request->category_id,
-            'title'       => $request->title,
-            'price'       => $request->price,
-            'description' => $request->description,
-            'image'       => $imageName,
+            'title' => $validated['title'],
+            'price' => $validated['price'],
+            'is_coupon' => $validated['is_coupon'] ?? 0,
+            'process' => $validated['process'],
+            'variety' => $validated['variety'],
+            'length' => $validated['length'],
+            'width' => $validated['width'],
+            'height' => $validated['height'],
+            'description' => $validated['text'],
         ]);
+
+        // Handle categories
+        $categoryIds = [];
+        if ($request->filled('categories')) {
+            $categoriesInput = $request->input('categories');
+            $categories = [];
+
+            // Try parsing as JSON
+            $categoriesJson = is_string($categoriesInput) ? json_decode($categoriesInput, true) : $categoriesInput;
+            if (is_array($categoriesJson)) {
+                $categories = array_map(fn($cat) => is_array($cat) && isset($cat['value']) ? trim($cat['value']) : trim($cat), $categoriesJson);
+            } else {
+                $categories = array_map('trim', explode(',', $categoriesInput));
+            }
+
+            foreach (array_filter($categories) as $name) {
+                $category = Category::firstOrCreate(['category' => $name]);
+                $categoryIds[] = $category->id;
+            }
+        }
+        $product->categories()->sync($categoryIds);
+
+        // Update variants
+        $product->variants()->delete(); // Clear existing variants
+        $variants = json_decode($request->variants_data, true) ?? [];
+        foreach ($variants as $index => $variant) {
+            $imageName = null;
+            if (isset($request->variants[$index]['image']) && $request->file("variants.$index.image")) {
+                $file = $request->file("variants.$index.image");
+                $imageName = $file->store('products/variants', 'public');
+            }
+
+            $product->variants()->create([
+                'type' => $variant['type'],
+                'name' => $variant['name'],
+                'price' => $variant['price'],
+                'inventory' => $variant['inventory'],
+                'image' => $imageName,
+            ]);
+        }
 
         return redirect()->route('product.index')->with('success', 'Product updated successfully.');
     }
 
+    // Delete product
     public function destroy(Product $product)
     {
-        if ($product->image && file_exists(public_path('uploads/products/'.$product->image))) {
-            unlink(public_path('uploads/products/'.$product->image));
+        foreach ($product->variants as $variant) {
+            if ($variant->image) {
+                Storage::disk('public')->delete($variant->image);
+            }
         }
-
         $product->delete();
         return redirect()->route('product.index')->with('success', 'Product deleted successfully.');
-    }
-
-    /**
-     * Status change (toggle) similar to CategoryController
-     */
-    public function status_change($id)
-    {
-        $product = Product::findOrFail($id);
-        $product->status = $product->status === 1 ? 0 : 1;
-        $product->save();
-
-        return redirect()->route('product.index')->with('success', 'Product status updated successfully!');
     }
 }

@@ -4,6 +4,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\OrderController;
+
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -19,22 +23,36 @@ use App\Http\Controllers\Admin\ProductController;
 Route::middleware(['web', 'auth'])->group(function () {
 
         // Admin routes
-        Route::middleware(['role:Admin'])->group(function () {
-          Route::resource('category', CategoryController::class);
-        Route::get('category/status/change/{id}', [CategoryController::class, 'status_change'])->name('category.status_change');
-        
-        
+        Route::middleware(['role:Admin'])->prefix('admin')->as('admin.')->group(function () {
+      
+             Route::resource('category', CategoryController::class);
+             Route::get('admin.category/status/change/{id}', [CategoryController::class, 'status_change'])
+             ->name('category.status_change');
+
+
+
+              Route::resource('customers', CustomerController::class);
+              Route::get('customers/{customer}/orders', [CustomerController::class, 'orders'])
+              ->name('customers.orders');
+
 
         
-      Route::resource('product', ProductController::class);
+              Route::resource('product', ProductController::class);
+              Route::get('admin.product/status/change/{id}', [ProductController::class, 'status_change'])
+              ->name('product.status_change');
 
-Route::get('product/status/change/{id}', [ProductController::class, 'status_change'])
-     ->name('product.status_change');
+      
+
+              Route::resource('orders', OrderController::class);
+              Route::put('admin.orders/{id}/status-change', [OrderController::class, 'status_change'])
+             ->name('orders.status_change');
+
+
 
         });
 
         // Employee routes
-        Route::middleware(['role:User'])->group(function () {
+        Route::middleware(['role:User'])->prefix('user')->as('user.')->group(function () {
             
         });
 

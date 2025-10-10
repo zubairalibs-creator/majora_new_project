@@ -43,7 +43,7 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        $role = Role::where('name', 'Admin')->first();
+        $role = Role::where('name', 'User')->first();
         if ($role) {
             $user->roles()->attach($role->id);
         }

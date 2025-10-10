@@ -12,15 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
-             $table->id();
-            $table->unsignedBigInteger('category_id')->nullable();  
-            $table->unsignedBigInteger('business_id');   
-            $table->string('title');                      
-            $table->text('description')->nullable();   // ✅ description column
-            $table->decimal('price', 10, 2);   
-            $table->string('image')->nullable();    // Image column added                 
-            $table->boolean('status')->default(1);  // 1 = active, 0 = inactive
-            $table->softDeletes();
+            $table->id();
+            $table->string('title');
+            $table->decimal('price', 10, 2)->default(0); // ✅ Added price column
+            $table->boolean('is_coupon')->default(false);
+            $table->string('process')->nullable(); // e.g., material
+            $table->string('variety')->nullable(); // e.g., brand
+            $table->string('length')->nullable();
+            $table->string('width')->nullable();
+            $table->string('height')->nullable();
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }

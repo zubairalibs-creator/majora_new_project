@@ -10,6 +10,7 @@ class Category extends Model
 {
     use HasFactory, SoftDeletes;
 
+    // Mass assignable fields
     protected $fillable = [
         'business_id',
         'parent_id',
@@ -18,12 +19,31 @@ class Category extends Model
         'status',
     ];
 
+    /**
+     * Parent category relationship
+     */
     public function parent()
     {
         return $this->belongsTo(Category::class, 'parent_id');
     }
 
-    // Default business_id agar null ho
+    /**
+     * Products Many-to-Many relationship
+     */
+public function products() {
+    return $this->belongsToMany(Product::class);
+}
+
+
+
+
+
+
+
+
+    /**
+     * Set default business_id if null
+     */
     protected static function booted()
     {
         static::creating(function ($category) {

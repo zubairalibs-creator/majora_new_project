@@ -4,23 +4,33 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
-    use HasFactory, SoftDeletes;
-       protected $fillable = [
-        'category_id',
-        'business_id',
+    use HasFactory;
+
+    protected $fillable = [
         'title',
-        'description',
-        'image',
         'price',
-        'status',
+        'is_coupon',
+        'process',
+        'variety',
+        'length',
+        'width',
+        'height',
+        'description',
     ];
 
-    public function category()
-    {
-        return $this->belongsTo(Category::class, 'category_id');
-    }
+public function categories() {
+    return $this->belongsToMany(Category::class);
+}
+
+
+
+public function variants()
+{
+    return $this->hasMany(ProductVariant::class);
+}
+
+
 }

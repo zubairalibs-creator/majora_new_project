@@ -2,12 +2,10 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-// use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
@@ -44,11 +42,27 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
+    /**
+     * Relations
+     */
+
+    // User has one detail
+    public function detail()
+    {
+        return $this->hasOne(UserDetail::class, 'user_id');
+    }
+
+    // User has many roles (assuming you are using a roles table)
     public function roles()
     {
         return $this->belongsToMany(Role::class);
     }
 
+    /**
+     * Helper functions
+     */
+
+    // Check if user has a specific role
     public function hasRole($roleName)
     {
         return $this->roles()->where('name', $roleName)->exists();

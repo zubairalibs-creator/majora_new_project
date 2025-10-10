@@ -1,123 +1,88 @@
 <x-app-layout>
-    <div class="col-12">
-        <div class="card my-4">
-            <!-- Card Header -->
-            <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
-                <div class="bg-gradient-dark shadow-dark border-radius-lg pt-4 pb-3">
-                    <h6 class="text-white text-capitalize ps-3">Products List</h6>
-                </div>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" 
+          rel="stylesheet" 
+          integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" 
+          crossorigin="anonymous">
+
+    <main class="container my-5">
+         <div class="card-header bg-dark text-white py-3">
+                <h6 class="mb-0">Products List</h6>
             </div>
-
-            <!-- Add New Product Button -->
-            <div class="d-flex justify-content-end p-3">
-                <a href="{{ route('product.create') }}" class="btn btn-dark">Add New Product</a>
-            </div>
-
-            <div class="card-body px-0 pb-2">
-                <div class="table-responsive p-0">
-
-                    <!-- Success Message -->
-                    @if (session('success'))
-                        <div class="p-3">
-                            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                                {{ session('success') }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                        </div>
-                    @endif
-
-                    <!-- Products Table -->
-                    <table class="table align-items-center mb-0 table-hover">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Category</th>
-                                <th>Title</th>
-                                <th>Price</th>
-                                <th>Image</th>
-                                <th>Description</th>
-                                <th class="text-center">Status</th>
-                                <th class="text-center">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($products as $product)
-                                <tr>
-                                    <td>{{ $product->id }}</td>
-                                    <td>{{ $product->category?->category ?? 'N/A' }}</td>
-                                    <td>{{ $product->title }}</td>
-                                    <td>{{ $product->price }}</td>
-
-                                    <!-- Product Image -->
-                                    <td>
-                                        @if($product->image)
-                                            <img src="{{ asset('uploads/products/' . $product->image) }}" 
-                                                 alt="Product Image" 
-                                                 class="img-thumbnail" 
-                                                 style="width:60px; height:60px; object-fit:cover;">
-                                        @else
-                                            <span class="text-muted">No Image</span>
-                                        @endif
-                                    </td>
-
-                                    <!-- Description -->
-                                    <td>{{ $product->description ?? '-' }}</td>
-
-                                    <!-- Status -->
-                                    <td class="text-center">
-                                        @if($product->status)
-                                            <span class="badge bg-success">Active</span>
-                                        @else
-                                            <span class="badge bg-secondary">Inactive</span>
-                                        @endif
-                                    </td>
-
-
-                                    
-
-                                    <!-- Actions -->
-                                    <td class="text-center">
-                                        <div class="d-flex justify-content-center">
-                                            
-                                            <!-- Edit -->
-                                            <a href="{{ route('product.edit', $product->id) }}" class="btn btn-sm btn-primary">
-                                                Edit
-                                            </a>
-
-                                            <!-- Delete -->
-                                            <form action="{{ route('product.destroy', $product->id) }}" method="POST" 
-                                                  onsubmit="return confirm('Are you sure you want to delete this product?')">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger">Drop</button>
-                                            </form>
-
-                                            <!-- Toggle Status -->
-                                            @if($product->status)
-                                                <a href="{{ route('product.status_change', $product->id) }}"
-                                                   onclick="return confirm('Are you sure you want to deactivate this product?')"
-                                                   class="btn btn-sm btn-warning">
-                                                    Deactivate
-                                                </a>
-                                            @else
-                                                <a href="{{ route('product.status_change', $product->id) }}"
-                                                   onclick="return confirm('Are you sure you want to activate this product?')"
-                                                   class="btn btn-sm btn-success">
-                                                    Activate
-                                                </a>
-                                            @endif
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-
-                </div>
-            </div>
+        <!-- Header -->
+        <div class="d-flex justify-content-end align-items-center mb-4 mt-3">
+           
+            <a href="{{ route('admin.product.create') }}" class="btn btn-success">Add New Product</a>
         </div>
-    </div>
+
+        <!-- Success Message -->
+        @if (session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+
+        <!-- Products Table -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle text-center">
+                <thead class="table-white text-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Categories</th>
+                        <th>Variants</th>
+                        <th>Material</th>
+                        <th>Brand</th>
+                        <th>Dimensions (L×W×H)</th>
+                        <th>Coupon</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($products as $product)
+                        <tr>
+                            <td>{{ $product->id }}</td>
+                            <td>{{ $product->title }}</td>
+                                <td>
+                                    @foreach($product->categories as $category)
+                                        <span class="badge bg-primary">{{ $category->category }}</span>
+                                    @endforeach
+                                </td>
+
+                            <td>
+                                @foreach($product->variants->unique('id') as $variant)
+                                    <div class="mb-1">
+                                        <strong>{{ $variant->type }}:</strong> {{ $variant->name }}
+                                        @if($variant->unit) ({{ $variant->unit }}) @endif
+                                        - ${{ number_format($variant->price, 2) }}
+                                        - Stock: {{ $variant->inventory }}
+                                    </div>
+                                @endforeach
+                            </td>
+                            <td>{{ $product->process }}</td>
+                            <td>{{ $product->variety }}</td>
+                            <td>{{ $product->length }} × {{ $product->width }} × {{ $product->height }}</td>
+                            <td>{{ $product->is_coupon ? 'Yes' : 'No' }}</td>
+                            <td>
+                                <a href="{{ route('admin.product.edit', $product->id) }}" class="btn btn-primary btn-sm mb-3">Edit</a>
+                                <form action="{{ route('admin.product.destroy', $product->id) }}" method="POST" style="display:inline-block;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="9">No products found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </main>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" 
+            crossorigin="anonymous"></script>
 </x-app-layout>
+ 
