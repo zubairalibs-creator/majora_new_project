@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+// lenguage translation
+use App\Helpers\TranslationHelper;
+use Illuminate\Support\Facades\App;
+
 class Category extends Model
 {
     use HasFactory, SoftDeletes;
@@ -18,6 +22,12 @@ class Category extends Model
         'image',
         'status',
     ];
+    // language translaiton
+    protected $casts = [
+        'category' => 'array',
+    ];
+
+
 
     /**
      * Parent category relationship
@@ -51,5 +61,37 @@ public function products() {
                 $category->business_id = auth()->user()->business_id ?? 1;
             }
         });
+    }
+
+
+    // language translation mutator
+    protected static function boot()
+    {
+        parent::boot();
+
+        // Translate on create
+        static::creating(function ($model) {
+            if (is_string($model->category)) {
+                $model->category = TranslationHelper::translateToArabic($model->category);
+            }
+        });
+
+        // Translate on update
+        static::updating(function ($model) {
+            if (is_string($model->category)) {
+                $model->category = TranslationHelper::translateToArabic($model->category);
+            }
+        });
+    }
+
+    // Automatically return value based on current locale
+    public function getAttributeValue($key)
+    {
+        $value = parent::getAttributeValue($key);
+        if (is_array($value)) {
+            $locale = App::getLocale();
+            return $value[$locale] ?? $value['en'] ?? null;
+        }
+        return $value;
     }
 }

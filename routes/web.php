@@ -2,6 +2,16 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Redirect;
+
+
+Route::get('/lang/{lang}', function($lang){
+    if(!in_array($lang,['en','ar'])) $lang = 'en';
+    Session::put('locale', $lang);
+    return redirect()->back();
+})->name('lang.switch');
 
 Route::get('/', function () {
     return view('welcome');

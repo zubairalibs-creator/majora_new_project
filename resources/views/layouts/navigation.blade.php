@@ -171,6 +171,13 @@
               <a href="javascript:;" class="nav-link text-body p-0">
                 <i class="material-symbols-rounded fixed-plugin-button-nav">settings</i>
               </a>
+              <a href="{{ route('lang.switch','en') }}" class="nav-link text-body p-2">
+                English
+              </a>
+
+              <a href="{{ route('lang.switch','ar') }}" class="nav-link text-body p-0">
+                العربية
+              </a>
             </li>
             <li class="nav-item dropdown pe-3 d-flex align-items-center">
               <a href="javascript:;" class="nav-link text-body p-0" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">

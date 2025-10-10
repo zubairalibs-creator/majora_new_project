@@ -83,6 +83,7 @@ return [
     |
     */
 
+    // 'locale' => 'en',
     'locale' => 'en',
 
     /*
@@ -96,7 +97,9 @@ return [
     |
     */
 
-    'fallback_locale' => 'en',
+    // 'fallback_locale' => 'en',
+    
+    'fallback_locale' => 'ar',
 
     /*
     |--------------------------------------------------------------------------

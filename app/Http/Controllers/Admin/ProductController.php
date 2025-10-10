@@ -97,7 +97,7 @@ class ProductController extends Controller
             ]);
         }
 
-        return redirect()->route('product.index')->with('success', 'Product created successfully.');
+        return redirect()->route('admin.product.index')->with('success', 'Product created successfully.');
     }
 
     // Show form to edit product
