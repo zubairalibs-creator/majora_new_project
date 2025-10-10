@@ -18,6 +18,9 @@
                 <th>ID</th>
                 <th>Full Name</th>
                 <th>Email</th>
+                <th>Country</th>
+                <th>State</th>
+                <th>City</th>
                 <th>Total (PKR)</th>
                 <th>Status</th>
                 <th>Actions</th>
@@ -37,6 +40,9 @@
                         <td>{{ $order->id }}</td>
                         <td>{{ $order->customer->name ?? 'N/A' }}</td>
                         <td>{{ $order->customer->email ?? 'N/A' }}</td>
+                        <td>{{ $order->country->name ?? '—' }}</td>
+                        <td>{{ $order->state->name ?? '—' }}</td>
+                        <td>{{ $order->city->name ?? '—' }}</td>
                         <td>{{ number_format($displayTotal, 2) }}</td>
                         <td>
                             <span class="badge 

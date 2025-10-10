@@ -13,7 +13,7 @@ class OrderController extends Controller
     // Show all orders
     public function index()
     {
-        $orders = Order::with(['customer.detail', 'items.product'])
+        $orders = Order::with(['customer.detail', 'items.product', 'country', 'state', 'city'])
             ->orderBy('created_at', 'desc')
             ->get();
 
