@@ -6,48 +6,62 @@ use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\Product;
 use App\Models\Order;
-use App\Models\OrderItem;
 use Illuminate\Support\Str;
 
 class OrderSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
-        // Get first user
+        // Ensure at least one user exists
         $user = User::first();
-
         if (!$user) {
-            $this->command->info('No users found! Please create a user first.');
+            $this->command->warn('⚠️ No users found! Please create a user first.');
             return;
         }
 
-        // Get some products
-        $products = Product::take(3)->get();
+        // Ensure at least one product exists
+        $products = Product::all();
         if ($products->isEmpty()) {
-            $this->command->info('No products found! Please create products first.');
+            $this->command->warn('⚠️ No products found! Please seed products first.');
             return;
         }
 
         // Create 2 demo orders
-        for ($i=1; $i<=2; $i++) {
+        for ($i = 1; $i <= 2; $i++) {
             $order = Order::create([
                 'user_id' => $user->id,
                 'order_number' => 'ORD-' . strtoupper(Str::random(6)),
-                'total_amount' => $products->sum('price'),
+                'total_amount' => 0,
                 'status' => 'pending',
             ]);
 
-            // Attach products to order
-            foreach ($products as $product) {
-                OrderItem::create([
-                    'order_id' => $order->id,
+            // 🧩 FIX: if less than 2 products, don't use random() with larger number
+            $productCount = $products->count();
+            $selectCount = min($productCount, rand(1, 3)); // never ask for more than available
+            $selectedProducts = $products->random($selectCount);
+
+            $total = 0;
+
+            foreach ($selectedProducts as $product) {
+                $available = $product->inventory ?? 10; // assume 10 if null
+                $quantity  = rand(1, 3);
+                if ($quantity > $available) {
+                    $quantity = $available;
+                }
+
+                $price = $product->price;
+                $total += $price * $quantity;
+
+                $order->items()->create([
                     'product_id' => $product->id,
-                    'quantity' => rand(1,3),
-                    'price' => $product->price,
+                    'quantity' => $quantity,
+                    'price' => $price,
                 ]);
             }
+
+            $order->update(['total_amount' => $total]);
         }
 
-        $this->command->info('Demo orders created successfully!');
+        $this->command->info('✅ Orders and items seeded successfully!');
     }
 }

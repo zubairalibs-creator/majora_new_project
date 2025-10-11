@@ -5,62 +5,90 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\OrderStatusChanged;
 
 class OrderController extends Controller
 {
-    // Show all orders
+    /**
+     * Display all orders
+     */
     public function index()
     {
-        $orders = Order::with(['customer.detail', 'items.product', 'country', 'state', 'city'])
-            ->orderBy('created_at', 'desc')
-            ->get();
+        // Eager load user (name & email), user_detail (phone, address, city, country), and items with product
+        $orders = Order::with(['user', 'user_detail', 'items.product'])
+                       ->orderBy('created_at', 'desc')
+                       ->get();
 
         return view('admin-panel.orders.index', compact('orders'));
     }
 
-    // Show order details (AJAX)
+    /**
+     * Show order details via AJAX
+     */
     public function show($id)
     {
-        $order = Order::with(['customer.detail', 'items.product'])->find($id);
+        $order = Order::with(['user', 'user_detail', 'items.product'])->find($id);
 
         if (!$order) {
-            return response()->json(['status' => false, 'message' => 'Order not found']);
+            return response()->json([
+                'status' => false,
+                'message' => 'Order not found'
+            ]);
         }
 
-        return response()->json(['status' => true, 'order' => $order]);
+        // Prepare clean JSON for frontend
+        $orderData = [
+            'id' => $order->id,
+            'status' => $order->status,
+            'total_amount' => $order->total_amount,
+            'user' => [
+                'name' => $order->user->name ?? 'N/A',
+                'email' => $order->user->email ?? 'N/A',
+            ],
+            'user_detail' => [
+                'phone' => $order->user_detail->phone ?? 'N/A',
+                'address' => $order->user_detail->address ?? 'N/A',
+                'city' => $order->user_detail->city ?? 'N/A',
+                'country' => $order->user_detail->country ?? 'N/A',
+            ],
+            'items' => $order->items->map(function($item) {
+                return [
+                    'quantity' => $item->quantity,
+                    'price' => $item->price,
+                    'product' => [
+                        'title' => $item->product->title ?? $item->product->name ?? 'N/A'
+                    ]
+                ];
+            }),
+        ];
+
+        return response()->json([
+            'status' => true,
+            'order' => $orderData
+        ]);
     }
 
-    // Update order status
-    public function status_change(Request $request, $id)
+    /**
+     * Toggle order status (approved <-> pending)
+     */
+    public function status_change($id)
     {
-        $request->validate([
-            'status' => 'required|in:pending,processing,completed,cancelled,approved',
-        ]);
+        $order = Order::findOrFail($id);
 
-        $order = Order::with('customer')->findOrFail($id);
-        $oldStatus = $order->status;
-        $order->status = $request->status;
+        // Toggle status
+        $order->status = ($order->status === 'approved') ? 'pending' : 'approved';
         $order->save();
 
-        // ✅ Safe email send — error handle if Gmail limit exceeded
-        try {
-            Mail::to($order->customer->email)
-                ->queue(new OrderStatusChanged($order, $oldStatus));
-        } catch (\Exception $e) {
-            \Log::error('Email sending failed for order #' . $order->id . ': ' . $e->getMessage());
-            // Optional user feedback (you can show this if you want)
-            // return redirect()->back()->with('warning', 'Status updated but email could not be sent.');
-        }
-
-        return redirect()->back()->with('success', 'Status updated successfully!');
+        return redirect()->route('admin.orders.index')
+                         ->with('success', 'Order status updated successfully!');
     }
 
-    // Delete order
+    /**
+     * Delete an order
+     */
     public function destroy(Order $order)
     {
         $order->delete();
-        return redirect()->back()->with('success', 'Order deleted successfully!');
+
+        return redirect()->back()->with('success', '🗑️ Order deleted successfully!');
     }
 }

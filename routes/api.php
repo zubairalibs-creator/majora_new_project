@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\CouponController;
 
 
 /*
@@ -44,10 +45,15 @@ Route::middleware(['web', 'auth'])->group(function () {
       
 
               Route::resource('orders', OrderController::class);
-              Route::put('admin.orders/{id}/status-change', [OrderController::class, 'status_change'])
+              Route::get('admin.orders/{id}/status-change', [OrderController::class, 'status_change'])
              ->name('orders.status_change');
 
 
+              Route::resource('coupons', CouponController::class);
+             Route::get('admin.coupons/{id}/status-change', [CouponController::class, 'status_change'])->name('coupons.status_change');
+
+
+        
 
         });
 

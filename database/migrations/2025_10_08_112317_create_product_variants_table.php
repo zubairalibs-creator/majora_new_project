@@ -19,13 +19,13 @@ return new class extends Migration
                   ->constrained()
                   ->onDelete('cascade');
 
-            // Variant details
-            $table->enum('type', ['Weight', 'Color', 'Size'])->default('Weight'); // Added 'Size' for flexibility
-            $table->string('name');          // e.g., "Red", "1kg", "Large"
-          
-            $table->decimal('price', 10, 2)->default(0); // Default 0 to avoid null issues
-            $table->integer('inventory')->default(0); // Default inventory to 0
-            $table->string('image')->nullable(); // Optional image per variant
+            // Variant details (JSON for multilingual)
+            $table->json('type')->nullable(); // e.g., {"en": "Color", "ar": "اللون"}
+            $table->json('name')->nullable(); // e.g., {"en": "Red", "ar": "أحمر"}
+
+            $table->decimal('price', 10, 2)->default(0);
+            $table->integer('inventory')->default(0);
+            $table->string('image')->nullable();
 
             $table->timestamps();
         });
