@@ -7,6 +7,10 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
+// Language translation support
+use App\Helpers\TranslationHelper;
+use Illuminate\Support\Facades\App;
+
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
@@ -20,6 +24,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
+        'business_name',
+        'address',
+        'language_preference',
     ];
 
     /**
@@ -40,6 +48,9 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'name' => 'array',
+        'business_name' => 'array',
+        'address' => 'array',
     ];
 
     /**
@@ -66,5 +77,52 @@ class User extends Authenticatable
     public function hasRole($roleName)
     {
         return $this->roles()->where('name', $roleName)->exists();
+    }
+
+    /*---------------------------------------------------
+     | AUTO TRANSLATION HANDLING
+     *--------------------------------------------------*/
+    protected static function boot()
+    {
+        parent::boot();
+
+        // On create: translate text fields
+        static::creating(function ($model) {
+            $model->applyAutoTranslation();
+        });
+
+        // On update: translate text fields
+        static::updating(function ($model) {
+            $model->applyAutoTranslation();
+        });
+    }
+
+    /**
+     * Apply translation to selected fields
+     */
+    protected function applyAutoTranslation()
+    {
+        $fieldsToTranslate = ['name', 'business_name', 'address'];
+
+        foreach ($fieldsToTranslate as $field) {
+            if (isset($this->{$field}) && is_string($this->{$field})) {
+                $this->{$field} = TranslationHelper::translateToArabic($this->{$field});
+            }
+        }
+    }
+
+    /**
+     * Return translated value based on current locale automatically
+     */
+    public function getAttributeValue($key)
+    {
+        $value = parent::getAttributeValue($key);
+
+        if (is_array($value)) {
+            $locale = App::getLocale();
+            return $value[$locale] ?? $value['en'] ?? null;
+        }
+
+        return $value;
     }
 }

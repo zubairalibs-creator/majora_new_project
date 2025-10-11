@@ -15,7 +15,6 @@
                                 <th>ID</th>
                                 <th>Country Name</th>
                                 <th>ISO Code</th>
-                                <th>Status</th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -42,12 +41,6 @@
                                             @method('DELETE')
                                             <button onclick="return confirm('Are you sure?')" class="btn btn-sm btn-danger">Delete</button>
                                         </form>
-
-                                        @if ($country->status == 1)
-                                            <a href="{{ route('admin.countries.status', $country->id) }}" class="btn btn-sm btn-warning">Deactivate</a>
-                                        @else
-                                            <a href="{{ route('admin.countries.status', $country->id) }}" class="btn btn-sm btn-success">Activate</a>
-                                        @endif
                                     </td>
                                 </tr>
                             @empty

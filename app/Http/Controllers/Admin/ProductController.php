@@ -181,7 +181,7 @@ class ProductController extends Controller
             ]);
         }
 
-        return redirect()->route('product.index')->with('success', 'Product updated successfully.');
+        return redirect()->route('admin.product.index')->with('success', 'Product updated successfully.');
     }
 
     // Delete product
@@ -193,6 +193,6 @@ class ProductController extends Controller
             }
         }
         $product->delete();
-        return redirect()->route('product.index')->with('success', 'Product deleted successfully.');
+        return redirect()->route('admin.product.index')->with('success', 'Product deleted successfully.');
     }
 }

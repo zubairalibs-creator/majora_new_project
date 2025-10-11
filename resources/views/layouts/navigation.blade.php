@@ -28,6 +28,13 @@
 
       @if(userHasRole('Admin'))
 
+        <li class="nav-item">
+          <a class="nav-link {{ request()->routeIs('admin.profile.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.settings') }}">
+            <i class="material-symbols-rounded opacity-5">table_view</i>
+            <span class="nav-link-text ms-1">My Profile</span>
+          </a>
+        </li>
+
           <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('admin.category.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.category.index') }}">
               <i class="material-symbols-rounded opacity-5">table_view</i>

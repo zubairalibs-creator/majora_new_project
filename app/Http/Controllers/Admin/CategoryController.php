@@ -101,7 +101,7 @@ class CategoryController extends Controller
             'image'     => $imageName,
         ]);
 
-        return redirect()->route('category.index')->with('success', 'Category updated successfully.');
+        return redirect()->route('admin.category.index')->with('success', 'Category updated successfully.');
     }
 
     public function destroy($id)
@@ -113,7 +113,7 @@ class CategoryController extends Controller
         }
 
         $category->delete();
-        return redirect()->route('category.index')->with('success', 'Category dropped successfully!');
+        return redirect()->route('admin.category.index')->with('success', 'Category dropped successfully!');
     }
 
     public function status_change($id)
@@ -123,7 +123,7 @@ class CategoryController extends Controller
         $category->save();
 
         return redirect()
-            ->route('category.index')
+            ->route('admin.category.index')
             ->with('success', 'Category status updated successfully!');
     }
 }

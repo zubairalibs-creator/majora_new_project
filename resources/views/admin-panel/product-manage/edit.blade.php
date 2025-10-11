@@ -141,7 +141,12 @@
                                                 <option value="Size" {{ ($variant['type'] ?? '') == 'Size' ? 'selected' : '' }}>Size</option>
                                             </select>
                                         </td>
-                                        <td><input type="text" class="form-control" name="variants[{{ $i }}][name]" value="{{ $variant['name'] ?? '' }}" required></td>
+                                        @php
+                                            $nameData = is_array($variant['name']) ? $variant['name'] : json_decode($variant['name'], true);
+                                            $currentLang = app()->getLocale(); // Laravel current language ('en' or 'ar')
+                                            $displayName = $nameData[$currentLang] ?? '';
+                                        @endphp
+                                        <td><input type="text" class="form-control" name="variants[{{ $i }}][name]" value="{{ $displayName }}" required></td>
                                         <td><input type="number" class="form-control" name="variants[{{ $i }}][price]" value="{{ $variant['price'] ?? '' }}" step="0.01" required></td>
                                         <td><input type="number" class="form-control" name="variants[{{ $i }}][inventory]" value="{{ $variant['inventory'] ?? '' }}" required></td>
                                         <td>
