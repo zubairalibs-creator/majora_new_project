@@ -9,31 +9,34 @@ class Order extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id','order_number','total_amount','status','country_id','state_id','city_id',];
+    protected $fillable = [
+        'user_id',
+        'order_number',
+        'total_amount',
+        'status',
+    ];
+     protected $casts = [
+        'category' => 'array',
+    ];
 
-    public function customer()
-    {
-        return $this->belongsTo(User::class,'user_id');
-    }
+    /**
+     * Each order belongs to one user detail
+     */
+   
+    // app/Models/Order.php
 
-    public function items()
-    {
-        return $this->hasMany(OrderItem::class);
-    }
+public function user() {
+    return $this->belongsTo(User::class, 'user_id'); // name & email
+}
 
-    public function country()
-    {
-        return $this->belongsTo(Country::class);
-    }
+public function user_detail() {
+    return $this->belongsTo(UserDetail::class, 'user_id'); // phone, address, city
+}
 
-    public function state()
-    {
-        return $this->belongsTo(State::class);
-    }
+public function items()
+{
+    return $this->hasMany(OrderItem::class, 'order_id');
+}
 
-    public function city()
-    {
-        return $this->belongsTo(City::class);
-    }
 
 }

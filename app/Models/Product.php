@@ -14,7 +14,7 @@ class Product extends Model
     use HasFactory;
 
     /**
-     * Mass assignable attributes
+     * The attributes that are mass assignable.
      */
     protected $fillable = [
         'title',
@@ -29,67 +29,69 @@ class Product extends Model
     ];
 
     /**
-     * Automatically cast JSON columns to array
+     * Cast attributes to native types.
+     * These fields will store JSON data for multilingual support.
      */
     protected $casts = [
         'title' => 'array',
         'description' => 'array',
+        'process' => 'array',
+        'variety' => 'array',
     ];
 
     /**
      * Relationships
      */
-
-    // Product belongs to many categories
     public function categories()
     {
         return $this->belongsToMany(Category::class);
     }
 
-    // Product has many variants
     public function variants()
     {
         return $this->hasMany(ProductVariant::class);
     }
 
     /**
-     * Boot method for automatic translation
+     * Boot method for automatic translation before create/update.
      */
     protected static function boot()
     {
         parent::boot();
 
-        // Translate fields automatically on create
+        // Translate automatically on create
         static::creating(function ($model) {
-            if (is_string($model->title)) {
-                $model->title = TranslationHelper::translateToArabic($model->title);
-            }
-
-            if (is_string($model->description)) {
-                $model->description = TranslationHelper::translateToArabic($model->description);
-            }
+            $model->applyTranslation();
         });
 
-        // Translate fields automatically on update
+        // Translate automatically on update
         static::updating(function ($model) {
-            if (is_string($model->title)) {
-                $model->title = TranslationHelper::translateToArabic($model->title);
-            }
-
-            if (is_string($model->description)) {
-                $model->description = TranslationHelper::translateToArabic($model->description);
-            }
+            $model->applyTranslation();
         });
     }
 
     /**
-     * Automatically return translated value based on current locale
+     * Apply translation to all translatable fields.
+     */
+    protected function applyTranslation()
+    {
+        $translatableFields = ['title', 'description', 'process', 'variety'];
+
+        foreach ($translatableFields as $field) {
+            if (isset($this->$field) && is_string($this->$field)) {
+                $this->$field = TranslationHelper::translateToArabic($this->$field);
+            }
+        }
+    }
+
+    /**
+     * Automatically return translated value based on current locale.
      */
     public function getAttributeValue($key)
     {
         $value = parent::getAttributeValue($key);
 
-        // If field is an array (i.e., translated), return value by locale
+        // If field is an array (translated), return current locale's value
         if (is_array($value)) {
             $locale = App::getLocale();
             return $value[$locale] ?? $value['en'] ?? null;

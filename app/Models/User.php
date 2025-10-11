@@ -67,4 +67,13 @@ class User extends Authenticatable
     {
         return $this->roles()->where('name', $roleName)->exists();
     }
+    public function details()
+{
+    return $this->hasOne(UserDetail::class);
+}
+public function orders()
+{
+    return $this->hasMany(Order::class);
+}
+
 }

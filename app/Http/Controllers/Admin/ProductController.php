@@ -8,20 +8,21 @@ use App\Models\ProductVariant;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 
 class ProductController extends Controller
 {
-    // Display list of products
+    // Display all products
     public function index()
     {
         $products = Product::with(['categories', 'variants'])->get();
         return view('admin-panel.product-manage.index', compact('products'));
     }
 
-    // Show form to create product
+    // Show create product form
     public function create()
     {
-        $categories = Category::all();
+        $categories = Category::where('status', 1)->get(); // Only active categories
         return view('admin-panel.product-manage.create', compact('categories'));
     }
 
@@ -32,18 +33,16 @@ class ProductController extends Controller
             'title' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'is_coupon' => 'nullable|boolean',
-            'process' => 'nullable|string',
-            'variety' => 'nullable|string',
-            'length' => 'nullable|string',
-            'width' => 'nullable|string',
-            'height' => 'nullable|string',
+            'process' => 'nullable|string|max:255',
+            'variety' => 'nullable|string|max:255',
+            'length' => 'nullable|string|max:50',
+            'width' => 'nullable|string|max:50',
+            'height' => 'nullable|string|max:50',
             'text' => 'nullable|string',
-            'categories' => 'nullable|string',
-            'variants_data' => 'nullable|string',
+            'categories' => 'nullable|array', // Corrected to array
+            'categories.*' => 'integer|exists:categories,id', // Ensure IDs exist
+            'variants_data' => 'nullable|json',
         ]);
-
-        // Debug request data
-        \Log::info('Store Request Data:', $request->all());
 
         // Create product
         $product = Product::create([
@@ -58,34 +57,18 @@ class ProductController extends Controller
             'description' => $validated['text'],
         ]);
 
-        // Handle categories
-        $categoryIds = [];
-        if ($request->filled('categories')) {
-            $categoriesInput = $request->input('categories');
-            $categories = [];
-
-            // Try parsing as JSON
-            $categoriesJson = is_string($categoriesInput) ? json_decode($categoriesInput, true) : $categoriesInput;
-            if (is_array($categoriesJson)) {
-                $categories = array_map(fn($cat) => is_array($cat) && isset($cat['value']) ? trim($cat['value']) : trim($cat), $categoriesJson);
-            } else {
-                $categories = array_map('trim', explode(',', $categoriesInput));
-            }
-
-            foreach (array_filter($categories) as $name) {
-                $category = Category::firstOrCreate(['category' => $name]);
-                $categoryIds[] = $category->id;
-            }
-        }
+        // Sync categories
+        $categoryIds = $request->input('categories', []);
         $product->categories()->sync($categoryIds);
 
-        // Save product variants
+        // Handle variants
         $variants = json_decode($request->variants_data, true) ?? [];
         foreach ($variants as $index => $variant) {
+            if (!isset($variant['type']['en'], $variant['name']['en'], $variant['price'], $variant['inventory'])) continue;
+
             $imageName = null;
-            if (isset($request->variants[$index]['image']) && $request->file("variants.$index.image")) {
-                $file = $request->file("variants.$index.image");
-                $imageName = $file->store('products/variants', 'public');
+            if ($request->hasFile("variants.$index.image")) {
+                $imageName = $request->file("variants.$index.image")->store('products/variants', 'public');
             }
 
             $product->variants()->create([
@@ -100,10 +83,10 @@ class ProductController extends Controller
         return redirect()->route('admin.product.index')->with('success', 'Product created successfully.');
     }
 
-    // Show form to edit product
+    // Show edit form
     public function edit(Product $product)
     {
-        $categories = Category::all();
+        $categories = Category::where('status', 1)->get(); // Only active categories
         $product->load('variants', 'categories');
         return view('admin-panel.product-manage.edit', compact('product', 'categories'));
     }
@@ -115,20 +98,17 @@ class ProductController extends Controller
             'title' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'is_coupon' => 'nullable|boolean',
-            'process' => 'nullable|string',
-            'variety' => 'nullable|string',
-            'length' => 'nullable|string',
-            'width' => 'nullable|string',
-            'height' => 'nullable|string',
+            'process' => 'nullable|string|max:255',
+            'variety' => 'nullable|string|max:255',
+            'length' => 'nullable|string|max:50',
+            'width' => 'nullable|string|max:50',
+            'height' => 'nullable|string|max:50',
             'text' => 'nullable|string',
-            'categories' => 'nullable|string',
-            'variants_data' => 'nullable|string',
+            'categories' => 'nullable|array',
+            'categories.*' => 'integer|exists:categories,id',
+            'variants_data' => 'nullable|json',
         ]);
 
-        // Debug request data
-        \Log::info('Update Request Data:', $request->all());
-
-        // Update product
         $product->update([
             'title' => $validated['title'],
             'price' => $validated['price'],
@@ -141,35 +121,18 @@ class ProductController extends Controller
             'description' => $validated['text'],
         ]);
 
-        // Handle categories
-        $categoryIds = [];
-        if ($request->filled('categories')) {
-            $categoriesInput = $request->input('categories');
-            $categories = [];
-
-            // Try parsing as JSON
-            $categoriesJson = is_string($categoriesInput) ? json_decode($categoriesInput, true) : $categoriesInput;
-            if (is_array($categoriesJson)) {
-                $categories = array_map(fn($cat) => is_array($cat) && isset($cat['value']) ? trim($cat['value']) : trim($cat), $categoriesJson);
-            } else {
-                $categories = array_map('trim', explode(',', $categoriesInput));
-            }
-
-            foreach (array_filter($categories) as $name) {
-                $category = Category::firstOrCreate(['category' => $name]);
-                $categoryIds[] = $category->id;
-            }
-        }
-        $product->categories()->sync($categoryIds);
+        // Sync categories
+        $product->categories()->sync($request->input('categories', []));
 
         // Update variants
-        $product->variants()->delete(); // Clear existing variants
+        $product->variants()->delete();
         $variants = json_decode($request->variants_data, true) ?? [];
         foreach ($variants as $index => $variant) {
+            if (!isset($variant['type']['en'], $variant['name']['en'], $variant['price'], $variant['inventory'])) continue;
+
             $imageName = null;
-            if (isset($request->variants[$index]['image']) && $request->file("variants.$index.image")) {
-                $file = $request->file("variants.$index.image");
-                $imageName = $file->store('products/variants', 'public');
+            if ($request->hasFile("variants.$index.image")) {
+                $imageName = $request->file("variants.$index.image")->store('products/variants', 'public');
             }
 
             $product->variants()->create([
@@ -181,18 +144,19 @@ class ProductController extends Controller
             ]);
         }
 
-        return redirect()->route('product.index')->with('success', 'Product updated successfully.');
+        return redirect()->route('admin.product.index')->with('success', 'Product updated successfully.');
     }
 
     // Delete product
     public function destroy(Product $product)
     {
         foreach ($product->variants as $variant) {
-            if ($variant->image) {
-                Storage::disk('public')->delete($variant->image);
-            }
+            if ($variant->image) Storage::disk('public')->delete($variant->image);
         }
+        $product->variants()->delete();
+        $product->categories()->detach();
         $product->delete();
-        return redirect()->route('product.index')->with('success', 'Product deleted successfully.');
+
+        return redirect()->route('admin.product.index')->with('success', 'Product deleted successfully.');
     }
 }

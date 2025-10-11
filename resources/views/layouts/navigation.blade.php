@@ -77,6 +77,18 @@
             <span class="nav-link-text ms-1">States</span>
           </a>
         </li>
+      </li>
+<li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('admin.coupons.*') ? 'active bg-dark text-white' : 'text-dark' }}"
+       href="{{ route('admin.coupons.index') }}">
+        <i class="material-symbols-rounded opacity-5">table_view</i>
+        <span class="nav-link-text ms-1">Coupons</span>
+    </a>
+</li>
+
+
+
+
 
     
 

@@ -11,7 +11,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Call custom seeders
-        $this->call(OrderSeeder::class);
+        // ✅ Add all your seeders here (in correct order)
+        $this->call([
+            // UserSeeder::class,         // Uncomment if you have this seeder
+            // ProductSeeder::class,      // Uncomment if you have this seeder
+            OrderSeeder::class,
+            UserDetailSeeder::class,     // ✅ Add this line here
+        ]);
     }
 }
