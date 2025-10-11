@@ -25,18 +25,18 @@ class Order extends Model
    
     // app/Models/Order.php
 
-public function user() {
-    return $this->belongsTo(User::class, 'user_id'); // name & email
-}
+    public function user() {
+        return $this->belongsTo(User::class, 'user_id'); // name & email
+    }
 
-public function user_detail() {
-    return $this->belongsTo(UserDetail::class, 'user_id'); // phone, address, city
-}
+    public function user_detail() {
+        return $this->belongsTo(UserDetail::class, 'user_id'); // phone, address, city
+    }
 
-public function items()
-{
-    return $this->hasMany(OrderItem::class, 'order_id');
-}
+    public function items()
+    {
+        return $this->hasMany(OrderItem::class, 'order_id');
+    }
 
 
 }
