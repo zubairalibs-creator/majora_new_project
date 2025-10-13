@@ -60,11 +60,6 @@ class ProductVariant extends Model
         });
     }
 
-    protected $casts = [
-        'name' => 'array',
-        'type' => 'array',
-    ];
-
     /**
      * Automatically return translated value based on current locale
      */

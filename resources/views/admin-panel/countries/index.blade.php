@@ -8,6 +8,10 @@
             </div>
 
             <div class="card-body px-4 pt-3 pb-4">
+                <div class="d-flex justify-content-end mb-3">
+                    <a href="{{ route('admin.countries.create') }}" class="btn btn-success btn-sm">Add New Country</a>
+                </div>
+                
                 <div class="table-responsive">
                     <table class="table table-striped align-items-center mb-0">
                         <thead class="bg-light">
