@@ -2,21 +2,35 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
 use App\Models\Order;
 use Illuminate\Http\Request;
+use App\Mail\OrderStatusChanged;
+use App\Mail\OrderTrackingUpdated;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Mail;
 
 class OrderController extends Controller
 {
     /**
-     * Display all orders
+     * Display filtered orders
      */
-    public function index()
+    public function index(Request $request)
     {
-        // Eager load user (name & email), user_detail (phone, address, city, country), and items with product
-        $orders = Order::with(['user', 'user_detail', 'items.product'])
-                       ->orderBy('created_at', 'desc')
-                       ->get();
+        $query = Order::with(['user', 'user_detail', 'items.product'])->latest();
+
+        if ($request->filled('status') && $request->status !== 'All') {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->filled('tracking_status') && $request->tracking_status !== 'All') {
+            $query->where('tracking_status', $request->tracking_status);
+        }
+
+        if ($request->filled('coupon_code')) {
+            $query->where('coupon_code', 'like', "%{$request->coupon_code}%");
+        }
+
+        $orders = $query->paginate(10);
 
         return view('admin-panel.orders.index', compact('orders'));
     }
@@ -68,6 +82,23 @@ class OrderController extends Controller
     }
 
     /**
+     * Update tracking status + send email
+     */
+    public function updateTracking(Request $request, $id)
+    {
+        $order = Order::with('user')->findOrFail($id);
+        $order->tracking_status = $request->tracking_status;
+        $order->save();
+
+        // Send notification email
+        if ($order->user && $order->user->email) {
+            Mail::to($order->user->email)->send(new OrderTrackingUpdated($order));
+        }
+
+        return response()->json(['success' => true, 'message' => 'Tracking status updated successfully']);
+    }
+
+    /**
      * Toggle order status (approved <-> pending)
      */
     public function status_change($id)
@@ -77,6 +108,11 @@ class OrderController extends Controller
         // Toggle status
         $order->status = ($order->status === 'approved') ? 'pending' : 'approved';
         $order->save();
+
+        // Send email on status change
+        if ($order->user && $order->user->email) {
+            Mail::to($order->user->email)->send(new OrderStatusChanged($order, $oldStatus));
+        }
 
         return redirect()->route('admin.orders.index')
                          ->with('success', 'Order status updated successfully!');
