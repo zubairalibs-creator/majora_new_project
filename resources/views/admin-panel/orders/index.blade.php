@@ -22,12 +22,12 @@
                 <table class="table table-bordered table-striped align-middle text-center">
                     <thead class="bg-dark text-white">
                            <tr>
-                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder">ID</th>
-                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Full Name</th>
-                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Email</th>
-                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Total (PKR)</th>
-                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Status</th>
-                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Action</th>
+                                <th>ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Total (PKR)</th>
+                                <th>Status</th>
+                                <th class="text-center">Action</th>
                             </tr>
                       
                     </thead>

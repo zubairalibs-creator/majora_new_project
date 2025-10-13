@@ -23,10 +23,10 @@
                     <table class="table table-striped align-items-center mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder">ID</th>
-                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Name</th>
-                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Categories</th>
-                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Action</th>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Categories</th>
+                               <th class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody>

@@ -1,24 +1,26 @@
 <x-app-layout>
-    <div class="container-fluid">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        <!-- Header -->
-        <div class="card mt-3">
-            <div class="card-header bg-dark py-3">
-                <h6 class="mb-0 text-white">Coupon List</h6>
+    <div class="col-12">
+        <div class="card my-4 shadow-sm">
+            <!-- Header -->
+            <div class="card-header bg-dark text-white py-3">
+                <h6 class="mb-0">Coupon List</h6>
             </div>
 
-            <div class="card-body d-flex justify-content-end align-items-center">
-                <a href="{{ route('admin.coupons.create') }}" class="btn btn-success btn-sm">New Coupon</a>
-            </div>
-        </div>
+            <!-- Body -->
+            <div class="card-body px-4 pt-3 pb-4">
+                <!-- Add New Coupon Button -->
+                <div class="d-flex justify-content-end mb-3">
+                    <a href="{{ route('admin.coupons.create') }}" class="btn btn-success btn-sm">New Coupon</a>
+                </div>
 
-        <!-- Coupons Table -->
-        <div class="card mt-2">
-            <div class="card-body p-3">
+                <!-- Coupons Table -->
                 <div class="table-responsive">
-                    <table class="table table-striped align-middle mb-0">
+                    <table class="table table-striped align-items-center mb-0">
                         <thead class="bg-light">
                             <tr>
+                                <th>ID</th>
                                 <th>Promo Code</th>
                                 <th>Discount</th>
                                 <th>Status</th>
@@ -26,13 +28,11 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse ($coupons as $coupon)
+                            @forelse ($coupons as $key => $coupon)
                                 <tr>
-                                    <!-- Display promo code based on current locale -->
+                                    <td>{{ $key + 1 }}</td>
                                     <td>{{ $coupon->promo_code }}</td>
-
                                     <td>{{ $coupon->discount }}%</td>
-
                                     <td>
                                         @if ($coupon->status == 1)
                                             <span class="badge bg-success">Active</span>
@@ -44,14 +44,17 @@
                                     </td>
 
                                     <td class="text-center">
-                                        <!-- Edit Button -->
-                                        <a href="{{ route('admin.coupons.edit', $coupon->id) }}" class="btn btn-primary btn-sm mb-1">Edit</a>
+                                        <!-- Edit -->
+                                        <a href="{{ route('admin.coupons.edit', $coupon->id) }}" 
+                                           class="btn btn-sm btn-primary mb-1">Edit</a>
 
-                                        <!-- Delete Form -->
-                                        <form action="{{ route('admin.coupons.destroy', $coupon->id) }}" method="POST" class="d-inline">
+                                        <!-- Delete -->
+                                        <form action="{{ route('admin.coupons.destroy', $coupon->id) }}" 
+                                              method="POST" class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" onclick="return confirm('Are you sure?')" class="btn btn-danger btn-sm mb-1">Delete</button>
+                                            <button type="submit" onclick="return confirm('Are you sure?')" 
+                                                    class="btn btn-sm btn-danger mb-1">Delete</button>
                                         </form>
 
                                         <!-- Status Toggle -->
@@ -70,16 +73,18 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="text-center text-muted py-4">No coupons found.</td>
+                                    <td colspan="5" class="text-center text-muted py-3">
+                                        No coupons found.
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>
                     </table>
+                </div>
 
-                    <!-- Pagination -->
-                    <div class="d-flex justify-content-end mt-3">
-                        {{ $coupons->links() }}
-                    </div>
+                <!-- Pagination -->
+                <div class="d-flex justify-content-end mt-3">
+                    {{ $coupons->links() }}
                 </div>
             </div>
         </div>
