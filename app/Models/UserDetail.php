@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Helpers\TranslationHelper;
+use Illuminate\Support\Facades\App;
 
 class UserDetail extends Model
 {
@@ -12,13 +14,18 @@ class UserDetail extends Model
     protected $fillable = [
         'user_id',
         'phone',
+        'business_name',
         'address',
+        'address2',
         'city',
         'country',
         'dob',
+        'profile_image',
     ];
-        protected $casts = [
+    protected $casts = [
+        'business_name' => 'array',
         'address' => 'array',
+        'address2' => 'array',
         'city' => 'array',
         'country' => 'array',
     ];
@@ -28,7 +35,7 @@ class UserDetail extends Model
         return $this->belongsTo(User::class);
     }
 
-       protected static function boot()
+    protected static function boot()
     {
         parent::boot();
 
@@ -45,6 +52,17 @@ class UserDetail extends Model
                 $model->category = TranslationHelper::translateToArabic($model->category);
             }
         });
+    }
+
+    protected function applyAutoTranslation()
+    {
+        $fieldsToTranslate = ['business_name', 'address', 'address2', 'city', 'country'];
+
+        foreach ($fieldsToTranslate as $field) {
+            if (isset($this->{$field}) && is_string($this->{$field})) {
+                $this->{$field} = TranslationHelper::translateToArabic($this->{$field});
+            }
+        }
     }
 
     // Automatically return value based on current locale

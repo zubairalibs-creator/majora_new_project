@@ -58,16 +58,24 @@
                                 <div class="col-md-6 mb-3">
                                     <label>Phone</label>
                                     <input type="text" name="phone" class="form-control"
-                                        value="{{ old('phone', auth()->user()->phone) }}">
+                                        value="{{ old('phone', optional(auth()->user()->detail)->phone) }}">
                                 </div>
 
                                 <div class="col-md-6 mb-3">
+                                    <label>Date of Birth</label>
+                                    <input type="date" name="dob" class="form-control"
+                                        value="{{ old('dob', optional(auth()->user()->detail)->dob) }}">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
                                     <label>Profile Image</label>
-                                    <input type="file" name="image" class="form-control" onchange="previewImage(event)">
+                                    <input type="file" name="profile_image" class="form-control" onchange="previewImage(event)">
                                     <img id="imagePreview"
-                                        src="{{ auth()->user()->image ? asset('uploads/profile/' . auth()->user()->image) : '#' }}"
+                                        src="{{ optional(auth()->user()->detail)->profile_image ? asset('uploads/profile/' . auth()->user()->detail->profile_image) : '#' }}"
                                         alt="Preview"
-                                        style="max-height:120px; margin-top:10px; {{ auth()->user()->image ? '' : 'display:none;' }}">
+                                        style="max-height:120px; margin-top:10px; {{ optional(auth()->user()->detail)->profile_image ? '' : 'display:none;' }}">
                                 </div>
                             </div>
 
@@ -110,18 +118,36 @@
                                 <div class="col-md-6 mb-3">
                                     <label>Business Name</label>
                                     <input type="text" name="business_name" class="form-control"
-                                        value="{{ old('business_name', auth()->user()->business_name) }}">
+                                        value="{{ old('business_name', optional(auth()->user()->detail)->business_name) }}">
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label>Phone</label>
                                     <input type="text" name="phone" class="form-control"
-                                        value="{{ old('phone', auth()->user()->phone) }}">
+                                        value="{{ old('phone', optional(auth()->user()->detail)->phone) }}">
                                 </div>
                             </div>
 
                             <div class="mb-3">
                                 <label>Address</label>
-                                <textarea name="address" class="form-control">{{ old('address', auth()->user()->address) }}</textarea>
+                                <textarea name="address" class="form-control">{{ old('address', optional(auth()->user()->detail)->address) }}</textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Address 2</label>
+                                <textarea name="address2" class="form-control">{{ old('address2', optional(auth()->user()->detail)->address2) }}</textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>Country</label>
+                                    <input type="text" name="country" class="form-control"
+                                        value="{{ old('country', optional(auth()->user()->detail)->country) }}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label>City</label>
+                                    <input type="text" name="city" class="form-control"
+                                        value="{{ old('city', optional(auth()->user()->detail)->city) }}">
+                                </div>
                             </div>
 
                             <button type="submit" class="btn btn-dark">Update Business Info</button>

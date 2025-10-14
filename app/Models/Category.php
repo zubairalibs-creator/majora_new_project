@@ -40,9 +40,9 @@ class Category extends Model
     /**
      * Products Many-to-Many relationship
      */
-public function products() {
-    return $this->belongsToMany(Product::class);
-}
+    public function products() {
+        return $this->belongsToMany(Product::class, 'category_product', 'category_id', 'product_id');
+    }
 
 
 

@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Order;
+use App\Models\Coupon;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Mail\OrderStatusChanged;
-use App\Mail\OrderTrackingUpdated;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Mail;
 
@@ -18,21 +19,41 @@ class OrderController extends Controller
     {
         $query = Order::with(['user', 'user_detail', 'items.product'])->latest();
 
+        // Status filter
         if ($request->filled('status') && $request->status !== 'All') {
             $query->where('status', $request->status);
         }
 
+        // Tracking status filter
         if ($request->filled('tracking_status') && $request->tracking_status !== 'All') {
             $query->where('tracking_status', $request->tracking_status);
         }
 
+        // Coupon code search
         if ($request->filled('coupon_code')) {
-            $query->where('coupon_code', 'like', "%{$request->coupon_code}%");
+            $query->where('coupon_code', 'LIKE', '%' . $request->coupon_code . '%');
+        }
+
+        // Category filter (through product -> category pivot)
+        if ($request->filled('category') && $request->category !== 'All') {
+            $query->whereHas('items.product.categories', function ($q) use ($request) {
+                $q->where('categories.id', $request->category);
+            });
+        }
+
+        // Coupon applied / not applied filter
+        if ($request->filled('coupon_products') && $request->coupon_products !== 'All') {
+            if ($request->coupon_products === 'Yes') {
+                $query->whereNotNull('coupon_code');
+            } else {
+                $query->whereNull('coupon_code');
+            }
         }
 
         $orders = $query->paginate(10);
+        $categories = Category::select('id', 'category')->get();
 
-        return view('admin-panel.orders.index', compact('orders'));
+        return view('admin-panel.orders.index', compact('orders', 'categories'));
     }
 
     /**
@@ -82,40 +103,55 @@ class OrderController extends Controller
     }
 
     /**
-     * Update tracking status + send email
+     * Order status change + Mail send 
      */
-    public function updateTracking(Request $request, $id)
-    {
-        $order = Order::with('user')->findOrFail($id);
-        $order->tracking_status = $request->tracking_status;
-        $order->save();
-
-        // Send notification email
-        if ($order->user && $order->user->email) {
-            Mail::to($order->user->email)->send(new OrderTrackingUpdated($order));
-        }
-
-        return response()->json(['success' => true, 'message' => 'Tracking status updated successfully']);
-    }
-
-    /**
-     * Toggle order status (approved <-> pending)
-     */
-    public function status_change($id)
+    public function status_change(Request $request, $id)
     {
         $order = Order::findOrFail($id);
 
-        // Toggle status
-        $order->status = ($order->status === 'approved') ? 'pending' : 'approved';
-        $order->save();
-
-        // Send email on status change
-        if ($order->user && $order->user->email) {
-            Mail::to($order->user->email)->send(new OrderStatusChanged($order, $oldStatus));
+        if($request->has('status')) {
+            $order->status = $request->status;
         }
 
-        return redirect()->route('admin.orders.index')
-                         ->with('success', 'Order status updated successfully!');
+        if($request->has('tracking_status')) {
+            $order->tracking_status = $request->tracking_status;
+        }
+
+        $order->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => '✅ Order updated successfully!'
+        ]);
+    }
+
+    public function sendOrderEmail($id)
+    {
+        $order = Order::with('user')->findOrFail($id);
+
+        try {
+            if ($order->user && $order->user->email) {
+                \Log::info('📧 Trying to send email to: ' . $order->user->email);
+                \Mail::to($order->user->email)->send(new \App\Mail\OrderStatusChanged($order, $order->status));
+                \Log::info('✅ Email sent successfully to: ' . $order->user->email);
+            } else {
+                \Log::warning('⚠️ No email address found for order ID: ' . $order->id);
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => '📧 Email sent successfully!'
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('❌ Email send failed for order ID ' . $order->id . ': ' . $e->getMessage());
+            \Log::error($e->getTraceAsString()); // 👈 this line will log full error details
+
+            return response()->json([
+                'success' => false,
+                'message' => '⚠️ Email send failed. Check laravel.log for details.'
+            ]);
+        }
     }
 
     /**

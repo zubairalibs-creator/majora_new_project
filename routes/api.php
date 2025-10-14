@@ -45,13 +45,17 @@ Route::middleware(['web', 'auth'])->group(function () {
       
 
               Route::resource('orders', OrderController::class);
-              Route::get('admin.orders/{id}/status-change', [OrderController::class, 'status_change'])
-             ->name('orders.status_change');
+        //       Route::get('admin.orders/{id}/status-change', [OrderController::class, 'status_change'])
+        //      ->name('orders.status_change');
+        //      Route::post('admin.orders/update-tracking/{id}', [OrderController::class, 'updateTracking'])
+        //         ->name('orders.update_tracking');
+
+                // Route::post('orders/{id}/update-status', [OrderController::class, 'status_change'])
+                // ->name('orders.update_status');
 
 
               Route::resource('coupons', CouponController::class);
              Route::get('admin.coupons/{id}/status-change', [CouponController::class, 'status_change'])->name('coupons.status_change');
-
 
         
 

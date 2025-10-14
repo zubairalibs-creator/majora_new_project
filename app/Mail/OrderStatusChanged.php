@@ -13,11 +13,13 @@ class OrderStatusChanged extends Mailable
 
     public $order;
     public $oldStatus;
+    public $trackingStatus;
 
     public function __construct(Order $order, $oldStatus)
     {
         $this->order = $order;
         $this->oldStatus = $oldStatus;
+        $this->trackingStatus = $order->tracking_status ?? 'Pending';
     }
 
     public function build()
@@ -26,7 +28,8 @@ class OrderStatusChanged extends Mailable
                     ->view('emails.order-status-changed')
                     ->with([
                         'order' => $this->order,
-                        'oldStatus' => $this->oldStatus
+                        'oldStatus' => $this->oldStatus,
+                        'trackingStatus' => $this->trackingStatus,
                     ]);
     }
 }

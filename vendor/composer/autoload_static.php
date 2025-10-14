@@ -624,7 +624,6 @@ class ComposerStaticInit2c96a4dd79dffbddbd6eedbf11ae2ca4
         'App\\Http\\Requests\\ProfileUpdateRequest' => __DIR__ . '/../..' . '/app/Http/Requests/ProfileUpdateRequest.php',
         'App\\Mail\\NewEmployeeMail' => __DIR__ . '/../..' . '/app/Mail/NewEmployeeMail.php',
         'App\\Mail\\OrderStatusChanged' => __DIR__ . '/../..' . '/app/Mail/OrderStatusChanged.php',
-        'App\\Mail\\OrderTrackingUpdated' => __DIR__ . '/../..' . '/app/Mail/OrderTrackingUpdated.php',
         'App\\Models\\Category' => __DIR__ . '/../..' . '/app/Models/Category.php',
         'App\\Models\\City' => __DIR__ . '/../..' . '/app/Models/City.php',
         'App\\Models\\Country' => __DIR__ . '/../..' . '/app/Models/Country.php',

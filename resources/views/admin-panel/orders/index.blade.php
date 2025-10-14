@@ -1,8 +1,6 @@
 <x-app-layout>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-          rel="stylesheet"
-          crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <div class="container mt-5">
         @if(session('success'))
@@ -12,7 +10,7 @@
             </div>
         @endif
 
-        <!-- 🔍 Filter Section -->
+        <!-- Filter Section -->
         <div class="card mb-4 shadow-sm">
             <div class="card-body">
                 <form method="GET" action="{{ route('admin.orders.index') }}" class="row g-3 align-items-end">
@@ -20,6 +18,11 @@
                         <label class="form-label fw-semibold">Category</label>
                         <select name="category" class="form-select">
                             <option value="All">All Categories</option>
+                            @foreach($categories as $cat)
+                                <option value="{{ $cat->id }}" {{ request('category') == $cat->id ? 'selected' : '' }}>
+                                    {{ $cat->category ?? 'N/A' }}
+                                </option>
+                            @endforeach
                         </select>
                     </div>
 
@@ -27,8 +30,8 @@
                         <label class="form-label fw-semibold">Coupon</label>
                         <select name="coupon_products" class="form-select">
                             <option value="All">All</option>
-                            <option value="Yes">With Coupon</option>
-                            <option value="No">Without Coupon</option>
+                            <option value="Yes" {{ request('coupon_products')=='Yes'?'selected':'' }}>With Coupon</option>
+                            <option value="No" {{ request('coupon_products')=='No'?'selected':'' }}>Without Coupon</option>
                         </select>
                     </div>
 
@@ -36,20 +39,19 @@
                         <label class="form-label fw-semibold">Status</label>
                         <select name="status" class="form-select">
                             <option value="All">All</option>
-                            <option value="Active" {{ request('status')=='Active'?'selected':'' }}>Active</option>
-                            <option value="Ready" {{ request('status')=='Ready'?'selected':'' }}>Ready</option>
-                            <option value="Delivered" {{ request('status')=='Delivered'?'selected':'' }}>Delivered</option>
+                            <option value="approved" {{ request('status')=='approved'?'selected':'' }}>Approved</option>
+                            <option value="pending" {{ request('status')=='pending'?'selected':'' }}>Pending</option>
+                            <option value="processing" {{ request('status')=='processing'?'selected':'' }}>Processing</option>
+                            <option value="completed" {{ request('status')=='completed'?'selected':'' }}>Completed</option>
                         </select>
                     </div>
 
                     <div class="col-md-3">
-                        <label class="form-label fw-semibold">Coupon Code</label>
-                        <input type="text" name="coupon_code" class="form-control"
-                               placeholder="Search Coupon Code..."
-                               value="{{ request('coupon_code') }}">
+                        <label class="form-label fw-semibold">Search Coupon Code</label>
+                        <input type="text" name="coupon_code" class="form-control" placeholder="Enter coupon code..." value="{{ request('coupon_code') }}">
                     </div>
 
-                    <div class="col-md-2 d-flex justify-content-between gap-2">
+                    <div class="col-md-2 d-flex gap-2">
                         <button type="submit" class="btn btn-primary w-50">Search</button>
                         <a href="{{ route('admin.orders.index') }}" class="btn btn-secondary w-50">Reset</a>
                     </div>
@@ -57,39 +59,39 @@
             </div>
         </div>
 
-        <!-- 📦 Orders Table -->
+        <!-- Orders Table -->
         <div class="card">
-            <div class="card-header bg-dark text-white py-3">
+            <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
                 <h6 class="mb-0">Orders Management</h6>
             </div>
 
-            <div class="container-fluid mt-3">
-                <table class="table table-bordered table-striped align-middle text-center mb-0 w-100">
+            <div class="">
+                <table class="table table-bordered table-striped align-middle text-center mb-0">
                     <thead class="bg-dark text-white">
                         <tr>
-                            <th>ID</th>
-                            <th>Full Name</th>
-                            <th>Email</th>
-                            <th>Total (PKR)</th>
+                            <th>Username</th>
+                            <th>Date Time</th>
+                            <th>OrderId</th>
+                            <th>Amount</th>
+                            <th>Coupon</th>
                             <th>Status</th>
                             <th>Tracking Status</th>
                             <th class="text-center">Action</th>
                         </tr>
-
                     </thead>
                     <tbody>
                         @foreach($orders as $order)
                             @php
-                                $calculatedTotal = $order->items->sum(fn($item) => $item->quantity * $item->price);
-                                $displayTotal = $order->total_amount ?? $calculatedTotal;
+                                $totalAmount = $order->total_amount ?? $order->items->sum(fn($i) => $i->quantity * $i->price);
                             @endphp
                             <tr>
-                                <td>{{ $order->id }}</td>
                                 <td>{{ $order->user->name ?? 'N/A' }}</td>
-                                <td>{{ $order->user->email ?? 'N/A' }}</td>
-                                <td>{{ number_format($displayTotal, 2) }}</td>
+                                <td>{{ $order->created_at->format('d-m-Y H:i') }}</td>
+                                <td>{{ $order->order_number }}</td>
+                                <td>{{ number_format($totalAmount,2) }}</td>
+                                <td>{{ $order->coupon_code ?? 'N/A' }}</td>
                                 <td>
-                                    <span class="badge
+                                    <span class="badge 
                                         @if($order->status=='approved') bg-success
                                         @elseif($order->status=='pending') bg-warning
                                         @elseif($order->status=='processing') bg-primary
@@ -100,52 +102,36 @@
                                 </td>
                                 <td>
                                     <span class="badge 
-                                        @if($order->tracking_status == 'Active') bg-info
-                                        @elseif($order->tracking_status == 'Ready') bg-warning
-                                        @elseif($order->tracking_status == 'Delivered') bg-success
+                                        @if($order->tracking_status=='Active') bg-info
+                                        @elseif($order->tracking_status=='Ready') bg-warning
+                                        @elseif($order->tracking_status=='Delivered') bg-success
                                         @else bg-secondary @endif">
                                         {{ ucfirst($order->tracking_status ?? 'Pending') }}
                                     </span>
                                 </td>
-                                {{-- <td>
-                                    <div class="dropdown">
-                                        <button class="btn btn-sm btn-warning dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            Action
-                                        </button>
-                                        <ul class="dropdown-menu">
+                                <td>
+                                    <div class="dropdown dropend position-static">
+                                        <button class="btn btn-sm btn-warning dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-sm mt-1">
                                             <li><a href="#" class="dropdown-item text-info view-order-btn" data-id="{{ $order->id }}">View</a></li>
                                             <li><hr class="dropdown-divider"></li>
-                                            <li><a href="#" class="dropdown-item text-primary change-status" data-id="{{ $order->id }}" data-status="Active">Active</a></li>
-                                            <li><a href="#" class="dropdown-item text-warning change-status" data-id="{{ $order->id }}" data-status="Ready">Ready</a></li>
-                                            <li><a href="#" class="dropdown-item text-success change-status" data-id="{{ $order->id }}" data-status="Delivered">Delivered</a></li>
+                                            <li><a href="#" class="dropdown-item text-primary update-status" data-id="{{ $order->id }}" data-status="approved">Mark Approved</a></li>
+                                            <li><a href="#" class="dropdown-item text-warning update-status" data-id="{{ $order->id }}" data-status="pending">Mark Pending</a></li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li><a href="#" class="dropdown-item text-primary update-status" data-id="{{ $order->id }}" data-tracking="Active">Tracking Active</a></li>
+                                            <li><a href="#" class="dropdown-item text-warning update-status" data-id="{{ $order->id }}" data-tracking="Ready">Tracking Ready</a></li>
+                                            <li><a href="#" class="dropdown-item text-success update-status" data-id="{{ $order->id }}" data-tracking="Delivered">Tracking Delivered</a></li>
                                         </ul>
                                     </div>
-                                </td> --}}
-                                <td> <div class="dropdown"> 
-                                    <button class="btn btn-sm btn-warning dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                         Action 
-                                    </button>
-                                    <ul class="dropdown-menu"> 
-                                        <li>
-                                            <a href="#" class="dropdown-item text-info view-order-btn" data-id="{{ $order->id }}">View</a>
-                                        </li>
-                                        <li>
-                                            <hr class="dropdown-divider">
-                                        </li> 
-                                        <li>
-                                            <a href="#" class="dropdown-item text-primary change-status" data-id="{{ $order->id }}" data-status="Active">Active</a>
-                                        </li> <li><a href="#" class="dropdown-item text-warning change-status" data-id="{{ $order->id }}" data-status="Ready">Ready</a></li> <li><a href="#" class="dropdown-item text-success change-status" data-id="{{ $order->id }}" data-status="Delivered">Delivered</a></li> </ul> </div> </td>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
             </div>
+        </div>
 
-        </div>
-        <!-- Pagination (no horizontal scroll now) -->
-        <div class="card-footer d-flex justify-content-center">
-            {{ $orders->links('pagination::bootstrap-5') }}
-        </div>
+        {{ $orders->links() }}
     </div>
 
     <!-- Modal -->
@@ -161,92 +147,121 @@
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS (for dropdown + modal) -->
+    <!-- JS -->
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const buttons = document.querySelectorAll('.view-order-btn');
         const modal = new bootstrap.Modal(document.getElementById('orderModal'));
         const detailsDiv = document.getElementById('orderDetails');
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+        const updateStatusUrl = "{{ route('admin.orders.update-status', ['id' => '__ID__']) }}";
 
-        buttons.forEach(btn => {
+        // View Order
+        document.querySelectorAll('.view-order-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                const orderId = btn.dataset.id;
+                const id = btn.dataset.id;
                 detailsDiv.innerHTML = 'Loading...';
-
-                fetch(`orders/${orderId}`)
+                fetch(`/admin/orders/${id}`)
                     .then(res => res.json())
                     .then(data => {
                         if(data.status) {
                             const order = data.order;
                             let total = 0;
-                            let html = `
-                                <div class="mb-3">
-                                   <p><strong>Order ID:</strong> ${order.id}</p>
-                                   <p><strong>Status:</strong> ${order.status}</p>
-                                   <p><strong>Name:</strong> ${order.user?.name ?? 'N/A'}</p>
-                                   <p><strong>Email:</strong> ${order.user?.email ?? 'N/A'}</p>
-                                   <p><strong>Phone:</strong> ${order.user?.phone ?? 'N/A'}</p>
-                                   <p><strong>Address:</strong> ${order.user?.address ?? 'N/A'}</p>
-                                   <p><strong>City:</strong> ${order.user?.city ?? 'N/A'}</p>
-                                   <p><strong>Country:</strong> ${order.user?.country ?? 'N/A'}</p>
-                                </div>
-                                <hr>
-                                <h5>Items:</h5>
-                                <table class="table table-sm table-bordered">
-                                    <thead class="bg-dark text-white">
-                                        <tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr>
-                                    </thead>
-                                    <tbody>`;
+                            let html = `<div class="mb-3">
+                                <p><strong>Order ID:</strong> ${order.id}</p>
+                                <p><strong>Status:</strong> ${order.status}</p>
+                                <p><strong>Name:</strong> ${order.user?.name ?? 'N/A'}</p>
+                                <p><strong>Email:</strong> ${order.user?.email ?? 'N/A'}</p>
+                                <p><strong>Phone:</strong> ${order.user_detail?.phone ?? 'N/A'}</p>
+                                <p><strong>Address:</strong> ${order.user_detail?.address ?? 'N/A'}</p>
+                                <p><strong>City:</strong> ${order.user_detail?.city ?? 'N/A'}</p>
+                                <p><strong>Country:</strong> ${order.user_detail?.country ?? 'N/A'}</p>
+                            </div><hr>
+                            <h5>Items:</h5>
+                            <table class="table table-sm table-bordered">
+                                <thead class="bg-dark text-white"><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody>`;
 
                             order.items.forEach(item => {
                                 const itemTotal = item.quantity * item.price;
                                 total += itemTotal;
-                                html += `
-                                    <tr>
-                                        <td>${item.product?.title ?? item.product?.name ?? 'N/A'}</td>
-                                        <td>${item.quantity}</td>
-                                        <td>${Number(item.price).toFixed(2)}</td>
-                                        <td>${itemTotal.toFixed(2)}</td>
-                                    </tr>`;
+                                html += `<tr>
+                                    <td>${item.product?.title ?? 'N/A'}</td>
+                                    <td>${item.quantity}</td>
+                                    <td>${Number(item.price).toFixed(2)}</td>
+                                    <td>${itemTotal.toFixed(2)}</td>
+                                </tr>`;
                             });
-
                             html += `</tbody></table>
                                      <h5 class="text-end fw-bold">Total: PKR ${total.toFixed(2)}</h5>`;
-
                             detailsDiv.innerHTML = html;
                         } else {
                             detailsDiv.innerHTML = '<p class="text-danger">Failed to load order details.</p>';
                         }
                         modal.show();
-                    })
-                    .catch(() => {
+                    }).catch(err => {
+                        console.error(err);
                         detailsDiv.innerHTML = '<p class="text-danger">Something went wrong.</p>';
                         modal.show();
                     });
             });
         });
 
-        // 🔹 Tracking Status Update
-        document.querySelectorAll('.change-status').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = btn.dataset.id;
-                const status = btn.dataset.status;
-                fetch(`/admin/orders/update-tracking/${id}`, {
+        document.querySelectorAll('.update-status').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.dataset.id;
+                const payload = {};
+
+                if (this.dataset.status) payload.status = this.dataset.status;
+                if (this.dataset.tracking) payload.tracking_status = this.dataset.tracking;
+
+                // Replace placeholder dynamically
+                const url = updateStatusUrl.replace('__ID__', id);
+
+                // Step 1: Update status first
+                fetch(url, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        'X-CSRF-TOKEN': csrfToken
                     },
-                    body: JSON.stringify({ tracking_status: status })
+                    body: JSON.stringify(payload)
                 })
                 .then(res => res.json())
                 .then(data => {
                     if (data.success) {
-                        alert('✅ ' + data.message);
+                        alert(data.message);
+
+                        // Step 2: Send email in background
+                        const emailUrl = `/admin/admin/orders/${id}/send-email`;
+                        fetch(emailUrl, {
+                            method: 'POST',
+                            headers: { 'X-CSRF-TOKEN': csrfToken }
+                        })
+                        .then(res => res.json())
+                        .then(emailData => {
+                            if (emailData.success) {
+                                console.log('📧 Email sent successfully!');
+                                alert('📧 Confirmation email sent to customer!');
+                            } else {
+                                console.warn('⚠️ Email sending failed.');
+                                alert('⚠️ Order updated but email not sent.');
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Email send failed:', err);
+                            alert('⚠️ Order updated but email could not be sent.');
+                        });
+
+                        // Optional: Reload or refresh UI manually
                         location.reload();
-                    } else alert('❌ Failed to update status');
+                    } else {
+                        alert('❌ Failed to update order.');
+                    }
                 })
-                .catch(() => alert('⚠️ Something went wrong.'));
+                .catch(err => {
+                    console.error('⚠️ Fetch error:', err);
+                    alert('⚠️ Something went wrong while updating.');
+                });
             });
         });
     });

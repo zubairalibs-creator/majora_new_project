@@ -109,6 +109,14 @@
           </a>
         </li>
 
+        <li class="nav-item">
+          <a class="nav-link {{ request()->routeIs('dashboard') ? 'active bg-dark text-white' : 'text-dark' }}" 
+            href="{{ route('dashboard') }}">
+              <i class="material-symbols-rounded opacity-5">dashboard</i>
+              <span class="nav-link-text ms-1">User Check</span>
+          </a>
+        </li>
+
       @endif
 
 

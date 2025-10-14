@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use Laravel\Socialite\Facades\Socialite;
 use App\Models\User;
+use App\Models\Role;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class SocialLoginController extends Controller
 {
     public function redirectToGoogle() {
-        return Socialite::driver('google')->redirect( user deshbor man redarekt ho);
+        return Socialite::driver('google')->redirect();
     }
 
     public function handleGoogleCallback() {
@@ -26,11 +27,17 @@ class SocialLoginController extends Controller
 
         Auth::login($user);
 
+        // ✅ Role assign karna agar pehle assign nahi hua
+        if (!$user->roles()->exists()) {
+            $defaultRoleId = 2; // Example: 2 = "User" role id
+            $user->roles()->attach($defaultRoleId);
+        }
+
         return redirect('/dashboard');
     }
 
     public function redirectToFacebook() {
-        return Socialite::driver('facebook')->redirect(user dashbord);
+        return Socialite::driver('facebook')->redirect();
     }
 
     public function handleFacebookCallback() {
@@ -45,6 +52,12 @@ class SocialLoginController extends Controller
         );
 
         Auth::login($user);
+
+        // ✅ Role assign
+        if (!$user->roles()->exists()) {
+            $defaultRoleId = 2; // Example: 2 = "User" role id
+            $user->roles()->attach($defaultRoleId);
+        }
 
         return redirect('/dashboard');
     }

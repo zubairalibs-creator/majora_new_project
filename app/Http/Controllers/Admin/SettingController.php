@@ -17,6 +17,7 @@ class SettingController extends Controller
     public function index()
     {
         $user = Auth::user();
+        $user->load('detail');
         return view('admin-panel.profile', compact('user'));
     }
 
@@ -28,22 +29,28 @@ class SettingController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:50',
+            'dob' => 'nullable|date',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $user = Auth::user();
+        $user->name = TranslationHelper::translateToArabic($request->name);
+        $user->save();
+
+        // Update user_details for phone and profile image
+        $userDetail = $user->detail ?? $user->detail()->create([]);
 
         // Upload profile image
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
+        if ($request->hasFile('profile_image')) {
+            $file = $request->file('profile_image');
             $filename = time() . '.' . $file->getClientOriginalExtension();
             $file->move(public_path('uploads/profile'), $filename);
-            $user->image = $filename;
+            $userDetail->profile_image = $filename;
         }
 
-        $user->name = $request->name;
-        $user->phone = $request->phone;
-        $user->save();
+        $userDetail->phone = $request->phone;
+        $userDetail->dob = $request->dob;
+        $userDetail->save();
 
         return back()->with('success', 'Profile updated successfully!');
     }
@@ -77,19 +84,24 @@ class SettingController extends Controller
     {
         $request->validate([
             'business_name' => 'nullable|string|max:255',
-            'name' => 'nullable|string|max:255',
-            'phone' => 'nullable|string|max:50',
             'address' => 'nullable|string|max:255',
+            'address2' => 'nullable|string|max:255',
+            'phone' => 'nullable|string|max:50',
+            'country' => 'nullable|string|max:255',
+            'city' => 'nullable|string|max:255',
         ]);
 
         $user = Auth::user();
+        $userDetail = $user->detail ?? $user->detail()->create([]);
 
-        $user->update([
-            'name' => TranslationHelper::translateToArabic($request->name),
-            'business_name' => TranslationHelper::translateToArabic($request->business_name),
-            'address' => TranslationHelper::translateToArabic($request->address),
-            'phone' => $request->phone,
-        ]);
+        $userDetail->business_name = TranslationHelper::translateToArabic($request->business_name);
+        $userDetail->address = TranslationHelper::translateToArabic($request->address);
+        $userDetail->address2 = TranslationHelper::translateToArabic($request->address2);
+        $userDetail->phone = $request->phone;
+        $userDetail->country = TranslationHelper::translateToArabic($request->country);
+        $userDetail->city = TranslationHelper::translateToArabic($request->city);
+
+        $userDetail->save();
 
         return back()->with('success', 'Business information updated successfully!');
     }

@@ -47,7 +47,6 @@ return array(
     'App\\Http\\Requests\\ProfileUpdateRequest' => $baseDir . '/app/Http/Requests/ProfileUpdateRequest.php',
     'App\\Mail\\NewEmployeeMail' => $baseDir . '/app/Mail/NewEmployeeMail.php',
     'App\\Mail\\OrderStatusChanged' => $baseDir . '/app/Mail/OrderStatusChanged.php',
-    'App\\Mail\\OrderTrackingUpdated' => $baseDir . '/app/Mail/OrderTrackingUpdated.php',
     'App\\Models\\Category' => $baseDir . '/app/Models/Category.php',
     'App\\Models\\City' => $baseDir . '/app/Models/City.php',
     'App\\Models\\Country' => $baseDir . '/app/Models/Country.php',

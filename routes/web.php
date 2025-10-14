@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Session;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\Admin\CityController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\StateController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\SettingController;
@@ -48,6 +49,11 @@ Route::middleware(['role:Admin'])->prefix('admin')->as('admin.')->group(function
     Route::put('/profile/update', [SettingController::class, 'updateProfile'])->name('profile.update');
     Route::put('/profile/password', [SettingController::class, 'updatePassword'])->name('password.update');
     Route::put('/profile/business', [SettingController::class, 'updateBusinessInfo'])->name('business.update');
+
+    Route::post('orders/{id}/update-status', [OrderController::class, 'status_change'])->name('orders.update-status');
+    Route::post('/admin/orders/{id}/send-email', [OrderController::class, 'sendOrderEmail'])
+    ->name('admin.orders.send-email');
+    Route::get('orders/{id}', [OrderController::class, 'show']);
 });
 
 

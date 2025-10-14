@@ -24,13 +24,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'phone',
-        'business_name',
-        'address',
-        'language_preference',
-           'google_id',
-          'facebook_id',
-          'avatar',
+        'google_id',
+        'facebook_id',
+        'avatar',
     ];
 
     /**
@@ -52,8 +48,6 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
         'name' => 'array',
-        'business_name' => 'array',
-        'address' => 'array',
     ];
 
     /**
@@ -64,6 +58,12 @@ class User extends Authenticatable
     public function detail()
     {
         return $this->hasOne(UserDetail::class, 'user_id');
+    }
+
+    // Orders 
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
     }
 
     // User has many roles (assuming you are using a roles table)
@@ -105,7 +105,7 @@ class User extends Authenticatable
      */
     protected function applyAutoTranslation()
     {
-        $fieldsToTranslate = ['name', 'business_name', 'address'];
+        $fieldsToTranslate = ['name'];
 
         foreach ($fieldsToTranslate as $field) {
             if (isset($this->{$field}) && is_string($this->{$field})) {
@@ -129,13 +129,5 @@ class User extends Authenticatable
         return $value;
     }
 
-    public function details()
-    {
-        return $this->hasOne(UserDetail::class);
-    }
-    public function orders()
-    {
-        return $this->hasMany(Order::class);
-    }
 
 }
