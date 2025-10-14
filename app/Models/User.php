@@ -28,6 +28,9 @@ class User extends Authenticatable
         'business_name',
         'address',
         'language_preference',
+           'google_id',
+          'facebook_id',
+          'avatar',
     ];
 
     /**
