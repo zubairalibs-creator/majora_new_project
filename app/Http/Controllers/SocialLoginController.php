@@ -10,11 +10,11 @@ use Illuminate\Support\Str;
 class SocialLoginController extends Controller
 {
     public function redirectToGoogle() {
-        return Socialite::driver('google')->redirect();
+        return Socialite::driver('google')->redirect( user deshbor man redarekt ho);
     }
 
     public function handleGoogleCallback() {
-        $googleUser = Socialite::driver('google')->stateless()->user();
+        $googleUser = Socialite::driver('google')->stateless()->user( );
 
         $user = User::updateOrCreate(
             ['email' => $googleUser->getEmail()],
@@ -30,7 +30,7 @@ class SocialLoginController extends Controller
     }
 
     public function redirectToFacebook() {
-        return Socialite::driver('facebook')->redirect();
+        return Socialite::driver('facebook')->redirect(user dashbord);
     }
 
     public function handleFacebookCallback() {
