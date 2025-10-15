@@ -2,11 +2,18 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\LocationController;
+use App\Http\Controllers\Admin\CityController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\StateController;
 use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\CountryController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\ProductFaqController;
 
 
 /*
@@ -25,45 +32,71 @@ Route::middleware(['web', 'auth'])->group(function () {
 
         // Admin routes
         Route::middleware(['role:Admin'])->prefix('admin')->as('admin.')->group(function () {
+
+                // 🌍 Location Management
+                Route::resource('countries', CountryController::class);
+                Route::resource('states', StateController::class);
+                Route::resource('cities', CityController::class);
       
-             Route::resource('category', CategoryController::class);
-             Route::get('admin.category/status/change/{id}', [CategoryController::class, 'status_change'])
-             ->name('category.status_change');
+                // AJAX endpoints for dependent dropdowns
+                Route::get('/states/{countryId}', [LocationController::class, 'states'])->name('ajax.states');
+                Route::get('/cities/{state}', [LocationController::class, 'cities'])->name('ajax.cities');
 
+                // ⚙️ Admin Settings / Profile
+                Route::get('/settings', [SettingController::class, 'index'])->name('settings');
+                Route::get('/profile', [SettingController::class, 'index'])->name('profile');
+                Route::put('/profile/update', [SettingController::class, 'updateProfile'])->name('profile.update');
+                Route::put('/profile/password', [SettingController::class, 'updatePassword'])->name('password.update');
+                Route::put('/profile/business', [SettingController::class, 'updateBusinessInfo'])->name('business.update');
 
+                // 🛒 Categories
+                Route::resource('category', CategoryController::class);
+                Route::get('admin.category/status/change/{id}', [CategoryController::class, 'status_change'])
+                ->name('category.status_change');
 
-              Route::resource('customers', CustomerController::class);
-              Route::get('customers/{customer}/orders', [CustomerController::class, 'orders'])
-              ->name('customers.orders');
+                // 👥 Customers
+                Route::resource('customers', CustomerController::class);
+                Route::get('customers/{customer}/orders', [CustomerController::class, 'orders'])
+                ->name('customers.orders');
 
+                // 🏷️ Products
+                Route::resource('product', ProductController::class);
+                Route::get('admin.product/status/change/{id}', [ProductController::class, 'status_change'])
+                ->name('product.status_change');
 
-        
-              Route::resource('product', ProductController::class);
-              Route::get('admin.product/status/change/{id}', [ProductController::class, 'status_change'])
-              ->name('product.status_change');
+                // 🧾 Orders
+                Route::resource('orders', OrderController::class);
+                Route::post('orders/{id}/update-status', [OrderController::class, 'status_change'])
+                ->name('orders.update-status');
+                Route::post('orders/{id}/send-email', [OrderController::class, 'sendOrderEmail'])
+                ->name('orders.send-email');
 
-      
+                // 🎟️ Coupons
+                Route::resource('coupons', CouponController::class);
+                Route::get('coupons/{id}/status-change', [CouponController::class, 'status_change'])
+                ->name('coupons.status_change');
 
-              Route::resource('orders', OrderController::class);
-        //       Route::get('admin.orders/{id}/status-change', [OrderController::class, 'status_change'])
-        //      ->name('orders.status_change');
-        //      Route::post('admin.orders/update-tracking/{id}', [OrderController::class, 'updateTracking'])
-        //         ->name('orders.update_tracking');
-
-                // Route::post('orders/{id}/update-status', [OrderController::class, 'status_change'])
-                // ->name('orders.update_status');
-
-
-              Route::resource('coupons', CouponController::class);
-             Route::get('admin.coupons/{id}/status-change', [CouponController::class, 'status_change'])->name('coupons.status_change');
-
-        
+                // Products FAQs
+                Route::get('/products/{product}/faqs', [ProductFaqController::class, 'index']);
+                Route::post('/products/{product}/faqs', [ProductFaqController::class, 'store']);
+                Route::put('/products/faqs/{faq}', [ProductFaqController::class, 'update']);
+                Route::delete('/products/faqs/{faq}', [ProductFaqController::class, 'destroy']); 
 
         });
 
         // Employee routes
         Route::middleware(['role:User'])->prefix('user')->as('user.')->group(function () {
             
+                // 👤 Profile
+                Route::get('/profile', [UserController::class, 'edit'])->name('profile.edit');
+                Route::put('/profile', [UserController::class, 'update'])->name('profile.update');
+                Route::delete('/profile', [UserController::class, 'destroy'])->name('profile.destroy');
+                Route::put('/password/update', [UserController::class, 'updatePassword'])->name('password.update');
+
+                // 🧾 Orders
+                Route::get('/orders', [UserController::class, 'webOrders'])->name('orders.index');
+                Route::get('/orders/{id}/json', [UserController::class, 'orderDetailsJson'])->name('orders.show.json'); 
+                Route::get('/orders/{id}/tracking', [UserController::class, 'orderTracking'])->name('orders.tracking'); 
         });
 
 });

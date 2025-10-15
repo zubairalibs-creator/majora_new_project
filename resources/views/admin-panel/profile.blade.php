@@ -138,15 +138,30 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-4 mb-3">
                                     <label>Country</label>
-                                    <input type="text" name="country" class="form-control"
-                                        value="{{ old('country', optional(auth()->user()->detail)->country) }}">
+                                    <select name="country_id" class="form-control" id="countrySelect">
+                                        <option value="">Select Country</option>
+                                        @foreach($countries as $country)
+                                            <option value="{{ $country->id }}" {{ optional(auth()->user()->detail)->country_id == $country->id ? 'selected' : '' }}>
+                                                {{ $country->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-4 mb-3">
+                                    <label>State</label>
+                                    <select name="state_id" class="form-control" id="stateSelect">
+                                        <option value="">Select State</option>
+                                        {{-- States will be populated via JS --}}
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
                                     <label>City</label>
-                                    <input type="text" name="city" class="form-control"
-                                        value="{{ old('city', optional(auth()->user()->detail)->city) }}">
+                                    <select name="city_id" class="form-control" id="citySelect">
+                                        <option value="">Select City</option>
+                                        {{-- Cities will be populated via JS --}}
+                                    </select>
                                 </div>
                             </div>
 
@@ -165,5 +180,42 @@
             img.src = URL.createObjectURL(event.target.files[0]);
             img.style.display = 'block';
         }
+
+        const states = @json(App\Models\State::all());
+        const cities = @json(App\Models\City::all());
+
+        document.getElementById('countrySelect').addEventListener('change', function() {
+            const countryId = this.value;
+            const stateSelect = document.getElementById('stateSelect');
+            stateSelect.innerHTML = '<option value="">Select State</option>';
+
+            states.filter(s => s.country_id == countryId).forEach(s => {
+                const option = document.createElement('option');
+                option.value = s.id;
+                option.textContent = s.name;
+                if ({{ optional(auth()->user()->detail)->state_id ?? 'null' }} == s.id) option.selected = true;
+                stateSelect.appendChild(option);
+            });
+
+            stateSelect.dispatchEvent(new Event('change')); // populate cities
+        });
+
+        document.getElementById('stateSelect').addEventListener('change', function() {
+            const stateId = this.value;
+            const citySelect = document.getElementById('citySelect');
+            citySelect.innerHTML = '<option value="">Select City</option>';
+
+            cities.filter(c => c.state_id == stateId).forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = c.name;
+                if ({{ optional(auth()->user()->detail)->city_id ?? 'null' }} == c.id) option.selected = true;
+                citySelect.appendChild(option);
+            });
+        });
+
+        // Trigger on page load
+        document.getElementById('countrySelect').dispatchEvent(new Event('change'));
+
     </script>
 </x-app-layout>

@@ -102,18 +102,18 @@
       @elseif(userHasRole('User'))
 
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('dashboard') ? 'active bg-dark text-white' : 'text-dark' }}" 
-            href="{{ route('dashboard') }}">
+          <a class="nav-link {{ request()->routeIs('user.profile.edit') ? 'active bg-dark text-white' : 'text-dark' }}" 
+              href="{{ route('user.profile.edit') }}">
               <i class="material-symbols-rounded opacity-5">dashboard</i>
-              <span class="nav-link-text ms-1">User Check</span>
+              <span class="nav-link-text ms-1">My Profile</span>
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('dashboard') ? 'active bg-dark text-white' : 'text-dark' }}" 
-            href="{{ route('dashboard') }}">
-              <i class="material-symbols-rounded opacity-5">dashboard</i>
-              <span class="nav-link-text ms-1">User Check</span>
+          <a class="nav-link {{ request()->routeIs('user.orders.index') ? 'active bg-dark text-white' : 'text-dark' }}" 
+            href="{{ route('user.orders.index') }}">
+              <i class="material-symbols-rounded opacity-5">shopping_cart</i>
+              <span class="nav-link-text ms-1">My Orders</span>
           </a>
         </li>
 

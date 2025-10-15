@@ -155,49 +155,54 @@
         const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
         const updateStatusUrl = "{{ route('admin.orders.update-status', ['id' => '__ID__']) }}";
 
-        // View Order
+        // 🔍 View Order Details
         document.querySelectorAll('.view-order-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const id = btn.dataset.id;
                 detailsDiv.innerHTML = 'Loading...';
-                fetch(`/admin/orders/${id}`)
+                fetch(`/api/admin/orders/${id}`)
                     .then(res => res.json())
                     .then(data => {
-                        if(data.status) {
+                        if (data.status) {
                             const order = data.order;
                             let total = 0;
-                            let html = `<div class="mb-3">
-                                <p><strong>Order ID:</strong> ${order.id}</p>
-                                <p><strong>Status:</strong> ${order.status}</p>
-                                <p><strong>Name:</strong> ${order.user?.name ?? 'N/A'}</p>
-                                <p><strong>Email:</strong> ${order.user?.email ?? 'N/A'}</p>
-                                <p><strong>Phone:</strong> ${order.user_detail?.phone ?? 'N/A'}</p>
-                                <p><strong>Address:</strong> ${order.user_detail?.address ?? 'N/A'}</p>
-                                <p><strong>City:</strong> ${order.user_detail?.city ?? 'N/A'}</p>
-                                <p><strong>Country:</strong> ${order.user_detail?.country ?? 'N/A'}</p>
-                            </div><hr>
-                            <h5>Items:</h5>
-                            <table class="table table-sm table-bordered">
-                                <thead class="bg-dark text-white"><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody>`;
-
+                            let html = `
+                                <div class="mb-3">
+                                    <p><strong>Order ID:</strong> ${order.id}</p>
+                                    <p><strong>Status:</strong> ${order.status}</p>
+                                    <p><strong>Name:</strong> ${order.user?.name ?? 'N/A'}</p>
+                                    <p><strong>Email:</strong> ${order.user?.email ?? 'N/A'}</p>
+                                    <p><strong>Phone:</strong> ${order.user_detail?.phone ?? 'N/A'}</p>
+                                    <p><strong>Address:</strong> ${order.user_detail?.address ?? 'N/A'}</p>
+                                    <p><strong>City:</strong> ${order.user_detail?.city ?? 'N/A'}</p>
+                                    <p><strong>Country:</strong> ${order.user_detail?.country ?? 'N/A'}</p>
+                                </div><hr>
+                                <h5>Items:</h5>
+                                <table class="table table-sm table-bordered">
+                                    <thead class="bg-dark text-white">
+                                        <tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+                                    </thead>
+                                    <tbody>`;
                             order.items.forEach(item => {
                                 const itemTotal = item.quantity * item.price;
                                 total += itemTotal;
-                                html += `<tr>
-                                    <td>${item.product?.title ?? 'N/A'}</td>
-                                    <td>${item.quantity}</td>
-                                    <td>${Number(item.price).toFixed(2)}</td>
-                                    <td>${itemTotal.toFixed(2)}</td>
-                                </tr>`;
+                                html += `
+                                    <tr>
+                                        <td>${item.product?.title ?? 'N/A'}</td>
+                                        <td>${item.quantity}</td>
+                                        <td>${Number(item.price).toFixed(2)}</td>
+                                        <td>${itemTotal.toFixed(2)}</td>
+                                    </tr>`;
                             });
                             html += `</tbody></table>
-                                     <h5 class="text-end fw-bold">Total: PKR ${total.toFixed(2)}</h5>`;
+                                    <h5 class="text-end fw-bold">Total: PKR ${total.toFixed(2)}</h5>`;
                             detailsDiv.innerHTML = html;
                         } else {
                             detailsDiv.innerHTML = '<p class="text-danger">Failed to load order details.</p>';
                         }
                         modal.show();
-                    }).catch(err => {
+                    })
+                    .catch(err => {
                         console.error(err);
                         detailsDiv.innerHTML = '<p class="text-danger">Something went wrong.</p>';
                         modal.show();
@@ -205,6 +210,7 @@
             });
         });
 
+        // ⚙️ Update Status + Send Email
         document.querySelectorAll('.update-status').forEach(btn => {
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -214,10 +220,9 @@
                 if (this.dataset.status) payload.status = this.dataset.status;
                 if (this.dataset.tracking) payload.tracking_status = this.dataset.tracking;
 
-                // Replace placeholder dynamically
-                const url = updateStatusUrl.replace('__ID__', id);
+                const url = `/api/admin/orders/${id}/update-status`;
 
-                // Step 1: Update status first
+                // Step 1️⃣: Update status
                 fetch(url, {
                     method: 'POST',
                     headers: {
@@ -231,8 +236,9 @@
                     if (data.success) {
                         alert(data.message);
 
-                        // Step 2: Send email in background
-                        const emailUrl = `/admin/admin/orders/${id}/send-email`;
+                        // Step 2️⃣: Send email AFTER status updated
+                        const emailUrl = `/api/admin/orders/${id}/send-email`;
+
                         fetch(emailUrl, {
                             method: 'POST',
                             headers: { 'X-CSRF-TOKEN': csrfToken }
@@ -240,20 +246,20 @@
                         .then(res => res.json())
                         .then(emailData => {
                             if (emailData.success) {
-                                console.log('📧 Email sent successfully!');
                                 alert('📧 Confirmation email sent to customer!');
                             } else {
-                                console.warn('⚠️ Email sending failed.');
                                 alert('⚠️ Order updated but email not sent.');
                             }
+
+                            // ✅ Reload AFTER everything done
+                            location.reload();
                         })
                         .catch(err => {
                             console.error('Email send failed:', err);
                             alert('⚠️ Order updated but email could not be sent.');
+                            location.reload();
                         });
 
-                        // Optional: Reload or refresh UI manually
-                        location.reload();
                     } else {
                         alert('❌ Failed to update order.');
                     }
@@ -266,4 +272,5 @@
         });
     });
     </script>
+
 </x-app-layout>

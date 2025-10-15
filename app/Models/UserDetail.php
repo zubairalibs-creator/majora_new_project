@@ -17,10 +17,12 @@ class UserDetail extends Model
         'business_name',
         'address',
         'address2',
-        'city',
-        'country',
         'dob',
         'profile_image',
+        'country_id', 
+        'state_id', 
+        'city_id',
+        'zip_code'
     ];
     protected $casts = [
         'business_name' => 'array',
@@ -29,6 +31,16 @@ class UserDetail extends Model
         'city' => 'array',
         'country' => 'array',
     ];
+
+    public function country() {
+        return $this->belongsTo(Country::class);
+    }
+    public function state() {
+        return $this->belongsTo(State::class);
+    }
+    public function city() {
+        return $this->belongsTo(City::class);
+    }
 
     public function user()
     {

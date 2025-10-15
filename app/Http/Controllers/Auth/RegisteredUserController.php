@@ -50,8 +50,11 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
+        // Send verification mail
+        $user->sendEmailVerificationNotification();
+
         Auth::login($user);
 
-        return redirect(RouteServiceProvider::HOME);
+        return redirect()->route('verification.notice');
     }
 }

@@ -1,0 +1,211 @@
+<x-app-layout>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <div class="container py-4">
+        <div class="card shadow border-0">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">My Profile</h5>
+            </div>
+            <div class="card-body">
+
+                {{-- Flash messages --}}
+                @if (session('success'))
+                    <div class="alert alert-success alert-dismissible fade show">
+                        {{ session('success') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+
+                <ul class="nav nav-tabs" id="settingsTab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#profileTab">Profile Info</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#passwordTab">Change Password</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#addressTab">Address & Location</a>
+                    </li>
+                </ul>
+
+                <div class="tab-content pt-3">
+                    {{-- Profile Info --}}
+                    <div class="tab-pane fade show active" id="profileTab">
+                        <form method="POST" action="{{ route('user.profile.update') }}" enctype="multipart/form-data">
+                            @csrf
+                            @method('PUT')
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>Name</label>
+                                    <input type="text" name="name" class="form-control"
+                                        value="{{ old('name', auth()->user()->name) }}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label>Email</label>
+                                    <input type="email" name="email" class="form-control"
+                                        value="{{ old('email', auth()->user()->email) }}">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label>Phone</label>
+                                    <input type="text" name="phone" class="form-control"
+                                        value="{{ old('phone', optional(auth()->user()->details)->phone) }}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label>Date of Birth</label>
+                                    <input type="date" name="dob" class="form-control"
+                                        value="{{ old('dob', optional(auth()->user()->details)->dob) }}">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>About</label>
+                                <textarea name="about" class="form-control" rows="3" placeholder="Tell something about yourself...">{{ old('about', optional(auth()->user()->details)->about) }}</textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Profile Picture</label>
+                                <input type="file" name="profile_image" class="form-control" onchange="previewImage(event)">
+                                <img id="imagePreview"
+                                    src="{{ optional(auth()->user()->details)->profile_image ? asset('storage/' . optional(auth()->user()->details)->profile_image) : '#' }}"
+                                    alt="Preview"
+                                    style="max-height:120px; margin-top:10px; {{ optional(auth()->user()->details)->profile_image ? '' : 'display:none;' }}">
+                            </div>
+
+                            <button type="submit" class="btn btn-dark">Save Changes</button>
+                        </form>
+                    </div>
+
+                    {{-- Change Password --}}
+                    <div class="tab-pane fade" id="passwordTab">
+                        <form method="POST" action="{{ route('user.password.update') }}">
+                            @csrf
+                            @method('PUT')
+
+                            <div class="mb-3">
+                                <label>Current Password</label>
+                                <input type="password" name="current_password" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>New Password</label>
+                                <input type="password" name="password" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Confirm New Password</label>
+                                <input type="password" name="password_confirmation" class="form-control" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-dark">Change Password</button>
+                        </form>
+                    </div>
+
+
+                    {{-- Address Info --}}
+                    <div class="tab-pane fade" id="addressTab">
+                        <form method="POST" action="{{ route('user.profile.update') }}">
+                            @csrf
+                            @method('PUT')
+
+                            <div class="mb-3">
+                                <label>Address</label>
+                                <textarea name="address" class="form-control" rows="2">{{ old('address', optional(auth()->user()->details)->address) }}</textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Address 2</label>
+                                <textarea name="address2" class="form-control" rows="2">{{ old('address2', optional(auth()->user()->details)->address2) }}</textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label>Country</label>
+                                    <select name="country_id" id="countrySelect" class="form-control">
+                                        <option value="">Select Country</option>
+                                        @foreach($countries as $country)
+                                            <option value="{{ $country->id }}" {{ optional(auth()->user()->details)->country_id == $country->id ? 'selected' : '' }}>
+                                                {{ $country->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label>State</label>
+                                    <select name="state_id" id="stateSelect" class="form-control">
+                                        <option value="">Select State</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label>City</label>
+                                    <select name="city_id" id="citySelect" class="form-control">
+                                        <option value="">Select City</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Zip Code</label>
+                                <input type="text" name="zip_code" class="form-control"
+                                       value="{{ old('zip_code', optional(auth()->user()->details)->zip_code) }}">
+                            </div>
+
+                            <button type="submit" class="btn btn-dark">Update Address</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const img = document.getElementById('imagePreview');
+            img.src = URL.createObjectURL(event.target.files[0]);
+            img.style.display = 'block';
+        }
+
+        const states = @json(App\Models\State::all());
+        const cities = @json(App\Models\City::all());
+        const selectedStateId = @json(optional(auth()->user()->details)->state_id);
+        const selectedCityId = @json(optional(auth()->user()->details)->city_id);
+
+        document.getElementById('countrySelect').addEventListener('change', function() {
+            const countryId = this.value;
+            const stateSelect = document.getElementById('stateSelect');
+            stateSelect.innerHTML = '<option value="">Select State</option>';
+
+            states.filter(s => s.country_id == countryId).forEach(s => {
+                const option = document.createElement('option');
+                option.value = s.id;
+                option.textContent = s.name;
+                if (selectedStateId == s.id) option.selected = true;
+                stateSelect.appendChild(option);
+            });
+
+            stateSelect.dispatchEvent(new Event('change'));
+        });
+
+        document.getElementById('stateSelect').addEventListener('change', function() {
+            const stateId = this.value;
+            const citySelect = document.getElementById('citySelect');
+            citySelect.innerHTML = '<option value="">Select City</option>';
+
+            cities.filter(c => c.state_id == stateId).forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = c.name;
+                if (selectedCityId == c.id) option.selected = true;
+                citySelect.appendChild(option);
+            });
+        });
+
+        document.getElementById('countrySelect').dispatchEvent(new Event('change'));
+    </script>
+</x-app-layout>

@@ -1,15 +1,10 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\LocationController;
-use App\Http\Controllers\Admin\CityController;
-use App\Http\Controllers\Admin\OrderController;
-use App\Http\Controllers\Admin\StateController;
-use App\Http\Controllers\Admin\CountryController;
-use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\SocialLoginController;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 // 🌐 Language Switcher
 Route::get('/lang/{lang}', function($lang){
@@ -28,35 +23,31 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// 👤 Profile Routes
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
+// Email Verification Routes
+Route::get('/email/verify', function () {
+    return view('auth.verify-email');
+})->middleware('auth')->name('verification.notice');
+
+Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+    $request->fulfill();
+    return redirect('/dashboard')->with('success', 'Email verified successfully!');
+})->middleware(['auth', 'signed'])->name('verification.verify');
+
+Route::post('/email/verification-notification', function (Request $request) {
+    $request->user()->sendEmailVerificationNotification();
+    return back()->with('success', 'Verification link has been resent to your email.');
+})->middleware(['auth', 'throttle:6,1'])->name('verification.send');
+
+
 
 // 🧭 Admin Routes
 Route::middleware(['role:Admin'])->prefix('admin')->as('admin.')->group(function () {
-    Route::resource('/countries', CountryController::class);
-    Route::resource('/states', StateController::class);
-    Route::resource('/cities', CityController::class);
 
-    Route::get('/ajax/states/{country}', [LocationController::class,'states']);
-    Route::get('/ajax/cities/{state}', [LocationController::class,'cities']);
-
-    Route::get('/settings', [SettingController::class, 'index'])->name('settings');
-    Route::get('/profile', [SettingController::class, 'index'])->name('profile');
-    Route::put('/profile/update', [SettingController::class, 'updateProfile'])->name('profile.update');
-    Route::put('/profile/password', [SettingController::class, 'updatePassword'])->name('password.update');
-    Route::put('/profile/business', [SettingController::class, 'updateBusinessInfo'])->name('business.update');
-
-    Route::post('orders/{id}/update-status', [OrderController::class, 'status_change'])->name('orders.update-status');
-    Route::post('/admin/orders/{id}/send-email', [OrderController::class, 'sendOrderEmail'])
-    ->name('admin.orders.send-email');
-    Route::get('orders/{id}', [OrderController::class, 'show']);
 });
 
-
+Route::middleware(['role:User'])->prefix('user')->as('user.')->group(function () {
+   
+});
 
 Route::get('auth/google', [SocialLoginController::class, 'redirectToGoogle'])->name('google.login');
 Route::get('auth/google/callback', [SocialLoginController::class, 'handleGoogleCallback']);

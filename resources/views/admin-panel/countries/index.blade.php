@@ -29,14 +29,6 @@
                                     <td>{{ $country->name }}</td>
                                     <td>{{ $country->iso_code ?? '—' }}</td>
 
-                                    <td>
-                                        @if ($country->status == 1)
-                                            <span class="badge bg-success">Active</span>
-                                        @else
-                                            <span class="badge bg-danger">Inactive</span>
-                                        @endif
-                                    </td>
-
                                     <td class="text-center">
                                         <a href="{{ route('admin.countries.edit', $country->id) }}" class="btn btn-sm btn-primary">Edit</a>
 

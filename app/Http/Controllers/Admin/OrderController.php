@@ -3,45 +3,44 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Order;
-use App\Models\Coupon;
 use App\Models\Category;
 use Illuminate\Http\Request;
-use App\Mail\OrderStatusChanged;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Mail;
+use App\Mail\OrderStatusChanged;
 
 class OrderController extends Controller
 {
     /**
-     * Display filtered orders
+     * Display filtered orders list
      */
     public function index(Request $request)
     {
         $query = Order::with(['user', 'user_detail', 'items.product'])->latest();
 
-        // Status filter
+        // Filter by Status
         if ($request->filled('status') && $request->status !== 'All') {
             $query->where('status', $request->status);
         }
 
-        // Tracking status filter
+        // Filter by Tracking Status
         if ($request->filled('tracking_status') && $request->tracking_status !== 'All') {
             $query->where('tracking_status', $request->tracking_status);
         }
 
-        // Coupon code search
+        // Filter by Coupon Code
         if ($request->filled('coupon_code')) {
             $query->where('coupon_code', 'LIKE', '%' . $request->coupon_code . '%');
         }
 
-        // Category filter (through product -> category pivot)
+        // Filter by Category (through product relation)
         if ($request->filled('category') && $request->category !== 'All') {
             $query->whereHas('items.product.categories', function ($q) use ($request) {
                 $q->where('categories.id', $request->category);
             });
         }
 
-        // Coupon applied / not applied filter
+        // Filter by Coupon Applied or Not
         if ($request->filled('coupon_products') && $request->coupon_products !== 'All') {
             if ($request->coupon_products === 'Yes') {
                 $query->whereNotNull('coupon_code');
@@ -57,7 +56,7 @@ class OrderController extends Controller
     }
 
     /**
-     * Show order details via AJAX
+     * Show order details (AJAX)
      */
     public function show($id)
     {
@@ -66,15 +65,18 @@ class OrderController extends Controller
         if (!$order) {
             return response()->json([
                 'status' => false,
-                'message' => 'Order not found'
+                'message' => '❌ Order not found.'
             ]);
         }
 
-        // Prepare clean JSON for frontend
+        // Prepare order data cleanly
         $orderData = [
             'id' => $order->id,
+            'order_number' => $order->order_number,
             'status' => $order->status,
+            'tracking_status' => $order->tracking_status,
             'total_amount' => $order->total_amount,
+            'coupon_code' => $order->coupon_code ?? 'N/A',
             'user' => [
                 'name' => $order->user->name ?? 'N/A',
                 'email' => $order->user->email ?? 'N/A',
@@ -85,13 +87,14 @@ class OrderController extends Controller
                 'city' => $order->user_detail->city ?? 'N/A',
                 'country' => $order->user_detail->country ?? 'N/A',
             ],
-            'items' => $order->items->map(function($item) {
+            'items' => $order->items->map(function ($item) {
                 return [
-                    'quantity' => $item->quantity,
-                    'price' => $item->price,
                     'product' => [
-                        'title' => $item->product->title ?? $item->product->name ?? 'N/A'
-                    ]
+                        'title' => $item->product->title ?? $item->product->name ?? 'N/A',
+                    ],
+                    'quantity' => $item->quantity,
+                    'price' => number_format($item->price, 2), // ✅ proper format
+                    'subtotal' => number_format($item->quantity * $item->price, 2), // ✅ subtotal added
                 ];
             }),
         ];
@@ -103,17 +106,17 @@ class OrderController extends Controller
     }
 
     /**
-     * Order status change + Mail send 
+     * Change Order or Tracking Status
      */
     public function status_change(Request $request, $id)
     {
         $order = Order::findOrFail($id);
 
-        if($request->has('status')) {
+        if ($request->has('status')) {
             $order->status = $request->status;
         }
 
-        if($request->has('tracking_status')) {
+        if ($request->has('tracking_status')) {
             $order->tracking_status = $request->tracking_status;
         }
 
@@ -125,37 +128,41 @@ class OrderController extends Controller
         ]);
     }
 
+    /**
+     * Send Order Status Email
+     */
     public function sendOrderEmail($id)
     {
-        $order = Order::with('user')->findOrFail($id);
-
         try {
-            if ($order->user && $order->user->email) {
-                \Log::info('📧 Trying to send email to: ' . $order->user->email);
-                \Mail::to($order->user->email)->send(new \App\Mail\OrderStatusChanged($order, $order->status));
-                \Log::info('✅ Email sent successfully to: ' . $order->user->email);
-            } else {
-                \Log::warning('⚠️ No email address found for order ID: ' . $order->id);
+            $order = Order::with(['user', 'items.product'])->findOrFail($id);
+
+            if (!$order->user || !$order->user->email) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No customer email found.'
+                ], 404);
             }
+
+            // 📩 Send Email using Mailable
+            $oldStatus = $order->getOriginal('status') ?? 'Pending';
+            Mail::to($order->user->email)->send(new OrderStatusChanged($order, $oldStatus));
 
             return response()->json([
                 'success' => true,
-                'message' => '📧 Email sent successfully!'
+                'message' => '📧 Email sent successfully to customer!'
             ]);
 
         } catch (\Exception $e) {
-            \Log::error('❌ Email send failed for order ID ' . $order->id . ': ' . $e->getMessage());
-            \Log::error($e->getTraceAsString()); // 👈 this line will log full error details
-
+            \Log::error('API Email Send Error: ' . $e->getMessage());
             return response()->json([
                 'success' => false,
-                'message' => '⚠️ Email send failed. Check laravel.log for details.'
-            ]);
+                'message' => 'Email sending failed. ' . $e->getMessage()
+            ], 500);
         }
     }
 
     /**
-     * Delete an order
+     * Delete an Order
      */
     public function destroy(Order $order)
     {

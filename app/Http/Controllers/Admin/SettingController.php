@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\Country;
 use Illuminate\Http\Request;
 use App\Helpers\TranslationHelper;
 use Illuminate\Support\Facades\App;
@@ -18,7 +19,8 @@ class SettingController extends Controller
     {
         $user = Auth::user();
         $user->load('detail');
-        return view('admin-panel.profile', compact('user'));
+        $countries = Country::all();
+        return view('admin-panel.profile', compact('user', 'countries'));
     }
 
     /**
@@ -87,8 +89,9 @@ class SettingController extends Controller
             'address' => 'nullable|string|max:255',
             'address2' => 'nullable|string|max:255',
             'phone' => 'nullable|string|max:50',
-            'country' => 'nullable|string|max:255',
-            'city' => 'nullable|string|max:255',
+            'country_id' => 'nullable|exists:countries,id',
+            'state_id' => 'nullable|exists:states,id',
+            'city_id' => 'nullable|exists:cities,id',
         ]);
 
         $user = Auth::user();
@@ -98,8 +101,9 @@ class SettingController extends Controller
         $userDetail->address = TranslationHelper::translateToArabic($request->address);
         $userDetail->address2 = TranslationHelper::translateToArabic($request->address2);
         $userDetail->phone = $request->phone;
-        $userDetail->country = TranslationHelper::translateToArabic($request->country);
-        $userDetail->city = TranslationHelper::translateToArabic($request->city);
+        $userDetail->country_id = $request->country_id;
+        $userDetail->state_id = $request->state_id;
+        $userDetail->city_id = $request->city_id;
 
         $userDetail->save();
 

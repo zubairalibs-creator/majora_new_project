@@ -68,7 +68,7 @@
             let stateSelect = document.getElementById('state');
             stateSelect.innerHTML = '<option value="">Loading...</option>';
 
-            fetch(`/admin/get-states/${countryId}`)
+            fetch(`/admin/states/${countryId}`)
                 .then(response => response.json())
                 .then(data => {
                     let options = '<option value="">-- Select State --</option>';
@@ -76,6 +76,9 @@
                         options += `<option value="${state.id}">${state.name}</option>`;
                     });
                     stateSelect.innerHTML = options;
+                });
+                .catch(() => {
+                    stateSelect.innerHTML = '<option value="">Error loading states</option>';
                 });
         });
     </script>

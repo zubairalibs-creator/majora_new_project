@@ -31,14 +31,6 @@
                                     <td>{{ $city->state->name ?? '—' }}</td>
                                     <td>{{ $city->state->country->name ?? '—' }}</td>
 
-                                    <td>
-                                        @if ($city->status == 1)
-                                            <span class="badge bg-success">Active</span>
-                                        @else
-                                            <span class="badge bg-danger">Inactive</span>
-                                        @endif
-                                    </td>
-
                                     <td class="text-center">
                                         <a href="{{ route('admin.cities.edit', $city->id) }}" class="btn btn-sm btn-primary">Edit</a>
 
