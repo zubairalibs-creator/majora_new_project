@@ -1,0 +1,288 @@
+
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background-color: white;
+      color: #000;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #343a40;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+    }
+
+    .navbar-icons i {
+      font-size: 1.4rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .navbar .dropdown-toggle::after {
+      display: none;
+    }
+
+    /* Desktop */
+    @media (min-width: 992px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding-bottom: 0.5rem;
+      }
+
+      .navbar-brand {
+        margin: 10px auto;
+      }
+
+      .navbar-collapse {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+
+      .navbar-nav {
+        flex-direction: row;
+        gap: 1.2rem;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .navbar-icons {
+        display: flex;
+        gap: 15px;
+        justify-content: flex-end;
+        margin-right: 20px;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 991px) {
+      .navbar-brand {
+        margin: 0 auto;
+      }
+
+      .navbar-toggler {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+      }
+
+      .navbar-collapse {
+        text-align: center;
+        background-color: #343a40;
+        border-radius: 0 0 15px 15px;
+        padding-bottom: 15px;
+      }
+
+      .navbar-nav {
+        flex-direction: column;
+      }
+
+      .navbar-icons {
+        justify-content: center;
+        margin-top: 10px;
+        display: flex;
+        gap: 20px;
+      }
+    }
+
+    /* Collection Cards */
+    .collection-card img {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 10px;
+    }
+
+    .custom-img {
+      height: 170px;
+      object-fit: cover;
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .custom-img-large {
+      height: 550px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .discount-badge {
+      border-radius: 30px;
+      color: red;
+      border: 1px solid red;
+      background: rgb(240, 162, 162);
+      padding: 0.3rem 0.9rem;
+      font-weight: 500;
+      cursor: default;
+    }
+
+    /* Men Section */
+    .men-section {
+      background-color: #f8f8f8;
+      padding: 40px 0;
+      margin-top: -20px;
+    }
+
+    .men-section .small-images img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Newsletter Section */
+    .litel button {
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer a {
+      color: white !important;
+      text-decoration: none !important;
+    }
+
+    @media (max-width: 767px) {
+      .footer .d-flex.justify-content-left {
+        justify-content: center !important;
+      }
+    }
+
+
+    .price-slider-container {
+      position: relative;
+      width: 100%;
+    }
+
+    /* Dual range track */
+    .dual-range {
+      -webkit-appearance: none;
+      width: 80%;
+      height: 7px;
+      border-radius: 5px;
+      background: #000;
+      outline: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    /* Chrome & Safari thumb */
+    .dual-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #000;
+      border: 2px solid #000;
+      cursor: pointer;
+      margin-top: 0;
+      /* already centered by transform */
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Firefox thumb */
+    .dual-range::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #000;
+      border: 2px solid #000;
+      cursor: pointer;
+    }
+
+    .color-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .color-circle i {
+      display: none;
+      /* hide check icon by default */
+    }
+
+    .color-circle.selected i {
+      display: block;
+      /* show check icon for selected */
+    }
+
+
+    .size-btn {
+      border-radius: 30px;
+      padding: 6px 16px;
+      border: 1px solid #ccc;
+      background-color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+
+    .apply-btn {
+      width: 100%;
+      border-radius: 30px;
+      padding: 10px 30px;
+      border: none;
+      background-color: #000;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+
+
+    .sort-dropdown select.form-select {
+      background-color: #ffe6f0;
+      border: none;
+      border-radius: 30px;
+      appearance: none;
+      /* remove default arrow */
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-left: 12px;
+      padding-right: 2.5rem;
+      /* space for icon */
+      height: 36px;
+      color: #000;
+      cursor: pointer;
+    }
+
+
+    ul li {
+      font-size: 14px;
+      /* smaller font size */
+      cursor: pointer;
+    }
+
+
+    .page-link {
+      /* rounded pagination buttons */
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .page-item.active .page-link {
+      background-color: #000;
+      color: #fff;
+      border-color: #000;
+    }
+
+    .page-link:hover {
+      background-color: #333;
+      color: #fff;
+    }
+  

@@ -7,6 +7,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\SocialLoginController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use App\Http\Controllers\HomeController;
 
 // 🌐 Language Switcher
 Route::get('/lang/{lang}', function($lang){
@@ -16,9 +17,10 @@ Route::get('/lang/{lang}', function($lang){
 })->name('lang.switch');
 
 // 🏠 Home
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home.index');
+Route::get('/category', [HomeController::class, 'category'])->name('home.category');
+Route::get('/product', [HomeController::class, 'product'])->name('home.product');
+
 
 // 🧑‍💻 Dashboard
 Route::get('/dashboard', function () {
