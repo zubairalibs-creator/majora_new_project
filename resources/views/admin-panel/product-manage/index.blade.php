@@ -30,7 +30,7 @@
                         <tbody>
                             @forelse ($products as $product)
                                 <tr>
-                                    <td>{{ $product->id }}</td>
+                                    <td>{{ $loop->iteration }}</td>
                                     <td>{{ $product->title }}</td>
                                     <td>
                                         @foreach($product->categories as $category)

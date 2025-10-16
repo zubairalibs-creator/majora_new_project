@@ -38,10 +38,6 @@ Route::middleware(['web', 'auth'])->group(function () {
                 Route::resource('states', StateController::class);
                 Route::resource('cities', CityController::class);
       
-                // AJAX endpoints for dependent dropdowns
-                Route::get('/states/{countryId}', [LocationController::class, 'states'])->name('ajax.states');
-                Route::get('/cities/{state}', [LocationController::class, 'cities'])->name('ajax.cities');
-
                 // ⚙️ Admin Settings / Profile
                 Route::get('/settings', [SettingController::class, 'index'])->name('settings');
                 Route::get('/profile', [SettingController::class, 'index'])->name('profile');
@@ -83,6 +79,11 @@ Route::middleware(['web', 'auth'])->group(function () {
                 Route::delete('/products/faqs/{faq}', [ProductFaqController::class, 'destroy']); 
 
         });
+
+        // AJAX endpoints for dependent dropdowns
+        Route::get('/states/{countryId}', [LocationController::class, 'states'])->name('ajax.states');
+        Route::get('/cities/{state}', [LocationController::class, 'cities'])->name('ajax.cities');
+
 
         // Employee routes
         Route::middleware(['role:User'])->prefix('user')->as('user.')->group(function () {

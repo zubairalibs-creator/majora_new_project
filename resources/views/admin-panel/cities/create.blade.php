@@ -68,15 +68,19 @@
             let stateSelect = document.getElementById('state');
             stateSelect.innerHTML = '<option value="">Loading...</option>';
 
+            // Fetch states for the selected country
             fetch(`/admin/states/${countryId}`)
-                .then(response => response.json())
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.json();
+                })
                 .then(data => {
                     let options = '<option value="">-- Select State --</option>';
                     data.forEach(state => {
                         options += `<option value="${state.id}">${state.name}</option>`;
                     });
                     stateSelect.innerHTML = options;
-                });
+                })
                 .catch(() => {
                     stateSelect.innerHTML = '<option value="">Error loading states</option>';
                 });

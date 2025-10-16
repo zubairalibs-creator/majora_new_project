@@ -84,6 +84,16 @@ class Category extends Model
         });
     }
 
+    /**
+     * Apply translation to the category field
+     */
+    protected function applyTranslation()
+    {
+        if (isset($this->category) && is_string($this->category)) {
+            $this->category = TranslationHelper::translateToArabic($this->category);
+        }
+    }
+
     // Automatically return value based on current locale
     public function getAttributeValue($key)
     {

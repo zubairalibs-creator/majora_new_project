@@ -3,6 +3,8 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\LocationController;
 use App\Http\Controllers\SocialLoginController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
@@ -42,12 +44,19 @@ Route::post('/email/verification-notification', function (Request $request) {
 
 // 🧭 Admin Routes
 Route::middleware(['role:Admin'])->prefix('admin')->as('admin.')->group(function () {
-
+    Route::get('/states/{countryId}', [LocationController::class, 'states'])->name('admin.ajax.states');
+    Route::get('/cities/{stateId}', [LocationController::class, 'cities'])->name('admin.ajax.cities');
 });
 
 Route::middleware(['role:User'])->prefix('user')->as('user.')->group(function () {
    
 });
+
+// Nomod Payment method 
+Route::get('/pay', [PaymentController::class, 'showForm'])->name('nomod.form');
+Route::post('/nomod/create', [PaymentController::class, 'createPayment'])->name('nomod.create');
+Route::get('/nomod/return', [PaymentController::class, 'return'])->name('nomod.return');
+Route::post('/nomod/webhook', [PaymentController::class, 'webhook'])->name('nomod.webhook');
 
 Route::get('auth/google', [SocialLoginController::class, 'redirectToGoogle'])->name('google.login');
 Route::get('auth/google/callback', [SocialLoginController::class, 'handleGoogleCallback']);

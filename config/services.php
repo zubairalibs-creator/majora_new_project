@@ -43,7 +43,9 @@ return [
         'redirect' => env('FACEBOOK_REDIRECT'),
     ],
 
-
-
+    'nomod' => [
+        'api_key' => env('NOMOD_API_KEY'),
+        'base_url' => env('NOMOD_BASE_URL', 'https://api.nomod.com'),
+    ],
 
     ];
