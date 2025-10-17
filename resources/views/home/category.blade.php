@@ -26,17 +26,17 @@
         </li>
       </ul>
 
-      <div class="row g-4 px-3">
+      <div class="row g-4 px-3" >
         <!-- Left Column: Filters / Small Images -->
         <div class="col-12 col-md-3">
-          <div class="filter-column border bg-white p-3" style="border-radius: 20px;">
+          <div class="filter-column border bg-white p-3" style="border-radius: 20px; background-color: #ffe6f0 !important;">
             <!-- Header: Title + Filter Button -->
             <div class="d-flex justify-content-between align-items-center mb-3">
               <h5 class="mb-0">Filters</h5>
 
               <!-- Filter Button -->
               <button class="btn d-flex align-items-center justify-content-center p-0"
-                style="width:40px; height:40px; border-radius:50%; border:none; background-color:white; color:black;">
+                style="width:40px; height:40px; border-radius:50%; border:none; background-color:#ffe6f0; color:black;">
                 <i class="bi bi-sliders2-vertical fs-5"></i>
               </button>
             </div>
@@ -125,23 +125,23 @@
 
               <div class="">
                 <div class="d-flex gap-3 mb-2">
-                  <button class="size-btn">XX-Small</button>
-                  <button class="size-btn">X-Small</button>
+                  <button class="size-btn" style="background-color: #dddbdbff;">XX-Small</button>
+                  <button class="size-btn" style="background-color: #dddbdbff;">X-Small</button>
                 </div>
                 <div class="d-flex gap-3 mb-2">
-                  <button class="size-btn">Small</button>
-                  <button class="size-btn">Medium</button>
+                  <button class="size-btn" style="background-color: #dddbdbff;">Small</button>
+                  <button class="size-btn" style="background-color: #dddbdbff;">Medium</button>
                 </div>
                 <div class="d-flex gap-3 mb-2">
-                  <button class="size-btn">Large</button>
-                  <button class="size-btn">X-Large</button>
+                  <button class="size-btn bg-dark text-white">Large</button>
+                  <button class="size-btn" style="background-color: #dddbdbff;">X-Large</button>
                 </div>
                 <div class="d-flex gap-3 mb-2">
-                  <button class="size-btn">XX-Large</button>
-                  <button class="size-btn">3X-Large</button>
+                  <button class="size-btn" style="background-color: #dddbdbff;">XX-Large</button>
+                  <button class="size-btn" style="background-color: #dddbdbff;">3X-Large</button>
                 </div>
                 <div class="d-flex gap-3 mb-2">
-                  <button class="size-btn">4X-Large</button>
+                  <button class="size-btn" style="background-color: #dddbdbff;">4X-Large</button>
                 </div>
               </div>
             </div>
