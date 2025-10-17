@@ -7,41 +7,6 @@
 
   <!-- Navbar -->
  @include('master.navbar')
-<ul class="navbar-nav mx-auto">
-  <li class="nav-item dropdown">
-    <a class="nav-link dropdown-toggle text-white d-flex align-items-center gap-1"
-       href="#"
-       id="collectionDropdown"
-       role="button"
-       data-bs-toggle="dropdown"
-       aria-expanded="false">
-      COLLECTION <i class="bi bi-chevron-down"></i>
-    </a>
-
-    <ul class="dropdown-menu bg-dark border-0 shadow text-center" aria-labelledby="collectionDropdown">
-      <li><a class="dropdown-item text-white" href="#"><i class="bi bi-bag me-2 text-warning"></i>New Arrivals</a></li>
-      <li><a class="dropdown-item text-white" href="#"><i class="bi bi-star me-2 text-warning"></i>Best Sellers</a></li>
-      <li><a class="dropdown-item text-white" href="#"><i class="bi bi-heart me-2 text-warning"></i>Trending Now</a></li>
-      <li><a class="dropdown-item text-white" href="#"><i class="bi bi-gem me-2 text-warning"></i>Luxury Collection</a></li>
-    </ul>
-  </li>
-
-  <li class="nav-item"><a class="nav-link" href="#">HOME</a></li>
-  <li class="nav-item"><a class="nav-link" href="#">ABOUT</a></li>
-  <li class="nav-item"><a class="nav-link" href="#">CONTACT</a></li>
-  <li class="nav-item"><a class="nav-link" href="#">STORES</a></li>
-  <li class="nav-item"><a class="nav-link" href="#">FEEDBACK</a></li>
-</ul>
-
-
-      <!-- Right Side Icons -->
-      <div class="navbar-icons d-flex">
-        <i class="bi bi-search"></i>
-        <i class="bi bi-cart"></i>
-        <i class="bi bi-person"></i>
-      </div>
-    </div>
-  </nav>
 
 
 <section class="men-section" style="background-color: #ffe6f0;">

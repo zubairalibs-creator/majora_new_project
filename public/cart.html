@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Luxury Website</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            background-color: white;
+            color: #000;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #343a40;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .navbar-icons i {
+            font-size: 1.4rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .navbar .dropdown-toggle::after {
+            display: none;
+        }
+
+        /* Desktop Navbar */
+        @media (min-width: 992px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+                padding-bottom: 0.5rem;
+            }
+
+            .navbar-brand {
+                margin: 10px auto;
+            }
+
+            .navbar-collapse {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+            }
+
+            .navbar-nav {
+                flex-direction: row;
+                gap: 1.2rem;
+                justify-content: center;
+                width: 100%;
+            }
+
+            .navbar-icons {
+                display: flex;
+                gap: 15px;
+                justify-content: flex-end;
+                margin-right: 20px;
+            }
+        }
+
+        /* Mobile Navbar */
+        @media (max-width: 991px) {
+            .navbar-brand {
+                margin: 0 auto;
+            }
+
+            .navbar-toggler {
+                position: absolute;
+                right: 15px;
+                top: 15px;
+            }
+
+            .navbar-collapse {
+                text-align: center;
+                background-color: #343a40;
+                border-radius: 0 0 15px 15px;
+                padding-bottom: 15px;
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+            }
+
+            .navbar-icons {
+                justify-content: center;
+                margin-top: 10px;
+                display: flex;
+                gap: 20px;
+            }
+        }
+
+        /* Men Section */
+        .men-section {
+            background-color: #ffe6f0;
+            padding: 40px 0;
+            margin-top: -20px;
+        }
+
+        /* Newsletter Buttons */
+        .litel button {
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        /* Footer Links */
+        .footer a {
+            color: white !important;
+            text-decoration: none !important;
+        }
+
+        @media (max-width: 767px) {
+            .footer .d-flex.justify-content-left {
+                justify-content: center !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="#">
+            <img src="images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png" alt="Logo" style="height: 70px;">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-white d-flex align-items-center gap-1" href="#"
+                        id="collectionDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        COLLECTION <i class="bi bi-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu bg-dark border-0 shadow text-center" aria-labelledby="collectionDropdown">
+                        <li><a class="dropdown-item text-white" href="#"><i class="bi bi-bag me-2 text-warning"></i>New
+                                Arrivals</a></li>
+                        <li><a class="dropdown-item text-white" href="#"><i
+                                    class="bi bi-star me-2 text-warning"></i>Best Sellers</a></li>
+                        <li><a class="dropdown-item text-white" href="#"><i
+                                    class="bi bi-heart me-2 text-warning"></i>Trending Now</a></li>
+                        <li><a class="dropdown-item text-white" href="#"><i
+                                    class="bi bi-gem me-2 text-warning"></i>Luxury Collection</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="#">HOME</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">ABOUT</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">CONTACT</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">STORES</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">FEEDBACK</a></li>
+            </ul>
+
+            <div class="navbar-icons d-flex">
+                <i class="bi bi-search"></i>
+                <i class="bi bi-cart"></i>
+                <i class="bi bi-person"></i>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <style>
+        body {
+            background-color: #f8f0eb;
+            font-family: 'Arial', sans-serif;
+        }
+
+
+
+
+
+        .cart-item .delete-btn {
+            color: red;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .order-summary input {
+            width: calc(100% - 90px);
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            padding: 5px 15px;
+        }
+
+        .order-summary button.apply-btn {
+            border-radius: 20px;
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 6px 20px;
+        }
+
+        .order-summary button.checkout-btn {
+            border-radius: 30px;
+            background-color: black;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+      
+   
+
+   
+        .cart-img {
+            height: 100%;
+            max-height: 110px;
+            width: auto;
+            object-fit: cover;
+        }
+
+        .delete-btn {
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: red;
+        }
+
+
+        .quantity-controls {
+            background-color: #ece9e9;
+            border-radius: 30px;
+            padding: 3px 8px;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .quantity-controls button {
+            border: none !important;
+            background: #ece9e9 !important;
+            font-weight: bold;
+            font-size: 1.3rem;
+            /* Increased font size */
+            padding: 0.25rem 0.6rem;
+            line-height: 1;
+        }
+
+        .quantity-controls button:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        .quantity-controls span {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .input-group-text i {
+            color: #000;
+            font-size: 1rem;
+        }
+          .input-group span{
+             background: #ece9e9 !important;
+
+        }
+        .input-group input{
+             background: #ece9e9 !important;
+
+        }
+
+        input::placeholder {
+            color: #555;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #000;
+        }
+    </style>
+
+
+    <div class="container my-5">
+        <div class="row g-4 d-flex">
+            <ul class="d-flex align-items-center list-unstyled mb-3 flex-wrap px-3">
+                <li>
+                    <a href="#" class="text-black text-decoration-none d-flex align-items-center">
+                        HOME <i class="bi bi-chevron-right mx-2"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="text-black text-decoration-none d-flex align-items-center">
+                        Cart
+                    </a>
+                </li>
+            </ul>
+            <!-- Cart Items -->
+            <div class="col-12 col-md-7">
+                <h3 class="mb-3">Your Cart</h3>
+                <div class=" p-2" style="border-radius: 20px; border: solid 1px black;">
+                    <div class="cart-item d-flex p-3 mb-0 position-relative">
+                        <!-- Image -->
+                        <img src="images/f04a017db094f9a20c2328f54a31b153619784f3.png" alt="Gradient Graphic T-shirt"
+                            class="cart-img">
+
+                        <!-- Product info -->
+                        <div class="ms-3 flex-grow-1 d-flex flex-column justify-content-center">
+                            <h6 class="mb-2">Gradient Graphic T-shirt</h6>
+                            <small><b>Size:</b> Large</small>
+                            <small><b>Color:</b> White</small>
+                            <p class="mb-0 mt-3"><b>$145</b></p>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="d-flex flex-column justify-content-between align-items-end">
+                            <!-- Delete button top-right -->
+                            <i class="bi bi-trash delete-btn"></i>
+
+                            <!-- Quantity controls bottom-right -->
+                            <div class="quantity-controls d-flex align-items-center">
+                                <button class="btn btn-sm qty-btn">-</button>
+                                <span class="mx-2">1</span>
+                                <button class="btn btn-sm qty-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="" style="width: 90%; height: 1px; background: #000 !important; margin: auto;"></div>
+                    <div class="cart-item d-flex p-3 mb-0 position-relative">
+                        <!-- Image -->
+                        <img src="images/f04a017db094f9a20c2328f54a31b153619784f3.png" alt="Gradient Graphic T-shirt"
+                            class="cart-img">
+
+                        <!-- Product info -->
+                        <div class="ms-3 flex-grow-1 d-flex flex-column justify-content-center">
+                            <h6 class="mb-2">Gradient Graphic T-shirt</h6>
+                            <small><b>Size:</b> Large</small>
+                            <small><b>Color:</b> White</small>
+                            <p class="mb-0 mt-3"><b>$145</b></p>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="d-flex flex-column justify-content-between align-items-end">
+                            <!-- Delete button top-right -->
+                            <i class="bi bi-trash delete-btn"></i>
+
+                            <!-- Quantity controls bottom-right -->
+                            <div class="quantity-controls d-flex align-items-center">
+                                <button class="btn btn-sm qty-btn">-</button>
+                                <span class="mx-2">1</span>
+                                <button class="btn btn-sm qty-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="" style="width: 90%; height: 1px; background: #000 !important; margin: auto;"></div>
+
+                    <div class="cart-item d-flex p-3 mb-0 position-relative">
+                        <!-- Image -->
+                        <img src="images/f04a017db094f9a20c2328f54a31b153619784f3.png" alt="Gradient Graphic T-shirt"
+                            class="cart-img">
+
+                        <!-- Product info -->
+                        <div class="ms-3 flex-grow-1 d-flex flex-column justify-content-center">
+                            <h6 class="mb-2">Gradient Graphic T-shirt</h6>
+                            <small><b>Size:</b> Large</small>
+                            <small><b>Color:</b> White</small>
+                            <p class="mb-0 mt-3"><b>$145</b></p>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="d-flex flex-column justify-content-between align-items-end">
+                            <!-- Delete button top-right -->
+                            <i class="bi bi-trash delete-btn"></i>
+
+                            <!-- Quantity controls bottom-right -->
+                            <div class="quantity-controls d-flex align-items-center">
+                                <button class="btn btn-sm qty-btn">-</button>
+                                <span class="mx-2">1</span>
+                                <button class="btn btn-sm qty-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <!-- Order Summary -->
+            <div class="col-12 col-md-5">
+                <div class="order-summary p-4 rounded-4 shadow-sm mt-5" style="border: 1px solid #000;margin-top: 0px;">
+                    <h4 class="mb-4 text-start">Order Summary</h4>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>$565</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Discount (-20%)</span>
+                        <span class="text-danger">-$113</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Delivery Fee</span>
+                        <span>$15</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between  mb-3 fs-5">
+                        <span>Total</span>
+                        <span>$467</span>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0 border-dark rounded-start-pill">
+                                <i class="bi bi-tag-fill"></i>
+                            </span>
+                            <input type="text" class="form-control border-start-0 border-dark rounded-end-pill"
+                                placeholder="Add promo code">
+                        </div>
+                        <button class="apply-btn btn btn-dark rounded-pill ms-2 px-4">Apply</button>
+                    </div>
+
+
+
+                    <button class="checkout-btn btn btn-dark w-100 rounded-pill py-2 fw-semibold">
+                        Go to Checkout &rarr;
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+
+    <!-- Newsletter Section -->
+    <section class="litel py-4" style="background-color: #ffe6f0;">
+        <div class="container">
+            <div class="row justify-content-center align-items-center bg-black text-center text-md-start"
+                style="border-radius: 15px; padding: 30px;">
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                    <h4 class="fw-bold text-uppercase" style="color: gold;">
+                        STAY UPTO DATE ABOUT <br> LATEST OFFERS
+                    </h4>
+                </div>
+                <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-end">
+                    <button class="btn d-flex align-items-center justify-content-center gap-2 w-75 mb-2"
+                        style="background-color: white; color: black; border-radius: 30px; border: 1px solid #000;">
+                        <i class="bi bi-envelope-fill"></i>
+                        Enter your email address
+                    </button>
+                    <button class="btn w-75"
+                        style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000;">
+                        Subscribe to Newsletter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer bg-dark text-white py-5">
+        <div class="container text-center">
+            <img src="images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png" alt="Logo"
+                style="width: 150px; margin-bottom: 20px;">
+            <div class="row text-center text-md-start">
+                <div class="col-12 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-warning">CONTACT US</h5>
+                    <p>Need Help? Contact us at <a href="#" class="text-white">support@majora.com</a> or call +01
+                        2345678945</p>
+                    <div class="d-flex justify-content-center justify-content-md-start gap-3">
+                        <a href="#"><i class="bi bi-twitter fs-5 text-white"></i></a>
+                        <a href="#"><i class="bi bi-facebook fs-5 text-warning"></i></a>
+                        <a href="#"><i class="bi bi-instagram fs-5 text-white"></i></a>
+                        <a href="#"><i class="bi bi-github fs-5 text-white"></i></a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-2 mb-4 mb-md-0">
+                    <h5 class="text-warning">ABOUT</h5>
+                    <ul class="list-unstyled mt-4">
+                        <li><a href="#">Lorem ipsum</a></li>
+                        <li><a href="#">Lorem ipsum</a></li>
+                        <li><a href="#">Lorem ipsum</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-2 mb-4 mb-md-0">
+                    <h5 class="text-warning">SHOP</h5>
+                    <ul class="list-unstyled mt-4">
+                        <li><a href="#">Lorem ipsum</a></li>
+                        <li><a href="#">Lorem ipsum</a></li>
+                        <li><a href="#">Lorem ipsum</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-2">
+                    <h5 class="text-warning">POLICY</h5>
+                    <ul class="list-unstyled mt-4">
+                        <li><a href="#">Lorem ipsum</a></li>
+                        <li><a href="#">Lorem ipsum</a></li>
+                        <li><a href="#">Lorem ipsum</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap py-3 border-top mt-5">
+                <p class="m-0 small text-white">© 2025 Your Company Name. All rights reserved.</p>
+                <div class="d-flex gap-2 align-items-center">
+                    <a href="#"><img src="images/Screenshot 2025-10-15 183916.png" alt="Visa" style="height: 25px;"></a>
+                    <a href="#"><img src="images/Screenshot 2025-10-15 183824.png" alt="MasterCard"
+                            style="height: 25px;"></a>
+                    <a href="#"><img src="images/Screenshot 2025-10-15 183730.png" alt="PayPal"
+                            style="height: 25px;"></a>
+                    <a href="#"><img src="images/Screenshot 2025-10-15 183628.png" alt="Apple Pay"
+                            style="height: 25px;"></a>
+                    <a href="#"><img src="images/Screenshot 2025-10-15 183524.png" alt="Google Pay"
+                            style="height: 25px;"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
