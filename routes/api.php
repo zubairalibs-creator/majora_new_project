@@ -63,6 +63,16 @@ Route::middleware(['web', 'auth'])->group(function () {
                 Route::get('admin.product/status/change/{id}', [ProductController::class, 'status_change'])
                 ->name('product.status_change');
 
+                // 🧩 Product Variants
+                Route::prefix('product/{product}')->group(function () {
+                        Route::get('/variants', [ProductController::class, 'variants'])->name('product.variants');
+                        Route::get('/variants/add', [ProductController::class, 'addVariant'])->name('product.variants.add');
+                        Route::post('/variants', [ProductController::class, 'storeVariant'])->name('product.variants.store');
+                        Route::get('/variants/{variant}/edit', [ProductController::class, 'editVariant'])->name('product.variants.edit');
+                        Route::put('/variants/{variant}', [ProductController::class, 'updateVariant'])->name('product.variants.update');
+                        Route::delete('/variants/{variant}', [ProductController::class, 'deleteVariant'])->name('product.variants.delete');
+                });
+
                 // 📝 Product Reviews (Admin)
                 Route::get('reviews', [ProductReviewController::class, 'allReviews'])->name('product.reviews.index');
                 Route::delete('product/reviews/{id}', [ProductReviewController::class, 'destroy'])->name('product.reviews.destroy');

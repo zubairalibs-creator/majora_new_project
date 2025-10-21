@@ -5,183 +5,67 @@ namespace App\Http\Controllers\Admin;
 use App\Models\Brand;
 use App\Models\Product;
 use App\Models\Category;
-use Illuminate\Http\Request;
-use App\Models\ProductReview;
 use App\Models\ProductVariant;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    // Display all products
+    /** -------------------------
+     * PRODUCT MANAGEMENT
+     * ------------------------- */
     public function index()
     {
         $products = Product::with(['categories', 'variants'])->get();
         return view('admin-panel.product-manage.index', compact('products'));
     }
 
-    // Show create product form
     public function create()
     {
-        $categories = Category::where('status', 1)->get(); // Only active categories
+        $categories = Category::where('status', 1)->get();
         $brands = Brand::orderBy('name')->get();
         return view('admin-panel.product-manage.create', compact('categories', 'brands'));
     }
 
-    public function show(Product $product)
-    {
-        return view('admin-panel.product-manage.index', compact('product'));
-    }
-
-    // Store product
     public function store(Request $request)
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
-            'is_coupon' => 'nullable|boolean',
-            'process' => 'nullable|string|max:255',
-            'length' => 'nullable|string|max:50',
-            'width' => 'nullable|string|max:50',
-            'height' => 'nullable|string|max:50',
-            'text' => 'nullable|string',
             'categories' => 'nullable|array',
-            'categories.*' => 'integer|exists:categories,id',
-            'variants' => 'nullable|array', // <-- use same input as update
-            'variants.*.name' => 'nullable|string|max:255',
-            'variants.*.type' => 'nullable|string|max:255',
-            'variants.*.price' => 'nullable|numeric|min:0',
-            'variants.*.inventory' => 'nullable|integer|min:0',
-            'variants.*.image' => 'nullable|file|image|max:2048',
             'brand_id' => 'nullable|exists:brands,id',
         ]);
 
         $product = Product::create([
             'title' => $validated['title'],
             'price' => $validated['price'],
-            'is_coupon' => $validated['is_coupon'] ?? 0,
-            'process' => $validated['process'],
-            'length' => $validated['length'],
-            'width' => $validated['width'],
-            'height' => $validated['height'],
-            'description' => $validated['text'],
             'brand_id' => $validated['brand_id'] ?? null,
         ]);
 
         $product->categories()->sync($request->input('categories', []));
-
-        // Handle variants
-        $variants = $request->input('variants', []);
-        foreach ($variants as $key => $variantData) {
-            if (empty($variantData['name']) && empty($variantData['type']) && empty($variantData['price'])) continue;
-
-            $variant = new ProductVariant();
-            $variant->product_id = $product->id;
-            $variant->name = ['en' => $variantData['name'] ?? '', 'ar' => ''];
-            $variant->type = ['en' => $variantData['type'] ?? '', 'ar' => ''];
-            $variant->price = $variantData['price'] ?? 0;
-            $variant->inventory = $variantData['inventory'] ?? 0;
-
-            // Image handling (just like update)
-            if ($request->hasFile("variants.$key.image")) {
-                $file = $request->file("variants.$key.image");
-                $filename = time() . '_' . $file->getClientOriginalName();
-                $file->move(public_path('uploads/products'), $filename);
-                $variant->image = 'uploads/products/' . $filename;
-            }
-
-            $variant->save();
-        }
-
         return redirect()->route('admin.product.index')->with('success', 'Product created successfully.');
     }
 
-
-    // Show edit form
     public function edit(Product $product)
     {
-        $categories = Category::where('status', 1)->get(); // Only active categories
+        $categories = Category::where('status', 1)->get();
         $brands = Brand::orderBy('name')->get();
         $product->load('variants', 'categories', 'brand');
         return view('admin-panel.product-manage.edit', compact('product', 'categories', 'brands'));
     }
 
-    // Update product
     public function update(Request $request, $id)
     {
         $product = Product::findOrFail($id);
-
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
-            'is_coupon' => 'nullable|boolean',
-            'process' => 'nullable|string|max:255',
-            'length' => 'nullable|string|max:50',
-            'width' => 'nullable|string|max:50',
-            'height' => 'nullable|string|max:50',
-            'text' => 'nullable|string',
-            'categories' => 'nullable|array',
-            'categories.*' => 'integer|exists:categories,id',
-            'variants' => 'nullable|array',
-            'variants.*.id' => 'nullable|integer|exists:product_variants,id',
-            'variants.*.name' => 'nullable|string|max:255',
-            'variants.*.type' => 'nullable|string|max:255',
-            'variants.*.price' => 'nullable|numeric|min:0',
-            'variants.*.inventory' => 'nullable|integer|min:0',
-            'brand_id' => 'nullable|exists:brands,id',
         ]);
 
-        // Update main product
-        $product->update([
-            'title' => $validated['title'],
-            'price' => $validated['price'],
-            'is_coupon' => $validated['is_coupon'] ?? 0,
-            'process' => $validated['process'],
-            'length' => $validated['length'],
-            'width' => $validated['width'],
-            'height' => $validated['height'],
-            'description' => $validated['text'],
-            'brand_id' => $validated['brand_id'] ?? null,
-        ]);
-
-        $product->categories()->sync($request->input('categories', []));
-
-        // Handle variants
-        $variants = $request->input('variants', []);
-
-        foreach ($variants as $key => $variantData) {
-            if (empty($variantData['name']) && empty($variantData['type']) && empty($variantData['price'])) continue;
-
-            $variant = !empty($variantData['id'])
-                ? ProductVariant::findOrFail($variantData['id'])
-                : new ProductVariant();
-
-            $variant->product_id = $product->id;
-            $variant->name = ['en' => $variantData['name'] ?? '', 'ar' => ''];
-            $variant->type = ['en' => $variantData['type'] ?? '', 'ar' => ''];
-            $variant->price = $variantData['price'] ?? 0;
-            $variant->inventory = $variantData['inventory'] ?? 0;
-
-            // Image handling
-            if ($request->hasFile("variants.$key.image")) {
-                // Delete old image if exists
-                if ($variant->image && file_exists(public_path($variant->image))) {
-                    unlink(public_path($variant->image));
-                }
-                $file = $request->file("variants.$key.image");
-                $filename = time() . '_' . $file->getClientOriginalName();
-                $file->move(public_path('uploads/products'), $filename);
-                $variant->image = 'uploads/products/' . $filename;
-            }
-
-            $variant->save();
-        }
-
-        return redirect()->route('admin.product.index')->with('success', 'Product updated successfully!');
+        $product->update($validated);
+        return redirect()->route('admin.product.index')->with('success', 'Product updated successfully.');
     }
 
-    // Delete product
     public function destroy(Product $product)
     {
         foreach ($product->variants as $variant) {
@@ -192,7 +76,114 @@ class ProductController extends Controller
         $product->variants()->delete();
         $product->categories()->detach();
         $product->delete();
-        
+
         return redirect()->route('admin.product.index')->with('success', 'Product deleted successfully.');
+    }
+
+    /** -------------------------
+     * VARIANT MANAGEMENT
+     * ------------------------- */
+
+    // Show all variants of a specific product
+    public function variants($product_id)
+    {
+        $product = Product::with('variants')->findOrFail($product_id);
+        $products = Product::with(['categories', 'variants'])->get(); // ✅ Added line
+        return view('admin-panel.product-manage.index', compact('products', 'product'));
+    }
+
+    // Show form to add new variant
+    public function addVariant($product_id)
+    {
+        $product = Product::findOrFail($product_id);
+        $products = Product::with(['categories', 'variants'])->get(); // ✅ Added line
+        return view('admin-panel.product-manage.index', compact('products', 'product'));
+    }
+
+    // Store new variant
+    public function storeVariant(Request $request, $product_id)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'type' => 'nullable|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'inventory' => 'nullable|integer|min:0',
+            'image' => 'nullable|image|max:2048',
+        ]);
+
+        $variant = new ProductVariant();
+        $variant->product_id = $product_id;
+        $variant->name = ['en' => $validated['name'], 'ar' => ''];
+        $variant->type = ['en' => $validated['type'] ?? '', 'ar' => ''];
+        $variant->price = $validated['price'];
+        $variant->inventory = $validated['inventory'] ?? 0;
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/products'), $filename);
+            $variant->image = 'uploads/products/' . $filename;
+        }
+
+        $variant->save();
+
+        return redirect()->route('admin.product.variants', $product_id)
+            ->with('success', 'Variant added successfully!');
+    }
+
+    // Edit variant form
+    public function editVariant($variant_id)
+    {
+        $variant = ProductVariant::findOrFail($variant_id);
+        return view('admin-panel.product-manage.edit', compact('variant'));
+    }
+
+    // Update variant
+    public function updateVariant(Request $request, $variant_id)
+    {
+        $variant = ProductVariant::findOrFail($variant_id);
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'type' => 'nullable|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'inventory' => 'nullable|integer|min:0',
+            'image' => 'nullable|image|max:2048',
+        ]);
+
+        $variant->name = ['en' => $validated['name'], 'ar' => ''];
+        $variant->type = ['en' => $validated['type'] ?? '', 'ar' => ''];
+        $variant->price = $validated['price'];
+        $variant->inventory = $validated['inventory'] ?? 0;
+
+        if ($request->hasFile('image')) {
+            if ($variant->image && file_exists(public_path($variant->image))) {
+                unlink(public_path($variant->image));
+            }
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/products'), $filename);
+            $variant->image = 'uploads/products/' . $filename;
+        }
+
+        $variant->save();
+
+        return redirect()->route('admin.product.variants', $variant->product_id)
+            ->with('success', 'Variant updated successfully!');
+    }
+
+    // Delete variant
+    public function deleteVariant($variant_id)
+    {
+        $variant = ProductVariant::findOrFail($variant_id);
+
+        if ($variant->image && file_exists(public_path($variant->image))) {
+            unlink(public_path($variant->image));
+        }
+
+        $variant->delete();
+
+        return redirect()->route('admin.product.variants', $variant->product_id)
+            ->with('success', 'Variant deleted successfully!');
     }
 }

@@ -23,7 +23,7 @@
                                 <th>ID</th>
                                 <th>Name</th>
                                 <th>Categories</th>
-                                <th class="text-center">FAQs</th>
+                                <th class="text-center">Manages</th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -38,9 +38,19 @@
                                         @endforeach
                                     </td>
                                     <td class="text-center">
-                                        <button class="btn btn-sm btn-info manage-faqs-btn" data-id="{{ $product->id }}">
-                                            Manage FAQs
-                                        </button>
+                                        <div class="d-flex flex-column align-items-center">
+                                            <button 
+                                                class="btn btn-sm btn-warning w-50" 
+                                                data-bs-toggle="modal" 
+                                                data-bs-target="#variantsModal{{ $product->id }}">
+                                                Variants
+                                            </button>
+                                            <button 
+                                                class="btn btn-sm btn-info w-50 manage-faqs-btn" 
+                                                data-id="{{ $product->id }}">
+                                                FAQs
+                                            </button>
+                                        </div>
                                     </td>
                                     <td class="text-center">
                                         <div class="d-flex justify-content-center gap-1">
@@ -64,6 +74,102 @@
             </div>
         </div>
     </div>
+
+    <!-- Variants Modal for each product -->
+    @foreach ($products as $product)
+        <div class="modal fade" id="variantsModal{{ $product->id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-dark text-white">
+                        <h5 class="modal-title">Manage Variants — {{ $product->title }}</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <!-- Table: show existing variants -->
+                        <table class="table table-bordered mb-3">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>Inventory</th>
+                                    <th>Image</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($product->variants as $variant)
+                                    <tr>
+                                        <td>{{ $variant->type }}</td>
+                                        <td>{{ $variant->name }}</td>
+                                        <td>${{ $variant->price }}</td>
+                                        <td>{{ $variant->inventory }}</td>
+                                        <td>
+                                            <img src="{{ asset($variant->image ?? 'images/default.jpg') }}" 
+                                                alt="Variant" width="50" height="50" class="rounded">
+                                        </td>
+                                        <td>
+                                            <a href="{{ route('admin.product.variants.edit', ['product' => $product->id, 'variant' => $variant->id]) }}" 
+                                            class="btn btn-sm btn-primary">Edit</a>
+                                            <form action="{{ route('admin.product.variants.delete', ['product' => $product->id, 'variant' => $variant->id]) }}" 
+                                                method="POST" class="d-inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr><td colspan="6" class="text-center text-muted">No variants found.</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+
+                        <!-- Add Variant Button -->
+                        <div class="text-end mb-3">
+                            <button type="button" class="btn btn-success btn-sm toggleAddFormBtn" 
+                                    data-target="#addVariantForm{{ $product->id }}">
+                                + Add New Variant
+                            </button>
+                        </div>
+
+                        <!-- Add Variant Form (hidden by default) -->
+                        <form id="addVariantForm{{ $product->id }}" 
+                            action="{{ route('admin.product.variants.store', $product->id) }}" 
+                            method="POST" enctype="multipart/form-data" 
+                            class="border rounded p-3 bg-light" 
+                            style="display:none;">
+                            @csrf
+                            <input type="hidden" name="product_id" value="{{ $product->id }}">
+
+                            <div class="row g-2">
+                                <div class="col-md-3">
+                                    <input type="text" name="type" class="form-control" placeholder="Type (e.g. Color)" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" name="name" class="form-control" placeholder="Name (e.g. Red)" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" name="price" class="form-control" placeholder="Price" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" name="inventory" class="form-control" placeholder="Stock" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="file" name="image" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="text-end mt-3">
+                                <button type="submit" class="btn btn-success btn-sm">Save Variant</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endforeach
 
     <!-- FAQs Modal -->
     <div class="modal fade" id="faqModal" tabindex="-1">
@@ -239,6 +345,22 @@
                 // Replace listener with saveHandler
                 editBtn.addEventListener('click', saveHandler);
             }
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Toggle variant add form inside modal
+        document.querySelectorAll('.toggleAddFormBtn').forEach(button => {
+            button.addEventListener('click', function() {
+                const form = document.querySelector(this.dataset.target);
+                if (form.style.display === 'none' || form.style.display === '') {
+                    form.style.display = 'block';
+                    this.innerText = '− Hide Form';
+                } else {
+                    form.style.display = 'none';
+                    this.innerText = '+ Add New Variant';
+                }
+            });
         });
     });
     </script>
