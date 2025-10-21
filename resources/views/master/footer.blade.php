@@ -2,7 +2,7 @@
     <section class="footer bg-dark text-white py-5">
       <div class="container">
         <div class="text-center mb-4">
-          <img src="images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png" alt="Logo"
+          <img src="{{ asset('images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png') }}" alt="Logo"
             style="width: 150px; height: auto;">
         </div>
         <div class="row text-center text-md-start">
@@ -50,15 +50,15 @@
             <p class="m-0 small text-white">© 2025 Your Company Name. All rights reserved.</p>
           </div>
           <div class="d-flex gap-2 align-items-center">
-            <a href="#"><img src="images/Screenshot 2025-10-15 183916.png" alt="Visa"
+            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183916.png') }}" alt="Visa"
                 style="height: 25px; width: auto;"></a>
-            <a href="#"><img src="images/Screenshot 2025-10-15 183824.png" alt="MasterCard"
+            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183824.png') }}" alt="MasterCard"
                 style="height: 25px; width: auto;"></a>
-            <a href="#"><img src="images/Screenshot 2025-10-15 183730.png" alt="PayPal"
+            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183730.png') }}" alt="PayPal"
                 style="height: 25px; width: auto;"></a>
-            <a href="#"><img src="images/Screenshot 2025-10-15 183628.png" alt="Apple Pay"
+            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183628.png') }}" alt="Apple Pay"
                 style="height: 25px; width: auto;"></a>
-            <a href="#"><img src="images/Screenshot 2025-10-15 183524.png" alt="Google Pay"
+            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183524.png') }}" alt="Google Pay"
                 style="height: 25px; width: auto;"></a>
           </div>
         </div>

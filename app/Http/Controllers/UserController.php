@@ -44,60 +44,41 @@ class UserController extends Controller
     // Update profile
     public function update(Request $request)
     {
-        $user = Auth::user();
-
-        // Validate main user fields
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            'phone' => 'nullable|string|max:50',
+            'dob' => 'nullable|date',
+            'profile_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
+        $user = Auth::user();
         $user->name = $request->name;
-        $user->email = $request->email;
         $user->save();
 
-        // Validate user_details fields
-        $request->validate([
-            'phone' => 'nullable|string|max:20',
-            'business_name' => 'nullable|string|max:255',
-            'address' => 'nullable|string|max:500',
-            'address2' => 'nullable|string|max:500',
-            'zip_code' => 'nullable|string|max:20',
-            'dob' => 'nullable|date',
-            'country_id' => 'nullable|exists:countries,id',
-            'state_id' => 'nullable|exists:states,id',
-            'city_id' => 'nullable|exists:cities,id',
-            'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]);
+        // Get or create user_detail record
+        $userDetail = $user->detail ?? $user->detail()->create([]);
 
-        $details = $user->details ?? new UserDetail();
-        $details->fill($request->only([
-            'phone', 'business_name', 'address', 'address2', 'zip_code', 'dob', 'country_id', 'state_id', 'city_id'
-        ]));
+        // Create folder if it doesn’t exist
+        $folderPath = public_path('uploads/user_profile');
+        if (!file_exists($folderPath)) {
+            mkdir($folderPath, 0777, true);
+        }
 
-        $details->user_id = $user->id;
-
-        // Profile image
+        // Upload profile image
         if ($request->hasFile('profile_image')) {
-            if (!empty($details->profile_image)) {
-                Storage::delete($details->profile_image);
-            }
-            $details->profile_image = $request->file('profile_image')->store('profile_images');
+            $file = $request->file('profile_image');
+            $filename = time() . '.' . $file->getClientOriginalExtension();
+            $file->move($folderPath, $filename);
+
+            // Save only filename
+            $userDetail->profile_image = $filename;
         }
 
-        $details->save();
+        $userDetail->phone = $request->phone;
+        $userDetail->dob = $request->dob;
+        $userDetail->save();
 
-        // API response
-        if ($request->wantsJson()) {
-            return response()->json([
-                'success' => true,
-                'message' => 'Profile updated successfully',
-                'user' => $user->load('details')
-            ]);
-        }
-
-        // Web response
-        return redirect()->back()->with('success', 'Profile updated successfully');
+        return back()->with('success', 'Profile updated successfully!');
     }
 
     // Change Password

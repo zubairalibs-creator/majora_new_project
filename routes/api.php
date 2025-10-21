@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\Admin\CityController;
+use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\StateController;
 use App\Http\Controllers\Admin\CouponController;
@@ -13,7 +14,9 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\NewsletterController;
 use App\Http\Controllers\Admin\ProductFaqController;
+use App\Http\Controllers\Admin\ProductReviewController;
 
 
 /*
@@ -60,6 +63,13 @@ Route::middleware(['web', 'auth'])->group(function () {
                 Route::get('admin.product/status/change/{id}', [ProductController::class, 'status_change'])
                 ->name('product.status_change');
 
+                // 📝 Product Reviews (Admin)
+                Route::get('reviews', [ProductReviewController::class, 'allReviews'])->name('product.reviews.index');
+                Route::delete('product/reviews/{id}', [ProductReviewController::class, 'destroy'])->name('product.reviews.destroy');
+
+                // Brands 
+                Route::resource('brands', BrandController::class);
+                
                 // 🧾 Orders
                 Route::resource('orders', OrderController::class);
                 Route::post('orders/{id}/update-status', [OrderController::class, 'status_change'])
@@ -77,6 +87,11 @@ Route::middleware(['web', 'auth'])->group(function () {
                 Route::post('/products/{product}/faqs', [ProductFaqController::class, 'store']);
                 Route::put('/products/faqs/{faq}', [ProductFaqController::class, 'update']);
                 Route::delete('/products/faqs/{faq}', [ProductFaqController::class, 'destroy']); 
+
+                // Newsletter subscribers table
+                Route::get('/newsletter', [NewsletterController::class, 'index'])->name('newsletter.index');
+                Route::delete('/newsletter/{id}', [NewsletterController::class, 'destroy'])->name('newsletter.destroy');
+                Route::get('/newsletter/send-mail', [NewsletterController::class, 'sendMail'])->name('newsletter.sendMail');
 
         });
 

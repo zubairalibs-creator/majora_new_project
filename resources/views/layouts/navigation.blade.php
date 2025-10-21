@@ -48,6 +48,22 @@
               <span class="nav-link-text ms-1">Products</span>
             </a>
           </li>
+
+          <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.brands.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.brands.index') }}" 
+              href="{{ route('admin.brands.index') }}">
+                <i class="material-symbols-rounded opacity-5">table_view</i>
+                <span class="nav-link-text ms-1">Brands</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+              <a class="nav-link {{ request()->routeIs('reviews.*') ? 'active bg-dark text-white' : 'text-dark' }}" 
+                href="{{ route('admin.product.reviews.index') }}">
+                  <i class="material-symbols-rounded opacity-5">table_view</i>
+                  <span class="nav-link-text ms-1">Reviews</span>
+              </a>
+          </li>
           
          {{-- <li class="nav-item">
           <a class="nav-link {{ request()->routeIs('customers.*') ? 'active bg-dark text-white' : 'text-dark' }}"
@@ -85,13 +101,20 @@
           </a>
         </li>
       </li>
-<li class="nav-item">
-    <a class="nav-link {{ request()->routeIs('admin.coupons.*') ? 'active bg-dark text-white' : 'text-dark' }}"
-       href="{{ route('admin.coupons.index') }}">
-        <i class="material-symbols-rounded opacity-5">table_view</i>
-        <span class="nav-link-text ms-1">Coupons</span>
-    </a>
-</li>
+      <li class="nav-item">
+          <a class="nav-link {{ request()->routeIs('admin.coupons.*') ? 'active bg-dark text-white' : 'text-dark' }}"
+            href="{{ route('admin.coupons.index') }}">
+              <i class="material-symbols-rounded opacity-5">table_view</i>
+              <span class="nav-link-text ms-1">Coupons</span>
+          </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('admin.newsletter.*') ? 'active bg-dark text-white' : 'text-dark' }}"
+          href="{{ route('admin.newsletter.index') }}">
+            <i class="material-symbols-rounded opacity-5">table_view</i>
+            <span class="nav-link-text ms-1">Newsletter</span>
+        </a>
+      </li>
 
 
 

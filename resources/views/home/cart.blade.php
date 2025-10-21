@@ -4,7 +4,7 @@
 <head>
 @include('master.header')
 </head>
-<body>
+<body style="background-color: #ffe6f0;">
     
     @include('master.navbar')
     
@@ -12,12 +12,12 @@
         <div class="row g-4 d-flex">
             <ul class="d-flex align-items-center list-unstyled mb-3 flex-wrap px-3">
                 <li>
-                    <a href="#" class="text-black text-decoration-none d-flex align-items-center">
+                    <a href="{{ route('home.index')}}" class="text-black text-decoration-none d-flex align-items-center">
                         HOME <i class="bi bi-chevron-right mx-2"></i>
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="text-black text-decoration-none d-flex align-items-center">
+                    <a href="{{ route('home.cart')}}" class="text-black text-decoration-none d-flex align-items-center">
                         Cart
                     </a>
                 </li>
@@ -26,140 +26,54 @@
             <div class="col-12 col-md-7">
                 <h3 class="mb-3">Your Cart</h3>
                 <div class=" p-2" style="border-radius: 20px; border: solid 1px black;">
+                    @forelse($cart as $key => $item)
                     <div class="cart-item d-flex p-3 mb-0 position-relative">
-                        <!-- Image -->
-                        <img src="images/f04a017db094f9a20c2328f54a31b153619784f3.png" alt="Gradient Graphic T-shirt"
-                            class="cart-img">
-
-                        <!-- Product info -->
+                        <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" width="100" height="100" style="border-radius: 10px; object-fit: cover;">
                         <div class="ms-3 flex-grow-1 d-flex flex-column justify-content-center">
-                            <h6 class="mb-2">Gradient Graphic T-shirt</h6>
-                            <small><b>Size:</b> Large</small>
-                            <small><b>Color:</b> White</small>
-                            <p class="mb-0 mt-3"><b>$145</b></p>
+                            <h6 class="mb-2">{{ $item['name'] }}</h6>
+                            <small><b>Size:</b> {{ $item['size'] }}</small>
+                            <small><b>Color:</b> {{ $item['color'] }}</small>
+                            <small><b>Quantity:</b> {{ $item['quantity'] }}</small>
+                            <p class="mb-0 mt-3"><b>${{ number_format($item['price'], 2)  }}</b></p>
                         </div>
 
-                        <!-- Actions -->
                         <div class="d-flex flex-column justify-content-between align-items-end">
-                            <!-- Delete button top-right -->
-                            <i class="bi bi-trash delete-btn"></i>
+                            <!-- Delete -->
+                            <form action="{{ route('cart.remove', $key) }}" method="POST" onsubmit="return confirm('Are you sure you want to remove this item?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                            </form>
 
-                            <!-- Quantity controls bottom-right -->
-                            <div class="quantity-controls d-flex align-items-center">
-                                <button class="btn btn-sm qty-btn">-</button>
-                                <span class="mx-2">1</span>
-                                <button class="btn btn-sm qty-btn">+</button>
-                            </div>
+                            <!-- Quantity -->
+                            <form action="{{ route('cart.update', $key) }}" method="POST" class="d-flex align-items-center">
+                                @csrf
+                                @method('PUT')
+                                <button type="submit" name="quantity" value="{{ max($item['quantity']-1,1) }}" class="btn btn-sm">-</button>
+                                <span class="mx-2">{{ $item['quantity'] }}</span>
+                                <button type="submit" name="quantity" value="{{ $item['quantity']+1 }}" class="btn btn-sm">+</button>
+                            </form>
                         </div>
                     </div>
-                    <div class="" style="width: 90%; height: 1px; background: #000 !important; margin: auto;"></div>
-                    <div class="cart-item d-flex p-3 mb-0 position-relative">
-                        <!-- Image -->
-                        <img src="images/f04a017db094f9a20c2328f54a31b153619784f3.png" alt="Gradient Graphic T-shirt"
-                            class="cart-img">
-
-                        <!-- Product info -->
-                        <div class="ms-3 flex-grow-1 d-flex flex-column justify-content-center">
-                            <h6 class="mb-2">Gradient Graphic T-shirt</h6>
-                            <small><b>Size:</b> Large</small>
-                            <small><b>Color:</b> White</small>
-                            <p class="mb-0 mt-3"><b>$145</b></p>
-                        </div>
-
-                        <!-- Actions -->
-                        <div class="d-flex flex-column justify-content-between align-items-end">
-                            <!-- Delete button top-right -->
-                            <i class="bi bi-trash delete-btn"></i>
-
-                            <!-- Quantity controls bottom-right -->
-                            <div class="quantity-controls d-flex align-items-center">
-                                <button class="btn btn-sm qty-btn">-</button>
-                                <span class="mx-2">1</span>
-                                <button class="btn btn-sm qty-btn">+</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="" style="width: 90%; height: 1px; background: #000 !important; margin: auto;"></div>
-
-                    <div class="cart-item d-flex p-3 mb-0 position-relative">
-                        <!-- Image -->
-                        <img src="images/f04a017db094f9a20c2328f54a31b153619784f3.png" alt="Gradient Graphic T-shirt"
-                            class="cart-img">
-
-                        <!-- Product info -->
-                        <div class="ms-3 flex-grow-1 d-flex flex-column justify-content-center">
-                            <h6 class="mb-2">Gradient Graphic T-shirt</h6>
-                            <small><b>Size:</b> Large</small>
-                            <small><b>Color:</b> White</small>
-                            <p class="mb-0 mt-3"><b>$145</b></p>
-                        </div>
-
-                        <!-- Actions -->
-                        <div class="d-flex flex-column justify-content-between align-items-end">
-                            <!-- Delete button top-right -->
-                            <i class="bi bi-trash delete-btn"></i>
-
-                            <!-- Quantity controls bottom-right -->
-                            <div class="quantity-controls d-flex align-items-center">
-                                <button class="btn btn-sm qty-btn">-</button>
-                                <span class="mx-2">1</span>
-                                <button class="btn btn-sm qty-btn">+</button>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="my-2" style="height: 1px; background: #000;"></div>
+                    @empty
+                    <p class="text-center">Your cart is empty.</p>
+                    @endforelse
                 </div>
             </div>
-
-
-
-
 
             <!-- Order Summary -->
             <div class="col-12 col-md-5">
-                <div class="order-summary p-4 rounded-4 shadow-sm mt-5" style="border: 1px solid #000;margin-top: 0px;">
-                    <h4 class="mb-4 text-start">Order Summary</h4>
-
-                    <div class="d-flex justify-content-between mb-2">
-                        <span>Subtotal</span>
-                        <span>$565</span>
-                    </div>
-
-                    <div class="d-flex justify-content-between mb-2">
-                        <span>Discount (-20%)</span>
-                        <span class="text-danger">-$113</span>
-                    </div>
-
-                    <div class="d-flex justify-content-between mb-2">
-                        <span>Delivery Fee</span>
-                        <span>$15</span>
-                    </div>
-
+                <div class="order-summary p-4 rounded-4 shadow-sm" style="border:1px solid #000;">
+                    <h4 class="mb-4">Order Summary</h4>
+                    <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span>${{ $subtotal }}</span></div>
+                    <div class="d-flex justify-content-between mb-2"><span>Discount (-20%)</span><span class="text-danger">-${{ $discount }}</span></div>
+                    <div class="d-flex justify-content-between mb-2"><span>Delivery Fee</span><span>${{ $deliveryFee }}</span></div>
                     <hr>
-
-                    <div class="d-flex justify-content-between  mb-3 fs-5">
-                        <span>Total</span>
-                        <span>$467</span>
-                    </div>
-
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="input-group">
-                            <span class="input-group-text bg-white border-end-0 border-dark rounded-start-pill">
-                                <i class="bi bi-tag-fill"></i>
-                            </span>
-                            <input type="text" class="form-control border-start-0 border-dark rounded-end-pill"
-                                placeholder="Add promo code">
-                        </div>
-                        <button class="apply-btn btn btn-dark rounded-pill ms-2 px-4">Apply</button>
-                    </div>
-
-
-
-                    <button class="checkout-btn btn btn-dark w-100 rounded-pill py-2 fw-semibold">
-                        Go to Checkout &rarr;
-                    </button>
+                    <div class="d-flex justify-content-between mb-3 fs-5"><span>Total</span><span>${{ $total }}</span></div>
+                    <a href="{{ route('home.checkout') }}" class="btn btn-dark w-100 rounded-pill py-2">Go to Checkout →</a>
                 </div>
             </div>
-
         </div>
     </div>
 
@@ -170,27 +84,40 @@
 
     <!-- Newsletter Section -->
     <section class="litel py-4" style="background-color: #ffe6f0;">
-        <div class="container">
-            <div class="row justify-content-center align-items-center bg-black text-center text-md-start"
-                style="border-radius: 15px; padding: 30px;">
-                <div class="col-12 col-md-6 mb-3 mb-md-0">
-                    <h4 class="fw-bold text-uppercase" style="color: gold;">
-                        STAY UPTO DATE ABOUT <br> LATEST OFFERS
-                    </h4>
-                </div>
-                <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-end">
-                    <button class="btn d-flex align-items-center justify-content-center gap-2 w-75 mb-2"
-                        style="background-color: white; color: black; border-radius: 30px; border: 1px solid #000;">
-                        <i class="bi bi-envelope-fill"></i>
-                        Enter your email address
-                    </button>
-                    <button class="btn w-75"
-                        style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000;">
-                        Subscribe to Newsletter
-                    </button>
-                </div>
-            </div>
+      <div class="container">
+        <div class="row justify-content-center align-items-center bg-black text-center text-md-start"
+          style="border-radius: 15px; padding: 30px;">
+
+          <!-- Left Column -->
+          <div class="col-12 col-md-6 mb-3 mb-md-0">
+            <h4 class="fw-bold text-uppercase text-md-start text-center" style="color: gold;">
+              STAY UPTO DATE ABOUT <br> LATEST OFFERS
+            </h4>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-end">
+            <form method="POST" action="{{ route('newsletter.store') }}" class="w-75">
+              @csrf
+              <!-- Email Input -->
+              <div class="position-relative mb-2">
+                <i class="bi bi-envelope-fill position-absolute"
+                  style="left: 40px; top: 50%; transform: translatey(-50%); color: black;"></i>
+                <input type="email" name="email" placeholder="Enter your email address" required
+                  class="form-control text-center bg-light"
+                  style="border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 15px;">
+              </div>
+
+              <!-- Subscribe Button -->
+              <button type="submit" class="btn w-100"
+                style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000;">
+                Subscribe to Newsletter
+              </button>
+            </form>
+          </div>
+
         </div>
+      </div>
     </section>
 
    

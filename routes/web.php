@@ -3,11 +3,14 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\SocialLoginController;
+use App\Http\Controllers\ProductReviewController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
-use App\Http\Controllers\HomeController;
 
 // 🌐 Language Switcher
 Route::get('/lang/{lang}', function($lang){
@@ -18,9 +21,22 @@ Route::get('/lang/{lang}', function($lang){
 
 // 🏠 Home
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
-Route::get('/category', [HomeController::class, 'category'])->name('home.category');
-Route::get('/product', [HomeController::class, 'product'])->name('home.product');
+Route::get('/categories', [HomeController::class, 'categoryPage'])->name('home.categories');
+Route::get('/category/{id?}', [HomeController::class, 'categoryPage'])->name('home.category');
+Route::get('/brand/{slug}', [HomeController::class, 'categoryPage'])->name('home.brand');
+Route::get('/product/{id}', [HomeController::class, 'showProduct'])->name('home.product');
+Route::post('/product/{id}/review', [ProductReviewController::class, 'store'])->name('review.store');
+Route::post('/place-order', [OrderController::class, 'placeOrder'])->name('place.order');
+Route::post('/newsletter', [HomeController::class, 'subscribeNewsletter'])->name('newsletter.store');
 
+// cart page
+Route::get('/cart', [CartController::class, 'index'])->name('home.cart');
+Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
+Route::delete('/cart/remove/{key}', [CartController::class, 'remove'])->name('cart.remove');
+Route::put('/cart/update/{key}', [CartController::class, 'update'])->name('cart.update');
+
+// Checkout page
+Route::get('/checkout', [HomeController::class, 'checkout'])->name('home.checkout');
 
 // 🧑‍💻 Dashboard
 Route::get('/dashboard', function () {

@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Laravel\Socialite\Facades\Socialite;
-use App\Models\User;
 use App\Models\Role;
-use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Laravel\Socialite\Facades\Socialite;
 
 class SocialLoginController extends Controller
 {
@@ -41,13 +42,14 @@ class SocialLoginController extends Controller
     }
 
     public function handleFacebookCallback() {
-        $facebookUser = Socialite::driver('facebook')->stateless()->user();
+        $facebookUser = Socialite::driver('facebook')->user();
 
         $user = User::updateOrCreate(
-            ['email' => $facebookUser->getEmail()],
+            ['facebook_id' => $facebookUser->id],
             [
-                'name' => $facebookUser->getName(),
-                'password' => bcrypt(Str::random(16)),
+                'name' => $facebookUser->name,
+                'email' => $facebookUser->email,
+                'password' => Hash::make(12345),
             ]
         );
 

@@ -1,19 +1,4 @@
 <x-app-layout>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" 
-          rel="stylesheet" 
-          integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" 
-          crossorigin="anonymous">
-          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-papRIvQ/XYU6hXLOs1f4tKpWnYvU2Kpp7W4ZbJZs7EO2z5z/Pt+TJnCQXgEjBf9pSMFxXFT3u37gkX0Xg0xW0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<!-- Bootstrap Icons -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-
-
-    <!-- Tagify CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
-
     <main class="container my-5">
         <div class="card">
             <div class="card-body">
@@ -61,26 +46,21 @@
                         </div>
                         <div class="col-lg-6">
                             <label class="form-label">Brand</label>
-                            <input type="text" class="form-control" name="variety" value="{{ old('variety', $product->variety) }}">
+                            <select name="brand_id" class="form-select">
+                                <option value="">Select Brand</option>
+                                @foreach($brands as $brand)
+                                    <option value="{{ $brand->id }}" {{ old('brand_id', $product->brand_id) == $brand->id ? 'selected' : '' }}>{{ $brand->name }}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
 
-                    <!-- Categories Tagify -->
-                    @php
-                        $categoryNames = '';
-                        if (old('categories')) {
-                            $oldCategories = is_string(old('categories')) && json_decode(old('categories'), true)
-                                ? json_decode(old('categories'), true)
-                                : (is_array(old('categories')) ? old('categories') : explode(',', old('categories')));
-                            $categoryNames = implode(',', array_map(fn($cat) => is_array($cat) && isset($cat['value']) ? $cat['value'] : trim($cat), (array)$oldCategories));
-                        } else {
-                            $categoryNames = $product->categories->pluck('category')->implode(',') ?? '';
-                        }
-                    @endphp
+                    <!-- Categories -->
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Category</label>
-                        <input name="categories" id="categoriesInput" class="form-control" value="{{ $categoryNames }}">
-                        <small class="text-muted">Type category names and press Enter to add multiple tags</small>
+                        <label class="form-label fw-semibold">Categories</label>
+                        <input id="categoriesInput" class="form-control" placeholder="Select or add categories"
+                               value="{{ $product->categories->pluck('category')->implode(',') }}">
+                        <small class="text-muted">Type or select multiple categories (press Enter to add)</small>
                     </div>
 
                     <!-- Dimensions -->
@@ -112,27 +92,22 @@
                             <thead>
                                 <tr>
                                     <th>Type</th>
-                                    <th>Name (Weight/Grams)</th>
+                                    <th>Name</th>
                                     <th>Price</th>
                                     <th>Inventory</th>
                                     <th>Image</th>
                                     <th>
-                                   <button type="button" 
-                                            class="btn btn-success btn-sm d-flex justify-content-center align-items-center" 
-                                            onclick="addVariant()" 
-                                            style="width: 30px; height:30px; padding:0;">
-                                        <i class="bi bi-plus" style="font-size:25px; font-weight:bold;"></i>
-                                    </button>
-
+                                        <button type="button" class="btn btn-success btn-sm" onclick="addVariant()">+</button>
                                     </th>
-                                </tr> 
+                                </tr>
                             </thead>
                             <tbody>
                                 @php
-                                    $variants = old('variants_data') ? json_decode(old('variants_data'), true) : $product->variants->toArray();
+                                    $variants = old('variants_data') ? json_decode(old('variants_data'), true) : $product->variants;
                                 @endphp
                                 @foreach($variants as $i => $variant)
                                     <tr data-id="{{ $i }}">
+                                        <input type="hidden" name="variants[{{ $i }}][id]" value="{{ $variant['id'] ?? '' }}">
                                         <td>
                                             <select class="form-select" name="variants[{{ $i }}][type]" required>
                                                 <option value="" disabled>Select Type</option>
@@ -141,35 +116,23 @@
                                                 <option value="Size" {{ ($variant['type'] ?? '') == 'Size' ? 'selected' : '' }}>Size</option>
                                             </select>
                                         </td>
-                                        @php
-                                            $nameData = is_array($variant['name']) ? $variant['name'] : json_decode($variant['name'], true);
-                                            $currentLang = app()->getLocale(); // Laravel current language ('en' or 'ar')
-                                            $displayName = $nameData[$currentLang] ?? '';
-                                        @endphp
-                                        <td><input type="text" class="form-control" name="variants[{{ $i }}][name]" value="{{ $displayName }}" required></td>
+                                        <td><input type="text" class="form-control" name="variants[{{ $i }}][name]" value="{{ $variant['name'] ?? '' }}" required></td>
                                         <td><input type="number" class="form-control" name="variants[{{ $i }}][price]" value="{{ $variant['price'] ?? '' }}" step="0.01" required></td>
                                         <td><input type="number" class="form-control" name="variants[{{ $i }}][inventory]" value="{{ $variant['inventory'] ?? '' }}" required></td>
                                         <td>
                                             <input type="file" class="form-control" name="variants[{{ $i }}][image]">
                                             @if(!empty($variant['image']))
-                                                <img src="{{ asset('storage/'.$variant['image']) }}" alt="variant" width="50" class="mt-1">
+                                                <img src="{{ asset($variant['image']) }}" width="50" class="mt-1 rounded border">
                                             @endif
                                         </td>
                                         <td>
-                                          <!-- Minus Button -->
-                                            <button type="button" 
-                                                    class="btn btn-danger btn-sm d-flex justify-content-center align-items-center" 
-                                                    onclick="removeVariant({{ $i }})" 
-                                                    style="width: 30px; height:30px; padding:0;">
-                                                <i class="bi bi-dash" style="font-size:16px; font-weight:bold;"></i>
-                                            </button>
-
+                                            <button type="button" class="btn btn-danger btn-sm" onclick="removeVariant({{ $i }})">-</button>
                                         </td>
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
-                        <input type="hidden" name="variants_data" id="variantsData" value="{{ old('variants_data') ?? json_encode($product->variants) }}">
+                        <input type="hidden" name="variants_data" id="variantsData" value='{{ old("variants_data", json_encode($variants)) }}'>
                     </div>
 
                     <button type="submit" class="btn btn-success btn-lg">Update Product</button>
@@ -178,44 +141,36 @@
         </div>
     </main>
 
-    <!-- JS: FontAwesome for plus/minus icons -->
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <!-- Tagify JS -->
+    <!-- Tagify -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
     <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
 
     <script>
         // ---------------- Tagify Categories ----------------
-        const input = document.getElementById('categoriesInput');
+        const categories = [
+            @foreach($categories as $cat)
+                { id: {{ $cat->id }}, value: "{{ $cat->category }}" },
+            @endforeach
+        ];
+        const input = document.querySelector('#categoriesInput');
         const tagify = new Tagify(input, {
-            whitelist: [
-                @foreach($categories as $category)
-                    "{{ $category->category }}",
-                @endforeach
-            ],
+            whitelist: categories.map(c => c.value),
             enforceWhitelist: false,
-            delimiters: ",| ",
-            dropdown: { maxItems: 20, enabled: 0, closeOnSelect: false },
-            transformTag: (tagData) => {
-                tagData.value = tagData.value.trim();
-            }
+            dropdown: { enabled: 0 }
         });
 
-        // Normalize and add tags
-        let initialTags = [];
-        if (input.value) {
-            try {
-                const parsed = JSON.parse(input.value);
-                initialTags = parsed.map(tag => tag.value || tag).filter(tag => tag.trim() !== '');
-            } catch (e) {
-                initialTags = input.value.split(',').filter(tag => tag.trim() !== '');
-            }
-        }
-        console.log('Initial Tags:', initialTags); // Debugging
-        tagify.addTags(initialTags);
-
-        // Ensure form submission sends JSON-compatible data
-        document.getElementById('productForm').addEventListener('submit', function() {
-            input.value = JSON.stringify(tagify.value);
+        document.querySelector('#productForm').addEventListener('submit', function () {
+            const selected = tagify.value.map(tag => {
+                const found = categories.find(c => c.value === tag.value);
+                return found ? found.id : tag.value;
+            });
+            selected.forEach(id => {
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = 'categories[]';
+                hidden.value = id;
+                this.appendChild(hidden);
+            });
         });
 
         // ---------------- Product Variants ----------------
@@ -226,6 +181,7 @@
             const row = document.createElement("tr");
             row.setAttribute("data-id", variantCounter);
             row.innerHTML = `
+                <input type="hidden" name="variants[${variantCounter}][id]" value="">
                 <td>
                     <select class="form-select" name="variants[${variantCounter}][type]" required>
                         <option value="" disabled selected>Select Type</option>
@@ -238,7 +194,7 @@
                 <td><input type="number" class="form-control" name="variants[${variantCounter}][price]" step="0.01" min="0" required></td>
                 <td><input type="number" class="form-control" name="variants[${variantCounter}][inventory]" min="0" required></td>
                 <td><input type="file" class="form-control" name="variants[${variantCounter}][image]"></td>
-                <td><button type="button" class="btn btn-danger btn-sm" onclick="removeVariant(${variantCounter})"><i class="fas fa-minus"></i></button></td>
+                <td><button type="button" class="btn btn-danger btn-sm" onclick="removeVariant(${variantCounter})">-</button></td>
             `;
             tbody.appendChild(row);
             variantCounter++;

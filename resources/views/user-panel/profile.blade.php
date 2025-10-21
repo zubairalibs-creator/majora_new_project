@@ -66,13 +66,22 @@
                                 <textarea name="about" class="form-control" rows="3" placeholder="Tell something about yourself...">{{ old('about', optional(auth()->user()->details)->about) }}</textarea>
                             </div>
 
+                            {{-- ============= Profile Picture ============= --}}
                             <div class="mb-3">
                                 <label>Profile Picture</label>
                                 <input type="file" name="profile_image" class="form-control" onchange="previewImage(event)">
+
+                                @php
+                                    $profileImage = optional(auth()->user()->detail)->profile_image;
+                                    $profilePath = $profileImage && file_exists(public_path('uploads/user_profile/' . $profileImage))
+                                        ? asset('uploads/user_profile/' . $profileImage)
+                                        : asset('admin/assets/images/default-avatar.png');
+                                @endphp
+
                                 <img id="imagePreview"
-                                    src="{{ optional(auth()->user()->details)->profile_image ? asset('storage/' . optional(auth()->user()->details)->profile_image) : '#' }}"
-                                    alt="Preview"
-                                    style="max-height:120px; margin-top:10px; {{ optional(auth()->user()->details)->profile_image ? '' : 'display:none;' }}">
+                                     src="{{ $profilePath }}"
+                                     alt="Profile Image"
+                                     style="max-height:120px; margin-top:10px; border-radius:10px;">
                             </div>
 
                             <button type="submit" class="btn btn-dark">Save Changes</button>

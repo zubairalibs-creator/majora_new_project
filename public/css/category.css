@@ -27,6 +27,13 @@
       display: none;
     }
 
+    .category-img {
+        width: 100%;       /* full width of the card */
+        height: 250px;     /* fixed height for all category images */
+        object-fit: cover; /* crop the image to fill without stretching */
+        border-radius: 15px;
+    }
+
     /* Desktop */
     @media (min-width: 992px) {
       .navbar {

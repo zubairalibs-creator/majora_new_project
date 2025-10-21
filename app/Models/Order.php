@@ -10,11 +10,21 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'country_id', 'state_id', 'city_id', 'order_number', 'total_amount',
-        'coupon_code', 'status', 'tracking_status'
-    ];
-     protected $casts = [
-        'category' => 'array',
+        'user_id',
+        'first_name',
+        'last_name',
+        'email',
+        'phone',
+        'country_id',
+        'state_id',
+        'city_id',
+        'address',
+        'postal',
+        'payment_method',
+        'status',
+        'tracking_status',
+        'order_number',
+        'total_amount'
     ];
 
     /**

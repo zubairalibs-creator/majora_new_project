@@ -88,21 +88,17 @@ class ProductVariant extends Model
      */
     protected function applyTranslation()
     {
-        $translatableFields = ['type', 'name'];
+        foreach (['type', 'name'] as $field) {
+            $value = $this->$field ?? null;
 
-        foreach ($translatableFields as $field) {
-            // Skip if already an array with en/ar
-            if (isset($this->$field) && is_array($this->$field) && isset($this->$field['en'], $this->$field['ar'])) {
-                continue;
-            }
+            // Skip if already stored as translation array
+            if (is_array($value) && isset($value['en'], $value['ar'])) continue;
 
-            // If plain string, translate automatically
-            if (isset($this->$field) && is_string($this->$field)) {
-                $this->$field = [
-                    'en' => $this->$field,
-                    'ar' => TranslationHelper::translateToArabic($this->$field),
-                ];
-            }
+            // Skip if empty
+            if (empty($value)) continue;
+
+            // Convert plain string into EN+AR array
+            $this->$field = TranslationHelper::translateToArabic($value);
         }
     }
 

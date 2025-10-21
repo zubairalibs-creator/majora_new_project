@@ -21,11 +21,11 @@ class Product extends Model
         'price',
         'is_coupon',
         'process',
-        'variety',
         'length',
         'width',
         'height',
         'description',
+        'brand_id',
     ];
 
     /**
@@ -36,7 +36,6 @@ class Product extends Model
         'title' => 'array',
         'description' => 'array',
         'process' => 'array',
-        'variety' => 'array',
     ];
 
     /**
@@ -50,6 +49,21 @@ class Product extends Model
     public function variants()
     {
         return $this->hasMany(ProductVariant::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
+    public function faqs()
+    {
+        return $this->hasMany(ProductFaq::class, 'product_id');
+    }
+
+    public function brand()
+    {
+        return $this->belongsTo(Brand::class);
     }
 
     /**

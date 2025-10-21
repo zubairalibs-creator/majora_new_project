@@ -54,17 +54,25 @@
                         </div>
                         <div class="col-lg-6">
                             <label class="form-label">Brand</label>
-                            <input type="text" class="form-control" name="variety" 
-                                   value="{{ old('variety', $product->variety ?? '') }}">
+                            <select name="brand_id" class="form-select">
+                                <option value="">Select Brand</option>
+                                @foreach($brands as $brand)
+                                    <option value="{{ $brand->id }}" 
+                                        {{ old('brand_id', $product->brand_id ?? '') == $brand->id ? 'selected' : '' }}>
+                                        {{ $brand->name }}
+                                    </option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
 
-                    <!-- Categories (Tagify) -->
+                    <!-- Categories -->
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Categories</label>
-                        <input id="categoriesInput" name="categories" class="form-control" 
-                               placeholder="Select or add categories" value="{{ old('categories', isset($product) ? $product->categories->pluck('category')->implode(',') : '') }}">
-                        <small class="text-muted">Type to search or add categories</small>
+                        <input id="categoriesInput" class="form-control"
+                               placeholder="Select or add categories"
+                               value="{{ isset($product) ? $product->categories->pluck('category')->implode(',') : old('categories', '') }}">
+                        <small class="text-muted">Type or select multiple categories (press Enter to add)</small>
                     </div>
 
                     <!-- Dimensions -->
@@ -125,7 +133,12 @@
                                         <td><input type="text" class="form-control" name="variants[{{ $i }}][name]" value="{{ $variant['name'] ?? '' }}" required></td>
                                         <td><input type="number" class="form-control" name="variants[{{ $i }}][price]" value="{{ $variant['price'] ?? '' }}" step="0.01" required></td>
                                         <td><input type="number" class="form-control" name="variants[{{ $i }}][inventory]" value="{{ $variant['inventory'] ?? '' }}" required></td>
-                                        <td><input type="file" class="form-control" name="variants[{{ $i }}][image]"></td>
+                                        <td>
+                                            <input type="file" class="form-control" name="variants[{{ $i }}][image]">
+                                            @if(!empty($variant['image']))
+                                                <img src="{{ asset($variant['image']) }}" width="50" class="mt-1 rounded border">
+                                            @endif
+                                        </td>
                                         <td><button type="button" class="btn btn-danger btn-sm" onclick="removeVariant({{ $i }})">-</button></td>
                                     </tr>
                                 @endforeach
@@ -142,50 +155,41 @@
         </div>
     </main>
 
-    <!-- Tagify CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
+    <!-- Tagify -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
+    <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
 
     <script>
-        // Prepare categories for Tagify (from backend)
-        const allCategories = [
-            @foreach($categories as $category)
-                { value: "{{ $category->id }}", name: "{{ $category->category }}" },
+        // ---------------- Tagify Categories ----------------
+        const categories = [
+            @foreach($categories as $cat)
+                { id: {{ $cat->id }}, value: "{{ $cat->category }}" },
             @endforeach
         ];
-
         const input = document.querySelector('#categoriesInput');
         const tagify = new Tagify(input, {
+            whitelist: categories.map(c => c.value),
             enforceWhitelist: false,
-            whitelist: allCategories.map(cat => ({ value: cat.name, id: cat.value })),
-            dropdown: {
-                enabled: 0,
-                fuzzySearch: true,
-                maxItems: 10,
-                position: "text",
-                closeOnSelect: false
-            }
+            dropdown: { enabled: 0 }
         });
 
-        // On form submit → convert category names to IDs
-        document.querySelector("#productForm").addEventListener("submit", function() {
+        document.querySelector('#productForm').addEventListener('submit', function () {
             const selected = tagify.value.map(tag => {
-                const found = allCategories.find(cat => cat.name === tag.value);
-                return found ? found.value : tag.value;
+                const found = categories.find(c => c.value === tag.value);
+                return found ? found.id : tag.value;
             });
-            const hidden = document.createElement('input');
-            hidden.type = 'hidden';
-            hidden.name = 'categories[]';
-            selected.forEach(val => {
-                const clone = hidden.cloneNode();
-                clone.value = val;
-                this.appendChild(clone);
+            selected.forEach(id => {
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = 'categories[]';
+                hidden.value = id;
+                this.appendChild(hidden);
             });
         });
 
-        // Product variants logic
+        // ---------------- Product Variants ----------------
         let variantCounter = {{ count($variants) }};
-        
+
         function addVariant() {
             const tbody = document.querySelector("#variantsTable tbody");
             const row = document.createElement("tr");

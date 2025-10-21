@@ -12,122 +12,89 @@
 
 
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-image">
-      <img src="images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg" alt="Hero Image" loading="lazy">
-    </div>
-    <div class="hero-text">
-      <div class="hero-content mt-5">
-        <div class="text-start" style="padding-left: 40px;">
-          <h1 class="mb-0">ELEGANT</h1>
-          <h1 class="mt-0 text-start" style="text-align: left !important;">&</h1>
-          <h1 class="mt-0">LUXURY</h1>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-image">
+        <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}" alt="Hero Image" loading="lazy">
+      </div>
+      <div class="hero-text">
+        <div class="hero-content mt-5">
+          <div class="text-start" style="padding-left: 40px;">
+            <h1 class="mb-0">ELEGANT</h1>
+            <h1 class="mt-0 text-start" style="text-align: left !important;">&</h1>
+            <h1 class="mt-0">LUXURY</h1>
+          </div>
+
+          <!-- Centered Button -->
+          <div class="text-center w-100 mt-5">
+            <a href="{{ route('home.categories')}}" style="text-decoration: none;">
+              <button>SHOP COLLECTION</button>
+            </a>
+          </div>
         </div>
 
-        <!-- Centered Button -->
-        <div class="text-center w-100 mt-5">
-          <a href="#" style="text-decoration: none;">
-            <button>SHOP COLLECTION</button>
-          </a>
+        <!-- Centered Indicators -->
+        <div class="indicators mt-5">
+          <div class="indicator active"></div>
+          <div class="indicator"></div>
+          <div class="indicator"></div>
+          <div class="indicator"></div>
         </div>
       </div>
-
-      <!-- Centered Indicators -->
-      <div class="indicators mt-5">
-        <div class="indicator active"></div>
-        <div class="indicator"></div>
-        <div class="indicator"></div>
-        <div class="indicator"></div>
-      </div>
-    </div>
-  </section>
-    </div>
-
-
+    </section>
+  </div>
 
 
   <!-- Brand Navbar -->
   <nav class="brand-navbar">
     <ul>
-      <li class="brand">Gucci</li>
-      <li class="brand">Louis Vuitton</li>
-      <li class="brand">Chanel</li>
-      <li class="brand">Prada</li>
-      <li class="brand">Fendi</li>
-      <li class="brand">Zara</li>
+      @foreach ($brands as $brand)
+        <li class="brand">
+          <a href="{{ url('category?brand=' . $brand->slug) }}" class="text-decoration-none text-light">
+            {{ $brand->name }}
+          </a>
+        </li>
+      @endforeach
     </ul>
   </nav>
 
 
   <!-- Collections -->
   <div class="collections container-fluid">
-    <div class="d-flex align-items-center justify-content-between p-3">
-      <i class="bi bi-chevron-left"></i>
-      <h2 class="m-0 text-center">Collections</h2>
-      <i class="bi bi-chevron-right"></i>
+    <div class="d-flex align-items-center justify-content-center">
+      {{-- <i class="bi bi-chevron-left"></i> --}}
+      <h2 class="text-center">Collections</h2>
+      {{-- <i class="bi bi-chevron-right"></i> --}}
     </div>
-    <<div class="collection-carousel position-relative">
-            <i class="bi bi-chevron-left carousel-icon left"></i>
-            <div class="cards-div d-flex">
-              <a href="{{ route('home.category') }}">
+    <div class="collection-carousel position-relative">
+      <i class="bi bi-chevron-left carousel-icon left"></i>
+      <div class="cards-div d-flex">
+        @foreach ($categories as $category)
+            <a href="{{ route('home.category', $category->id) }}">
                 <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 1" loading="lazy">
+                    @if($category->image && file_exists(public_path('uploads/categories/' . $category->image)))
+                        <img src="{{ asset('uploads/categories/' . $category->image) }}" alt="{{ $category->category }}" loading="lazy">
+                    @else
+                        <img src="{{ asset('images/default.jpg') }}" alt="No Image" loading="lazy">
+                    @endif
                 </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 2" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 3" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 4" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 5" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 6" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 7" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-            </div>
-            <i class="bi bi-chevron-right carousel-icon right"></i>
-          </div>
+                <p>{{ is_array($category->category) ? ($category->category[app()->getLocale()] ?? $category->category['en'] ?? '') : $category->category }}</p>
+            </a>
+        @endforeach
+      </div>
+      <i class="bi bi-chevron-right carousel-icon right"></i>
+    </div>
   </div>
-
-
 
   <!-- Banner Section -->
   <section class="banner midil">
-    <img src="images/8239682a3ee23f2fae74500e9b2297e02b9f949f.jpg" alt="Luxury Perfumes" loading="lazy">
+    <img src="{{ asset('images/8239682a3ee23f2fae74500e9b2297e02b9f949f.jpg') }}" alt="Luxury Perfumes" loading="lazy">
     <div class="banner-content">
       <div>
         <h1>LUXURY <br>PERFUMES</h1>
       </div>
       <p>FEEL THE LUXURY WITH OUR PERFUMES COLLECTION</p>
-      <a href="#"><button>SHOP NOW</button></a>
+      <a href="{{ route('home.categories') }}"><button>SHOP NOW</button></a>
     </div>
   </section>
 
@@ -135,61 +102,31 @@
   <!-- New Arrivals -->
   <section class="new-arrival">
     <div class="collections container-fluid">
-      <div class="d-flex align-items-center justify-content-between p-3">
-        <i class="bi bi-chevron-left"></i>
+      <div class="d-flex align-items-center justify-content-center p-3">
+        {{-- <i class="bi bi-chevron-left"></i> --}}
         <h2 class="m-0 text-center">NEW ARRIVALS</h2>
-        <i class="bi bi-chevron-right"></i>
+        {{-- <i class="bi bi-chevron-right"></i> --}}
       </div>
-    <div class="collection-carousel position-relative">
-            <i class="bi bi-chevron-left carousel-icon left"></i>
-            <div class="cards-div d-flex">
-              <a href="#">
+      <div class="collection-carousel position-relative">
+        <i class="bi bi-chevron-left carousel-icon left"></i>
+        <div class="cards-div d-flex">
+          @foreach ($categories as $category)
+            <a href="{{ route('home.category', $category->id) }}">
                 <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 1" loading="lazy">
+                    @if($category->image && file_exists(public_path('uploads/categories/' . $category->image)))
+                        <img src="{{ asset('uploads/categories/' . $category->image) }}" alt="{{ $category->category }}" loading="lazy">
+                    @else
+                        <img src="{{ asset('images/default.jpg') }}" alt="No Image" loading="lazy">
+                    @endif
                 </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 2" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 3" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 4" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 5" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 6" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 7" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-            </div>
-            <i class="bi bi-chevron-right carousel-icon right"></i>
-          </div>
+                <p>{{ is_array($category->category) ? ($category->category[app()->getLocale()] ?? $category->category['en'] ?? '') : $category->category }}</p>
+            </a>
+          @endforeach
+        </div>
+        <i class="bi bi-chevron-right carousel-icon right"></i>
+      </div>
       <div class="text-center mt-3">
-        <a href="#"><button class="view-all-btn">VIEW ALL</button></a>
+        <a href="{{ route('home.categories')}}"><button class="view-all-btn">VIEW ALL</button></a>
       </div>
     </div>
   </section>
@@ -200,29 +137,41 @@
     <div class="container">
       <h2>Customer Reviews</h2>
       <div class="row">
-        <div class="col-6 text-center">
-          <div class="review-card">
-            <img src="images/8db2be59d5eef713e9d9de4e598fbcd18ea984df.jpg" alt="Customer 1" class="customer-img"
-              loading="lazy">
+        @forelse($customerReviews as $review)
+          @php
+              $decodedName = json_decode($review->user_name, true);
+              $userName = is_array($decodedName)
+                  ? ($decodedName[app()->getLocale()] ?? $decodedName['en'] ?? '')
+                  : $review->user_name;
+
+              // Profile Image Path
+              $imagePath = $review->profile_image 
+                  && file_exists(public_path('uploads/user_profile/' . $review->profile_image))
+                  ? asset('uploads/user_profile/' . $review->profile_image)
+                  : asset('images/default-avatar.png'); // fallback avatar
+          @endphp
+          <div class="col-6 text-center">
+            <div class="review-card">
+              <img
+                src="{{ $imagePath }}"
+                alt="{{ $userName }}"
+                class="customer-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="stars" style="color:#ffc107;">
+              {!! str_repeat('★', $review->rating) . str_repeat('☆', 5 - $review->rating) !!}
+            </div>
+            <p>{{ $review->review }}</p>
           </div>
-          <div class="stars">★★★★★</div>
-          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque quae rerum esse perspiciatis veritatis
-            perferendis corrupti, est ea iste vero saepe pariatur laboriosam accusantium sapiente aspernatur unde modi,
-            temporibus fugit.</p>
-        </div>
-        <div class="col-6 text-center">
-          <div class="review-card">
-            <img src="images/83a1d12b4aeeddb9cbc160cb965832e7819a9bb3.jpg" alt="Customer 2" class="customer-img"
-              loading="lazy">
-          </div>
-          <div class="stars">★★★★★</div>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Placeat necessitatibus modi voluptas ipsa maiores
-            animi deserunt commodi porro a officiis culpa et, in ullam quas unde enim odio quo at?</p>
-        </div>
+          @empty
+            <div class="col-12 text-center">
+                <p>No reviews yet.</p>
+            </div>
+        @endforelse
       </div>
     </div>
   </section>
-
 
   <!-- Black Bar -->
   <section class="black-bar py-2">
@@ -253,35 +202,33 @@
     <div class="container-fluid">
       <div class="row g-0 mt-4 shadowed-testimonial">
         <div class="col-md-6 col-12 testimonial-image">
-          <img src="images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg" alt="Testimonial Image" class="img-fluid"
+          <img id="testimonial-img" src="{{ asset('images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg') }}" alt="Testimonial Image" class="img-fluid"
             loading="lazy">
         </div>
         <div class="col-md-6 col-12 testimonial-content">
-          <h2 class="mb-5">Testimonials</h2>
+          <h2 class="mb-5">Customer Experiences</h2>
           <div style="width: 60%;">
-            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
-              dolore magna aliqua."</p>
+            <p id="testimonial-text">"Loading testimonials..."</p>
           </div>
-          <div class="indicators d-flex gap-2 mt-3">
-            <div class="indicator active"></div>
-            <div class="indicator"></div>
-            <div class="indicator"></div>
-            <div class="indicator"></div>
+          <div class="indicators d-flex gap-2 mt-3" id="testimonial-dots">
+            @for ($i = 0; $i < $testimonials->count(); $i++)
+              <div class="indicator {{ $i === 0 ? 'active' : '' }}" style="width:12px;height:12px;border-radius:50%;background-color: {{ $i === 0 ? 'white' : '#ccc' }};cursor:pointer;"></div>
+            @endfor
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  < <!-- Second Last Section -->
+  <!-- Second Last Section -->
     <section class="second-last">
       <div class="container-fluid position-relative mt-4">
-        <img src="images/289cee8366eb80812bac7a931b7b0ba3c7a367f4.jpg" alt="Shop Banner"
+        <img src="{{ asset('images/289cee8366eb80812bac7a931b7b0ba3c7a367f4.jpg') }}" alt="Shop Banner"
           class="img-fluid w-100 second-last-img" loading="lazy">
         <div class="second-last-content">
           <h1>CUSTOMIZED <br>GIFT</h1>
           <p>GET A CUSTOMIZED PACKAGE FOR A PERFECT GIFT</p>
-          <a href="#"><button>SHOP NOW</button></a>
+          <a href="{{ route('home.categories')}}"><button>SHOP NOW</button></a>
         </div>
       </div>
     </section>
@@ -296,58 +243,28 @@
           <div class="collection-carousel position-relative">
             <i class="bi bi-chevron-left carousel-icon left"></i>
             <div class="cards-div d-flex">
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 1" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 2" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 3" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 4" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 5" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 6" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
-              <a href="#">
-                <div class="collection-item1">
-                  <img src="images/0d6e21d2dc383779bacbb1eaf0e393f7833fd621.jpg" alt="Collection 7" loading="lazy">
-                </div>
-                <p>Elegant Dress</p>
-              </a>
+              @foreach ($categories as $category)
+                  <a href="{{ route('home.category', $category->id) }}">
+                      <div class="collection-item1">
+                          @if($category->image && file_exists(public_path('uploads/categories/' . $category->image)))
+                              <img src="{{ asset('uploads/categories/' . $category->image) }}" alt="{{ $category->category }}" loading="lazy">
+                          @else
+                              <img src="{{ asset('images/default.jpg') }}" alt="No Image" loading="lazy">
+                          @endif
+                      </div>
+                      <p>{{ is_array($category->category) ? ($category->category[app()->getLocale()] ?? $category->category['en'] ?? '') : $category->category }}</p>
+                  </a>
+              @endforeach
             </div>
             <i class="bi bi-chevron-right carousel-icon right"></i>
           </div>
           <div class="text-center mt-3">
-            <a href="#"><button class="view-all-btn">VIEW ALL</button></a>
+            <a href="{{ route('home.categories')}}"><button class="view-all-btn">VIEW ALL</button></a>
           </div>
         </div>
       </section>
+    </section>
    
-
 
     <!-- Newsletter Section -->
     <section class="litel py-4" style="background-color: #ffe6f0;">
@@ -364,25 +281,28 @@
 
           <!-- Right Column -->
           <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-end">
+            <form method="POST" action="{{ route('newsletter.store') }}" class="w-75">
+              @csrf
+              <!-- Email Input -->
+              <div class="position-relative mb-2">
+                <i class="bi bi-envelope-fill position-absolute"
+                  style="left: 40px; top: 50%; transform: translatey(-50%); color: black;"></i>
+                <input type="email" name="email" placeholder="Enter your email address" required
+                  class="form-control text-center"
+                  style="border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 15px;">
+              </div>
 
-            <!-- Email Button -->
-            <button class="btn d-flex align-items-center justify-content-center gap-2 w-75 mb-2"
-              style="background-color: white; color: black; border-radius: 30px; border: 1px solid #000;">
-              <i class="bi bi-envelope-fill"></i>
-              Enter your email address
-            </button>
-
-            <!-- Subscribe Button -->
-            <button class="btn w-75"
-              style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000;">
-              Subscribe to Newsletter
-            </button>
+              <!-- Subscribe Button -->
+              <button type="submit" class="btn w-100"
+                style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000;">
+                Subscribe to Newsletter
+              </button>
+            </form>
           </div>
 
         </div>
       </div>
     </section>
-
 
 
    @include('master.footer')
@@ -394,9 +314,92 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/script.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    @if(session('success'))
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        Swal.fire({
+          icon: 'success',
+          title: 'Subscribed!',
+          text: '{{ session('success') }}',
+          showConfirmButton: false,
+          timer: 3000,
+          toast: true,
+          position: 'top-end'
+        });
+      });
+    </script>
+    @endif
 
+    @if(session('error'))
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        Swal.fire({
+          icon: 'error',
+          title: 'Oops!',
+          text: '{{ session('error') }}',
+          showConfirmButton: false,
+          timer: 3000,
+          toast: true,
+          position: 'top-end'
+        });
+      });
+    </script>
+    @endif
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const testimonials = [
+          @foreach($testimonials as $review)
+            @php
+              $decodedName = json_decode($review->user_name, true);
+              $userName = is_array($decodedName)
+                  ? ($decodedName[app()->getLocale()] ?? $decodedName['en'] ?? '')
+                  : $review->user_name;
 
+              $imagePath = $review->profile_image
+                  && file_exists(public_path('uploads/user_profile/' . $review->profile_image))
+                  ? asset('uploads/user_profile/' . $review->profile_image)
+                  : asset('images/default-avatar.png');
+            @endphp
+            { text: "{{ $review->review }}", img: "{{ $imagePath }}", name: "{{ $userName }}" },
+          @endforeach
+        ];
+
+        const testimonialText = document.getElementById('testimonial-text');
+        const testimonialImage = document.getElementById('testimonial-img');
+        const dots = document.querySelectorAll('#testimonial-dots .indicator');
+
+        let currentIndex = 0;
+
+        function updateTestimonial(index) {
+          testimonialText.textContent = `"${testimonials[index].text}"`;
+          testimonialImage.src = testimonials[index].img;
+
+          // Update active dot
+          dots.forEach((dot, idx) => {
+            dot.style.backgroundColor = idx === index ? 'white' : '#ccc';
+          });
+        }
+
+        // Dot click
+        dots.forEach((dot, idx) => {
+          dot.addEventListener('click', () => {
+            currentIndex = idx;
+            updateTestimonial(currentIndex);
+          });
+        });
+
+        // Auto-slide every 5 seconds
+        setInterval(() => {
+          currentIndex = (currentIndex + 1) % testimonials.length;
+          updateTestimonial(currentIndex);
+        }, 5000);
+
+        // Initialize first testimonial
+        updateTestimonial(0);
+      });
+    </script>
 </body>
 
 </html>

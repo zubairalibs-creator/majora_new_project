@@ -240,6 +240,13 @@
       .brand-navbar ul li {
         font-size: 14px;
       }
+
+      .hero-text h1 {
+        font-size: 3.7rem;
+      }
+      .hero-image {
+        height: 100vh;
+      }
     }
 
 
@@ -733,7 +740,7 @@
       overflow-x: auto;
       scroll-behavior: smooth;
       scrollbar-width: none;
-      padding: 30px;
+      padding-left: 30px;
     }
 
     .cards-div::-webkit-scrollbar {
@@ -744,6 +751,9 @@
       text-decoration: none;
       color: inherit;
       flex: 0 0 auto;
+      width: 220px;  /* same as .collection-item1 */
+      margin-right: 15px; /* spacing between cards */
+      text-align: center;
     }
 
     .collection-item1 {
