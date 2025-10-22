@@ -1,5 +1,6 @@
 <x-app-layout>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <div class="col-12">
         <div class="card my-4 shadow-sm">
@@ -9,7 +10,7 @@
 
             <div class="card-body px-4 pt-3 pb-4">
                 <div class="d-flex justify-content-end mb-3">
-                    <a href="{{ route('admin.product.create') }}" class="btn btn-success btn-sm">Add New Product</a>
+                    <a href="{{ route('admin.product.create') }}" class="btn btn-dark btn-sm">Add More</a>
                 </div>
 
                 @if (session('success'))
@@ -40,13 +41,13 @@
                                     <td class="text-center">
                                         <div class="d-flex flex-column align-items-center">
                                             <button 
-                                                class="btn btn-sm btn-warning w-50" 
+                                                class="btn btn-sm btn-secondary w-50" 
                                                 data-bs-toggle="modal" 
                                                 data-bs-target="#variantsModal{{ $product->id }}">
                                                 Variants
                                             </button>
                                             <button 
-                                                class="btn btn-sm btn-info w-50 manage-faqs-btn" 
+                                                class="btn btn-sm btn-secondary w-50 manage-faqs-btn" 
                                                 data-id="{{ $product->id }}">
                                                 FAQs
                                             </button>
@@ -54,11 +55,15 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-flex justify-content-center gap-1">
-                                            <a href="{{ route('admin.product.edit', $product->id) }}" class="btn btn-sm btn-primary">Edit</a>
+                                            <a href="{{ route('admin.product.edit', $product->id) }}" class="btn btn-sm btn-primary">
+                                                <i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i>
+                                            </a>
                                             <form action="{{ route('admin.product.destroy', $product->id) }}" method="POST" onsubmit="return confirm('Are you sure?')">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-trash" style="font-size: 1rem; line-height: 1;"></i>
+                                                </button>
                                             </form>
                                         </div>
                                     </td>
@@ -111,12 +116,16 @@
                                         </td>
                                         <td>
                                             <a href="{{ route('admin.product.variants.edit', ['product' => $product->id, 'variant' => $variant->id]) }}" 
-                                            class="btn btn-sm btn-primary">Edit</a>
+                                            class="btn btn-sm btn-primary">
+                                                <i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i>
+                                            </a>
                                             <form action="{{ route('admin.product.variants.delete', ['product' => $product->id, 'variant' => $variant->id]) }}" 
                                                 method="POST" class="d-inline">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-trash" style="font-size: 1rem; line-height: 1;"></i>
+                                                </button>
                                             </form>
                                         </td>
                                     </tr>
@@ -227,15 +236,19 @@
                         let html = '<ul class="list-group">';
                         data.faqs.forEach(f => {
                             html += `<li class="list-group-item d-flex justify-content-between align-items-center" id="faq-${f.id}">
-                                        <div class="faq-content">
-                                            <strong>Q:</strong> <span class="faq-question">${f.question}</span><br>
-                                            <strong>A:</strong> <span class="faq-answer">${f.answer}</span>
-                                        </div>
-                                        <div class="faq-actions d-flex gap-1">
-                                            <button class="btn btn-sm btn-warning edit-faq-btn" data-id="${f.id}">Edit</button>
-                                            <button class="btn btn-sm btn-danger delete-faq-btn" data-id="${f.id}">Delete</button>
-                                        </div>
-                                    </li>`;
+                                <div class="faq-content">
+                                    <strong>Q:</strong> <span class="faq-question">${f.question}</span><br>
+                                    <strong>A:</strong> <span class="faq-answer">${f.answer}</span>
+                                </div>
+                                <div class="faq-actions d-flex gap-1">
+                                    <button class="btn btn-sm btn-warning edit-faq-btn" data-id="${f.id}">
+                                        <i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger delete-faq-btn" data-id="${f.id}">
+                                        <i class="bi bi-trash" style="font-size: 1rem; line-height: 1;"></i>
+                                    </button>
+                                </div>
+                            </li>`;
                         });
                         html += '</ul>';
                         faqListDiv.innerHTML = html;

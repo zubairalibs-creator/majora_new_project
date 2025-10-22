@@ -1,5 +1,6 @@
 <x-app-layout>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <div class="col-12">
         <div class="card my-4 shadow-sm">
@@ -12,7 +13,7 @@
             <div class="card-body px-4 pt-3 pb-4">
                 <!-- Add New Coupon Button -->
                 <div class="d-flex justify-content-end mb-3">
-                    <a href="{{ route('admin.coupons.create') }}" class="btn btn-success btn-sm">New Coupon</a>
+                    <a href="{{ route('admin.coupons.create') }}" class="btn btn-dark btn-sm">Add More</a>
                 </div>
 
                 <!-- Coupons Table -->
@@ -46,7 +47,7 @@
                                     <td class="text-center">
                                         <!-- Edit -->
                                         <a href="{{ route('admin.coupons.edit', $coupon->id) }}" 
-                                           class="btn btn-sm btn-primary mb-1">Edit</a>
+                                           class="btn btn-sm btn-primary mb-1"><i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i></a>
 
                                         <!-- Delete -->
                                         <form action="{{ route('admin.coupons.destroy', $coupon->id) }}" 
@@ -54,7 +55,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" onclick="return confirm('Are you sure?')" 
-                                                    class="btn btn-sm btn-danger mb-1">Delete</button>
+                                                    class="btn btn-sm btn-danger mb-1"><i class="bi bi-trash" style="font-size: 1rem; line-height: 1;"></i></button>
                                         </form>
 
                                         <!-- Status Toggle -->

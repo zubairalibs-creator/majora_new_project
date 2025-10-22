@@ -9,6 +9,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\SocialLoginController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\ProductReviewController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
@@ -42,6 +43,11 @@ Route::get('/checkout', [HomeController::class, 'checkout'])->name('home.checkou
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware(['auth'])->group(function () {
+    // Unified Dashboard for both Admin & User
+    Route::get('/dashboard', [ReportController::class, 'index'])->name('dashboard');
+});
 
 // Email Verification Routes
 Route::get('/email/verify', function () {

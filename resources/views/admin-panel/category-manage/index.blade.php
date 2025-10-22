@@ -1,6 +1,7 @@
 <x-app-layout>
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <div class="col-12">
         <div class="card my-4 shadow-sm">
@@ -10,7 +11,7 @@
 
             <div class="card-body px-4 pt-3 pb-4">
                 <div class="d-flex justify-content-end mb-3">
-                    <a href="{{ route('admin.category.create') }}" class="btn btn-success btn-sm">Add New Category</a>
+                    <a href="{{ route('admin.category.create') }}" class="btn btn-dark btn-sm">Add More</a>
                 </div>
 
                 <div class="table-responsive">
@@ -51,12 +52,16 @@
                                     </td>
 
                                     <td class="text-center">
-                                        <a href="{{ route('admin.category.edit', $category->id) }}" class="btn btn-sm btn-primary">Edit</a>
+                                        <a href="{{ route('admin.category.edit', $category->id) }}" class="btn btn-sm btn-primary">
+                                            <i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i>
+                                        </a>
 
                                         <form action="{{ route('admin.category.destroy', $category->id) }}" method="POST" class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button onclick="return confirm('Are you sure?')" class="btn btn-sm btn-danger">Delete</button>
+                                            <button onclick="return confirm('Are you sure?')" class="btn btn-sm btn-danger">
+                                                <i class="bi bi-trash" style="font-size: 1rem; line-height: 1;"></i>
+                                            </button>
                                         </form>
 
                                         @if ($category->status == 1)

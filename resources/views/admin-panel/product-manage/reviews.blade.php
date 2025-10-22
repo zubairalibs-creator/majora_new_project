@@ -1,5 +1,6 @@
 <x-app-layout>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <div class="col-12">
         <div class="card my-4 shadow-sm">
@@ -17,6 +18,7 @@
                                 <th>User</th>
                                 <th>Rating</th>
                                 <th>Review</th>
+                                <th>Product Name</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -29,7 +31,7 @@
                                 <td>{{ $review->review }}</td>
                                 <td>{{ $review->product->title }}</td> <!-- product name -->
                                 <td>
-                                    <button class="btn btn-sm btn-danger delete-review-btn" data-id="{{ $review->id }}">Delete</button>
+                                    <button class="btn btn-sm btn-danger delete-review-btn" data-id="{{ $review->id }}"><i class="bi bi-trash" style="font-size: 1rem; line-height: 1;"></i></button>
                                 </td>
                             </tr>
                             @empty

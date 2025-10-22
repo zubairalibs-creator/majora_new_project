@@ -30,21 +30,21 @@
 
         <li class="nav-item">
           <a class="nav-link {{ request()->routeIs('admin.profile.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.settings') }}">
-            <i class="material-symbols-rounded opacity-5">table_view</i>
+            <i class="material-symbols-rounded opacity-5">account_circle</i>
             <span class="nav-link-text ms-1">My Profile</span>
           </a>
         </li>
 
           <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('admin.category.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.category.index') }}">
-              <i class="material-symbols-rounded opacity-5">table_view</i>
+              <i class="material-symbols-rounded opacity-5">category</i>
               <span class="nav-link-text ms-1">Categories</span>
             </a>
           </li>
           
           <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('admin.product.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.product.index') }}">
-              <i class="material-symbols-rounded opacity-5">table_view</i>
+              <i class="material-symbols-rounded opacity-5">inventory_2</i>
               <span class="nav-link-text ms-1">Products</span>
             </a>
           </li>
@@ -52,7 +52,7 @@
           <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('admin.brands.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.brands.index') }}" 
               href="{{ route('admin.brands.index') }}">
-                <i class="material-symbols-rounded opacity-5">table_view</i>
+                <i class="material-symbols-rounded opacity-5">branding_watermark</i>
                 <span class="nav-link-text ms-1">Brands</span>
             </a>
           </li>
@@ -60,58 +60,76 @@
           <li class="nav-item">
               <a class="nav-link {{ request()->routeIs('reviews.*') ? 'active bg-dark text-white' : 'text-dark' }}" 
                 href="{{ route('admin.product.reviews.index') }}">
-                  <i class="material-symbols-rounded opacity-5">table_view</i>
+                  <i class="material-symbols-rounded opacity-5">reviews</i>
                   <span class="nav-link-text ms-1">Reviews</span>
               </a>
           </li>
           
-         {{-- <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('customers.*') ? 'active bg-dark text-white' : 'text-dark' }}"
-            href="{{ route('customers.index') }}">
-            <i class="material-symbols-rounded opacity-5">table_view</i>
-            <span class="nav-link-text ms-1">Customers</span>
+         <li class="nav-item">
+          <a class="nav-link {{ request()->routeIs('admin.customers.*') ? 'active bg-dark text-white' : 'text-dark' }}"
+            href="{{ route('admin.customers.index') }}">
+              <i class="material-symbols-rounded opacity-5">groups</i>
+              <span class="nav-link-text ms-1">Customers</span>
           </a>
-        </li> --}}
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {{ request()->routeIs('admin.customers.top') ? 'active bg-dark text-white' : 'text-dark' }}"
+            href="{{ route('admin.reports.top-customers') }}">
+              <i class="material-symbols-rounded opacity-5">star</i>
+              <span class="nav-link-text ms-1">Top Customers</span>
+          </a>
+        </li>
+        
         <li class="nav-item">
           <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active bg-dark text-white' : 'text-dark' }}"
             href="{{ route('admin.orders.index') }}">
-              <i class="material-symbols-rounded opacity-5">table_view</i>
+              <i class="material-symbols-rounded opacity-5">shopping_bag</i>
               <span class="nav-link-text ms-1">Orders</span>
           </a>
         </li>
 
         <li class="nav-item">
+          <a class="nav-link {{ request()->routeIs('admin.reports.sales') ? 'active bg-dark text-white' : 'text-dark' }}"
+            href="{{ route('admin.reports.sales') }}">
+              <i class="material-symbols-rounded opacity-5">bar_chart</i>
+              <span class="nav-link-text ms-1">Sales Report</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
           <a class="nav-link {{ request()->routeIs('admin.country.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.countries.index') }}">
-            <i class="material-symbols-rounded opacity-5">table_view</i>
+            <i class="material-symbols-rounded opacity-5">public</i>
             <span class="nav-link-text ms-1">Country</span>
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('admin.city.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.cities.index') }}">
-            <i class="material-symbols-rounded opacity-5">table_view</i>
-            <span class="nav-link-text ms-1">City</span>
+          <a class="nav-link {{ request()->routeIs('admin.country.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.states.index') }}">
+            <i class="material-symbols-rounded opacity-5">map</i>
+            <span class="nav-link-text ms-1">States</span>
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('admin.country.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.states.index') }}">
-            <i class="material-symbols-rounded opacity-5">table_view</i>
-            <span class="nav-link-text ms-1">States</span>
+          <a class="nav-link {{ request()->routeIs('admin.city.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.cities.index') }}">
+            <i class="material-symbols-rounded opacity-5">location_city</i>
+            <span class="nav-link-text ms-1">City</span>
           </a>
         </li>
+
       </li>
       <li class="nav-item">
           <a class="nav-link {{ request()->routeIs('admin.coupons.*') ? 'active bg-dark text-white' : 'text-dark' }}"
             href="{{ route('admin.coupons.index') }}">
-              <i class="material-symbols-rounded opacity-5">table_view</i>
+              <i class="material-symbols-rounded opacity-5">local_activity</i>
               <span class="nav-link-text ms-1">Coupons</span>
           </a>
       </li>
       <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('admin.newsletter.*') ? 'active bg-dark text-white' : 'text-dark' }}"
           href="{{ route('admin.newsletter.index') }}">
-            <i class="material-symbols-rounded opacity-5">table_view</i>
+            <i class="material-symbols-rounded opacity-5">mail</i>
             <span class="nav-link-text ms-1">Newsletter</span>
         </a>
       </li>
@@ -127,7 +145,7 @@
         <li class="nav-item">
           <a class="nav-link {{ request()->routeIs('user.profile.edit') ? 'active bg-dark text-white' : 'text-dark' }}" 
               href="{{ route('user.profile.edit') }}">
-              <i class="material-symbols-rounded opacity-5">dashboard</i>
+              <i class="material-symbols-rounded opacity-5">person</i>
               <span class="nav-link-text ms-1">My Profile</span>
           </a>
         </li>

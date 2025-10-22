@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\StateController;
 use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SettingController;
@@ -50,13 +51,13 @@ Route::middleware(['web', 'auth'])->group(function () {
 
                 // 🛒 Categories
                 Route::resource('category', CategoryController::class);
-                Route::get('admin.category/status/change/{id}', [CategoryController::class, 'status_change'])
+                Route::get('category/status/change/{id}', [CategoryController::class, 'status_change'])
                 ->name('category.status_change');
 
                 // 👥 Customers
-                Route::resource('customers', CustomerController::class);
-                Route::get('customers/{customer}/orders', [CustomerController::class, 'orders'])
-                ->name('customers.orders');
+                Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
+                Route::get('customers/{customer}/orders', [CustomerController::class, 'orders'])->name('customers.orders');
+                Route::get('reports/top-customers', [CustomerController::class, 'topCustomers'])->name('reports.top-customers');
 
                 // 🏷️ Products
                 Route::resource('product', ProductController::class);
@@ -87,6 +88,9 @@ Route::middleware(['web', 'auth'])->group(function () {
                 Route::post('orders/{id}/send-email', [OrderController::class, 'sendOrderEmail'])
                 ->name('orders.send-email');
 
+                // Reports
+                Route::get('/reports/sales', [ReportController::class, 'salesAnalytics'])->name('reports.sales');
+
                 // 🎟️ Coupons
                 Route::resource('coupons', CouponController::class);
                 Route::get('coupons/{id}/status-change', [CouponController::class, 'status_change'])
@@ -112,7 +116,7 @@ Route::middleware(['web', 'auth'])->group(function () {
 
         // Employee routes
         Route::middleware(['role:User'])->prefix('user')->as('user.')->group(function () {
-            
+
                 // 👤 Profile
                 Route::get('/profile', [UserController::class, 'edit'])->name('profile.edit');
                 Route::put('/profile', [UserController::class, 'update'])->name('profile.update');
