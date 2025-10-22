@@ -35,8 +35,10 @@
       <!-- Shipping Form -->
       <div class="col-12">
         <h3 class="font mb-4 text-start fw-bold">SHIPPING DETAILS</h3>
+        <div class="" style="border-radius: 20px; border: solid 1px black; width: 50%; margin: auto; padding: 30px;">
 
-        <div class="p-2" style="border-radius: 20px; border: solid 1px black; width: 50%; margin: auto;">
+        <div class="p-2" style=" padding: 30px;">
+
 
           @php
               use App\Models\Country;
@@ -48,7 +50,7 @@
               $cities = City::all();
           @endphp
 
-          <form action="{{ route('place.order') }}" method="POST" st>
+          <form action="{{ route('place.order') }}" method="POST" >
             @csrf
             <div class="checkout-form">
 
@@ -125,6 +127,7 @@
 
             </div>
           </form>
+        </div>
         </div>
       </div>
     </div>

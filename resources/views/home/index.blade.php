@@ -91,7 +91,7 @@
     <img src="{{ asset('images/8239682a3ee23f2fae74500e9b2297e02b9f949f.jpg') }}" alt="Luxury Perfumes" loading="lazy">
     <div class="banner-content">
       <div>
-        <h1>LUXURY <br>PERFUMES</h1>
+        <h1 class="font">LUXURY <br>PERFUMES</h1>
       </div>
       <p>FEEL THE LUXURY WITH OUR PERFUMES COLLECTION</p>
       <a href="{{ route('home.categories') }}"><button>SHOP NOW</button></a>
@@ -226,7 +226,7 @@
         <img src="{{ asset('images/289cee8366eb80812bac7a931b7b0ba3c7a367f4.jpg') }}" alt="Shop Banner"
           class="img-fluid w-100 second-last-img" loading="lazy">
         <div class="second-last-content">
-          <h1>CUSTOMIZED <br>GIFT</h1>
+          <h1 class="font">CUSTOMIZED <br>GIFT</h1>
           <p>GET A CUSTOMIZED PACKAGE FOR A PERFECT GIFT</p>
           <a href="{{ route('home.categories')}}"><button>SHOP NOW</button></a>
         </div>
