@@ -31,6 +31,28 @@
 
       <!-- Profile -->
       <a href="{{ route('dashboard') }}" class="text-white"><i class="bi bi-person fs-5"></i></a>
+  <li class="nav-item dropdown d-flex align-items-center">
+  <!-- 🌐 Language Icon -->
+  <a class="nav-link dropdown-toggle text-white p-0" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="bi bi-translate fs-5 me-1"></i> <!-- Language icon -->
+  </a>
+
+  <!-- Dropdown Menu -->
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+    <li>
+      <a class="dropdown-item" href="{{ route('lang.switch', 'en') }}">
+         English
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item" href="{{ route('lang.switch', 'ar') }}">
+         العربية
+      </a>
+    </li>
+  </ul>
+</li>
+
+
     </div>
   </div>
 </nav>
