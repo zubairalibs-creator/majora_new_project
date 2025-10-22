@@ -1,195 +1,269 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-@include('master.header')
-<style>
-  ul.p {
-    padding: 15px 20px 0;
-  }
-  .login-container {
-      max-width: 850px;
-      padding: 0px 30px 60px;
-      position: relative;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In</title>
 
-  .login-header {
-      text-align: center;
-      font-size: 24px;
-      font-weight: 500;
-      margin-bottom: 40px;
-      color: #000;
-  }
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Cinzel+Decorative:wght@400&display=swap" rel="stylesheet">
 
-  .login-header i {
-      font-size: 55px;
-      display: block;
-      margin-bottom: 10px;
-  }
+  @include('master.header')
 
-  label.form-label {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #000;
-  }
+  <style>
+    body {
+      background-color: #f5d8ca;
+      
+    }
 
-  .form-control {
-      border-radius: 8px;
-      padding: 10px;
-  }
-
-  .btn-login {
-      background-color: #000;
-      color: #fff;
-      border-radius: 25px;
-      padding: 10px 70px;
+    .login-card {
+      background: #f5d8ca;
       border: none;
-  }
+      width: 900px;
+      max-width: 100%;
+      box-shadow: none;
+      padding: 2rem;
+      margin: 0px auto;
+    }
 
-  .btn-login:hover {
-      background-color: #333;
-      color: #fff;
-  }
+    h2 {
+      text-align: center;
+      font-weight: 400;
+      margin-bottom: 2rem;
+    }
 
-  /* Center vertical divider */
-  .divider-vertical {
-      position: absolute;
-      left: 50%;
-      top: 80px;
-      bottom: 80px;
-      width: 0.1px;
-      background-color: #000;
-      transform: translateX(-50%);
-  }
+    .divider-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
 
-  /* .divider-text {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background-color: #ffe6f0;
-      padding: 0 8px;
-      font-weight: 100;
-  } */
+    .divider {
+      width: 1px;
+      height: 150px;
+      background-color: #00000033;
+    }
 
-  .social-btn {
-      border: 1px solid #999;
-      border-radius: 25px;
-      padding: 10px 15px;
-      width: 100%;
-      background-color: white;
+    .divider-text {
+      margin: 10px 0;
       font-weight: 500;
-      margin-bottom: 10px;
-      color: #000;
+    }
+
+    .btn-black {
+      background: #000;
+      color: #fff;
+      border-radius: 30px;
+      width: 50%;
+      padding: 10px;
+      font-weight: 500;
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .btn-black:hover,
+.btn-black:focus,
+.btn-black:active {
+  background: #000 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+
+    /* Social Icon Colors */
+    .text-google { color: #DB4437; }  
+    .text-facebook { color: #1877F2; }
+
+    .form-control {
+      border-radius: 10px !important;
+      border: 1px solid #000 !important;
+      background-color: #f5d8ca !important;
+    }
+
+    .btn-social {
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 30px;
+      padding: 10px;
+      background: white;
+      margin-bottom: 10px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+     
       text-decoration: none;
-      transition: background-color 0.2s;
-  }
+      color: #000;
+    }
 
-  .social-btn:hover {
-      background-color: #f5f5f5;
-  }
+  
+    .btn-social img {
+      margin-right: 8px;
+    }
 
-  .social-btn img {
-      margin-right: 10px;
-  }
+    .footer-text {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 20px;
+    }
 
-  .text-small {
-      font-size: 13px;
-  }
+    .top-links {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
 
-  small a {
-    color: #000;
-  }
-  @media (max-width: 767px) {
-      .divider-vertical, .divider-text {
-          display: none;
+    .top-links a {
+      color: black;
+      text-decoration: none;
+    }
+
+  
+
+    .input-group-text {
+      background: transparent;
+      border-left: none;
+    }
+
+    .input-group .form-control {
+      border-right: none;
+    }
+
+    .input-group .form-control:focus {
+      box-shadow: none;
+    }
+
+    @media (max-width: 768px) {
+      .divider-container {
+        flex-direction: row;
+        height: auto;
       }
-
-      .login-container {
-          /* padding: 30px 25px; */
+      .divider {
+        width: 100%;
+        height: 1px;
       }
-  }
-</style>
+      .divider-text {
+        margin: 0 10px;
+      }
+    }
+  </style>
 </head>
-<body style="background-color: #ffe6f0;">
 
-@include('master.navbar')
-  <ul class="d-flex align-items-start justify-content-between list-unstyled p flex-wrap">
-      <li>
-          <a href="{{ route('home.index')}}" class="text-black text-decoration-none d-flex align-items-center">
-              <i class="bi bi-chevron-right mx-2"></i> Back
-          </a>
-      </li>
-      <li>
-          <h6>Create an account</h6>
-      </li>
-  </ul>
-<hr>
-
-<div class="container login-container mb-5">
-    <div class="login-header">
-        <i class="bi bi-person-circle"></i>
-        <p class="mb-5">Log in</p>
-    </div>
-
-    <div class="row position-relative">
-        {{-- <div class="divider-vertical"></div> --}}
-        {{-- <span class="divider-text">OR</span> --}}
-
-        <!-- Left Side: Login Form -->
-        <div class="col-md-6 pe-md-5">
-            <form method="POST" action="{{ route('login') }}">
-                @csrf
-                <div class="mb-3">
-                    <label class="form-label">Email address</label>
-                    <input type="email" name="email" class="form-control" placeholder="Enter email" required>
-                    <x-input-error :messages="$errors->get('email')" class="mt-2" />
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Enter password" required>
-                    <x-input-error :messages="$errors->get('password')" class="mt-2" />
-                </div>
-
-                <div class="text-center mt-4">
-                    <button type="submit" class="btn btn-login">Log In</button>
-                </div>
-            </form>
+<body>
+  @include('master.navbar')
+     <div class="" style="width:100%; padding:20px;">
+        <div class="top-links">
+          <a href="{{ route('home.index')}}"><i class="bi bi-arrow-left"></i> Back</a>
+          <a href="#">Create an account</a>
         </div>
+        <div class="bg-black" style="height:1px; width:100%;"></div>
+      </div>
 
-        <!-- Right Side: Social Logins -->
-        <div class="col-md-6 ps-md-5 pt-4 text-center">
-            <a href="{{ route('google.login') }}" class="social-btn">
-                <img src="https://www.svgrepo.com/show/355037/google.svg" width="18">
-                Continue with Google
-            </a>
+  <div class="card login-card">
+    
+    <div class="row">
 
-            <a href="{{ route('facebook.login') }}" class="social-btn">
-                <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" width="18">
-                Continue with Facebook
-            </a>
+      <div class="col-12 mt-5">
+        <h2><i class="bi bi-person-circle"></i><br>Log In</h2>
+      </div>
+    </div>
 
-            <a href="{{ url('register') }}" class="social-btn">
-                <img src="{{ asset('images/mail.png')}}" width="18">
-                Sign up with email
-            </a>
+    <div class="row align-items-center">
+      <!-- Left Column -->
+      <div class="col-md-5">
+        <h6 class="mb-5 text-uppercase text-center">Log In</h6>
+
+        <form method="POST" action="{{ route('login') }}">
+          @csrf
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="email" placeholder="Enter email">
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <label for="password" class="form-label mb-0">Password</label>
+              <button class="btn btn-sm d-flex align-items-center" type="button" id="togglePassword" style="border: none; background: none; color: #6c757d;">
+                <i class="bi bi-eye-slash me-1" id="toggleIcon"></i> Hide
+              </button>
+            </div>
+            <div class="mb-3">
+              <input type="password" class="form-control" id="password" placeholder="Enter password">
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-center">
+            <button type="submit" class="btn btn-black mt-2">Log In</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Divider -->
+      <div class="col-md-2 d-none d-md-flex justify-content-center">
+        <div class="divider-container">
+          <div class="divider"></div>
+          <div class="divider-text">OR</div>
+          <div class="divider"></div>
         </div>
+      </div>
+
+      <!-- Right Column: Social Login -->
+      <div class="col-md-5 mt-4 mt-md-0">
+        <a href="{{ route('google.login') }}" class="btn-social">
+          <img src="https://www.svgrepo.com/show/355037/google.svg" width="18" alt="Google">
+          Continue with Google
+        </a>
+
+        <a href="{{ route('facebook.login') }}" class="btn-social">
+          <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" width="18" alt="Facebook">
+          Continue with Facebook
+        </a>
+
+        <a href="{{ url('register') }}" class="btn-social">
+          <img src="{{ asset('images/mail.png')}}" width="18" alt="Email">
+          Sign up with Email
+        </a>
+      </div>
     </div>
 
-    <div class="text-center mt-5">
-        <a href="{{ url('register') }}" class="text-dark text-small">Can't log in?</a><br>
-        <small class="text-muted">
-            Secure login with reCAPTCHA subject to <br> Google <a href="text-small">Terms</a> & <a href="text-small">Privacy</a>
-        </small>
+    <div class="row">
+      <div class="mt-3 text-center">
+        <a href="{{ url('register') }}" class="text-dark">Can't log in?</a>
+      </div>
+      <div class="col-12">
+        <div class="footer-text">
+          Secure Login with reCAPTCHA subject to Google <a href="#">Terms & Privacy</a>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
 
-@include('master.footer')
+  @include('master.footer')
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Password Toggle Script -->
+  <script>
+    const passwordInput = document.getElementById('password');
+    const toggleButton = document.getElementById('togglePassword');
+
+    toggleButton.addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      toggleButton.innerHTML = type === 'text'
+        ? '<i class="bi bi-eye me-1"></i> Show'
+        : '<i class="bi bi-eye-slash me-1"></i> Hide';
+    });
+  </script>
 </body>
 </html>

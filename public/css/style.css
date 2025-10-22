@@ -2,11 +2,14 @@
   
     body {
       margin: 0;
-      font-family: 'Playfair Display', serif;
+     
       background-color: white;
       color: #000;
       /* 👇 Navbar ke neeche hero dikhane ke liye thoda space */
       /* adjust based on your navbar height */
+    }
+    .font{
+      font-family: 'Cinzel Decorative', serif;
     }
 
     /* Navbar Base */

@@ -3,16 +3,24 @@
 <head>
   @include('master.header')
   <style>
+    /* ========== General Layout ========== */
+    body {
+      background-color: #ffe6f0;
+      font-family: 'Poppins', sans-serif;
+    }
+
     ul.p {
       padding: 15px 20px 0;
     }
 
     .signup-container {
       max-width: 850px;
-      padding: 0px 30px 60px;
+      padding: 0 30px 60px;
+      margin: 0 auto;
       position: relative;
     }
 
+    /* ========== Header Section ========== */
     .signup-header {
       text-align: center;
       font-size: 24px;
@@ -27,6 +35,7 @@
       margin-bottom: 10px;
     }
 
+    /* ========== Form Labels & Inputs ========== */
     label.form-label {
       font-size: 14px;
       text-transform: uppercase;
@@ -39,25 +48,31 @@
       padding: 10px;
     }
 
+    /* ========== Sign Up Button ========== */
     .btn-signup {
       background-color: #000;
       color: #fff;
       border-radius: 25px;
       padding: 10px 70px;
       border: none;
+      transition: all 0.2s ease;
     }
 
-    .btn-signup:hover {
-      background-color: #333;
-      color: #fff;
+    .btn-signup:hover,
+    .btn-signup:focus,
+    .btn-signup:active {
+      background-color: #000 !important;
+      color: #fff !important;
+      box-shadow: none !important;
     }
 
+    /* ========== Social Buttons ========== */
     .social-btn {
       border: 1px solid #999;
       border-radius: 25px;
       padding: 10px 15px;
       width: 100%;
-      background-color: white;
+      background-color: #fff;
       font-weight: 500;
       margin-bottom: 10px;
       color: #000;
@@ -70,27 +85,31 @@
 
     .social-btn:hover {
       background-color: #f5f5f5;
+      color: #000;
+      text-decoration: none;
     }
 
     .social-btn img {
       margin-right: 10px;
     }
 
-    .text-small {
-      font-size: 13px;
-    }
-
+    /* ========== Footer Text ========== */
     small a {
       color: #000;
+      text-decoration: underline;
     }
 
+    small a:hover {
+      text-decoration: none;
+    }
+
+    /* ========== Responsive Adjustments ========== */
     @media (max-width: 767px) {
       .signup-container {
         padding: 20px 25px 40px;
       }
     }
 
-    /* Tablet view (medium devices) */
     @media (min-width: 768px) and (max-width: 991px) {
       .signup-container {
         padding: 40px;
@@ -99,30 +118,31 @@
   </style>
 </head>
 
-<body style="background-color: #ffe6f0;">
+<body>
 
   @include('master.navbar')
 
+  <!-- Top Links -->
   <ul class="d-flex align-items-start justify-content-between list-unstyled p flex-wrap">
     <li>
       <a href="{{ route('home.index') }}" class="text-black text-decoration-none d-flex align-items-center">
         <i class="bi bi-chevron-right mx-2"></i> Back
       </a>
     </li>
-    <li>
-      <h6>Sign Up</h6>
-    </li>
+    <li><h6 class="m-0">Sign Up</h6></li>
   </ul>
-  <hr>
 
+  <hr class="border-dark opacity-75">
+
+  <!-- Sign Up Container -->
   <div class="container signup-container mb-5">
     <div class="signup-header">
       <i class="bi bi-person-circle"></i>
       <p class="mb-5">Create an Account</p>
     </div>
 
-    <div class="row position-relative">
-      <!-- Left Side: Registration Form -->
+    <div class="row">
+      <!-- Left Column: Form -->
       <div class="col-md-6 pe-md-5">
         <form method="POST" action="{{ route('register') }}">
           @csrf
@@ -157,21 +177,18 @@
         </form>
       </div>
 
-      <!-- Right Side: Social Sign Up -->
+      <!-- Right Column: Social Sign Up -->
       <div class="col-md-6 ps-md-5 pt-5 text-center">
         <a href="{{ route('google.login') }}" class="social-btn">
-          <img src="https://www.svgrepo.com/show/355037/google.svg" width="18" alt="Google">
-          Continue with Google
+          <img src="https://www.svgrepo.com/show/355037/google.svg" width="18" alt="Google"> Continue with Google
         </a>
 
         <a href="{{ route('facebook.login') }}" class="social-btn">
-          <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" width="18" alt="Facebook">
-          Continue with Facebook
+          <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" width="18" alt="Facebook"> Continue with Facebook
         </a>
 
         <a href="{{ url('login') }}" class="social-btn">
-          <img src="{{ asset('images/mail.png')}}" width="18" alt="email login">
-          Already have an account? Log in
+          <img src="{{ asset('images/mail.png')}}" width="18" alt="Email"> Already have an account? Log in
         </a>
       </div>
     </div>

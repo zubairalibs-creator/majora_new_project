@@ -62,9 +62,9 @@
   <!-- Collections -->
   <div class="collections container-fluid">
     <div class="d-flex align-items-center justify-content-center">
-      {{-- <i class="bi bi-chevron-left"></i> --}}
+     
       <h2 class="text-center">Collections</h2>
-      {{-- <i class="bi bi-chevron-right"></i> --}}
+    
     </div>
     <div class="collection-carousel position-relative">
       <i class="bi bi-chevron-left carousel-icon left"></i>
