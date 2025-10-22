@@ -18,23 +18,56 @@ class OrderController extends Controller
 {
     public function placeOrder(Request $request)
     {
-        // ✅ Ensure user is logged in
-        if (!Auth::check()) {
-            return redirect()->route('login')->with('error', 'You must be logged in to place an order.');
-        }
-
         $cart = Session::get('cart', []);
         if (empty($cart)) {
             return back()->with('error', 'Your cart is empty!');
         }
 
-        $user = Auth::user(); // Logged-in user
+        // Validate checkout form inputs
+        $request->validate([
+            'first_name' => 'required|string|max:100',
+            'last_name' => 'required|string|max:100',
+            'email' => 'required|email|max:150',
+            'phone' => 'required|string|max:20',
+            'country_id' => 'required',
+            'state_id' => 'required',
+            'city_id' => 'required',
+            'address' => 'required|string|max:255',
+            'postal' => 'required|string|max:20',
+        ]);
 
+        // ✅ Check if user is logged in
+        if (!Auth::check()) {
+            // Check if user with this email already exists
+            $existingUser = User::where('email', $request->email)->first();
+
+            if ($existingUser) {
+                // Log that user in
+                Auth::login($existingUser);
+            } else {
+                // Create a new user automatically
+                $password = Str::random(10); // random password
+                $newUser = User::create([
+                    'name' => $request->first_name . ' ' . $request->last_name,
+                    'email' => $request->email,
+                    'password' => Hash::make($password),
+                ]);
+
+                Auth::login($newUser);
+
+                session()->regenerate();
+            }
+        }
+
+        // Now user is guaranteed to be logged in
+        $user = Auth::user();
+
+        // Create order
         $order = new Order();
         $order->user_id = $user->id;
         $order->first_name = $request->first_name;
         $order->last_name = $request->last_name;
-        $order->email = $user->email; // User email from auth
+        $order->email = $request->email;
         $order->phone = $request->phone;
         $order->country_id = $request->country_id;
         $order->state_id = $request->state_id;
@@ -61,11 +94,15 @@ class OrderController extends Controller
             ]);
         }
 
-        // Clear cart
+        // Clear cart after order
         Session::forget('cart');
 
-        // Send email
-        Mail::to($order->email)->send(new OrderPlacedMail($order, $cart));
+        // Send confirmation email
+        try {
+            Mail::to($order->email)->queue(new OrderPlacedMail($order, $cart));
+        } catch (\Exception $e) {
+            \Log::error('Mail send failed: ' . $e->getMessage());
+        }
 
         return redirect()->route('home.index')->with('success', '✅ Order placed successfully! Check your email.');
     }
