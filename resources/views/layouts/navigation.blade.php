@@ -238,18 +238,27 @@
                 </div>
               </a>
             </li>
-            <li class="nav-item px-3 d-flex align-items-center">
-              <a href="javascript:;" class="nav-link text-body p-0">
-                <i class="material-symbols-rounded fixed-plugin-button-nav">settings</i>
-              </a>
-              <a href="{{ route('lang.switch','en') }}" class="nav-link text-body p-2">
-                English
-              </a>
+          <li class="nav-item dropdown px-3 d-flex align-items-center">
+            <!-- Dropdown Toggle -->
+            <a class="nav-link dropdown-toggle text-body p-0" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="material-symbols-rounded me-1"></i> Language
+            </a>
 
-              <a href="{{ route('lang.switch','ar') }}" class="nav-link text-body p-0">
-                العربية
-              </a>
-            </li>
+            <!-- Dropdown Menu -->
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+              <li>
+                <a class="dropdown-item" href="{{ route('lang.switch', 'en') }}">
+                  English
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{{ route('lang.switch', 'ar') }}">
+                  العربية
+                </a>
+              </li>
+            </ul>
+          </li>
+
             <li class="nav-item dropdown pe-3 d-flex align-items-center">
               <a href="javascript:;" class="nav-link text-body p-0" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="material-symbols-rounded">notifications</i>
