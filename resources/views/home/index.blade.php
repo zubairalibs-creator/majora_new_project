@@ -20,9 +20,9 @@
       <div class="hero-text">
         <div class="hero-content mt-5">
           <div class="text-start" style="padding-left: 40px;">
-            <h1 class="mb-0">ELEGANT</h1>
-            <h1 class="mt-0 text-start" style="text-align: left !important;">&</h1>
-            <h1 class="mt-0">LUXURY</h1>
+            <h1 class="font mb-0">ELEGANT</h1>
+            <h1 class="font mt-0 text-start" style="text-align: left !important;">&</h1>
+            <h1 class="font mt-0">LUXURY</h1>
           </div>
 
           <!-- Centered Button -->

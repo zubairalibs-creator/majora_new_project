@@ -58,12 +58,9 @@
       transition: all 0.2s ease;
     }
 
-    .btn-signup:hover,
-    .btn-signup:focus,
-    .btn-signup:active {
-      background-color: #000 !important;
-      color: #fff !important;
-      box-shadow: none !important;
+    .btn-signup:hover {
+      background-color: #111;
+      color: #fff;
     }
 
     /* ========== Social Buttons ========== */
@@ -93,6 +90,28 @@
       margin-right: 10px;
     }
 
+    /* ========== Divider ========== */
+    .divider-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      position: relative;
+    }
+
+    .divider {
+      width: 1px;
+      height: 200px;
+      background-color: #999;
+    }
+
+    .divider-text {
+      margin: 10px 0;
+      font-weight: 500;
+      color: #000;
+    }
+
     /* ========== Footer Text ========== */
     small a {
       color: #000;
@@ -108,11 +127,21 @@
       .signup-container {
         padding: 20px 25px 40px;
       }
-    }
 
-    @media (min-width: 768px) and (max-width: 991px) {
-      .signup-container {
-        padding: 40px;
+      .divider-container {
+        flex-direction: row;
+        justify-content: center;
+        margin: 30px 0;
+      }
+
+      .divider {
+        width: 80px;
+        height: 1px;
+        background-color: #999;
+      }
+
+      .divider-text {
+        margin: 0 10px;
       }
     }
   </style>
@@ -141,9 +170,9 @@
       <p class="mb-5">Create an Account</p>
     </div>
 
-    <div class="row">
+    <div class="row align-items-center">
       <!-- Left Column: Form -->
-      <div class="col-md-6 pe-md-5">
+      <div class="col-md-5 pe-md-4">
         <form method="POST" action="{{ route('register') }}">
           @csrf
 
@@ -177,8 +206,17 @@
         </form>
       </div>
 
+      <!-- Divider Center -->
+      <div class="col-md-2 d-none d-md-flex justify-content-center">
+        <div class="divider-container">
+          <div class="divider"></div>
+          <div class="divider-text">OR</div>
+          <div class="divider"></div>
+        </div>
+      </div>
+
       <!-- Right Column: Social Sign Up -->
-      <div class="col-md-6 ps-md-5 pt-5 text-center">
+      <div class="col-md-5 ps-md-4 text-center">
         <a href="{{ route('google.login') }}" class="social-btn">
           <img src="https://www.svgrepo.com/show/355037/google.svg" width="18" alt="Google"> Continue with Google
         </a>
