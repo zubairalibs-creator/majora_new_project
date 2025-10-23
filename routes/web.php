@@ -49,7 +49,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [ReportController::class, 'index'])->name('dashboard');
 });
 
-// Email Verification Routes
 Route::get('/email/verify', function () {
     return view('auth.verify-email');
 })->middleware('auth')->name('verification.notice');
@@ -63,7 +62,6 @@ Route::post('/email/verification-notification', function (Request $request) {
     $request->user()->sendEmailVerificationNotification();
     return back()->with('success', 'Verification link has been resent to your email.');
 })->middleware(['auth', 'throttle:6,1'])->name('verification.send');
-
 
 
 // 🧭 Admin Routes
