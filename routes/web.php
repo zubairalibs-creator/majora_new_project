@@ -64,7 +64,7 @@ Route::post('/email/verification-notification', function (Request $request) {
 })->middleware(['auth', 'throttle:6,1'])->name('verification.send');
 
 
-// 🧭 Admin Routes
+// Admin Routes
 Route::middleware(['role:Admin'])->prefix('admin')->as('admin.')->group(function () {
     Route::get('/states/{countryId}', [LocationController::class, 'states'])->name('admin.ajax.states');
     Route::get('/cities/{stateId}', [LocationController::class, 'cities'])->name('admin.ajax.cities');
