@@ -11,15 +11,12 @@ use Illuminate\Auth\Events\Registered;
 
 class SocialLoginController extends Controller
 {
-    /** ---------------- GOOGLE LOGIN ---------------- **/
+    /** ---------------- GOOGLE ---------------- */
     public function redirectToGoogle()
     {
-        // 🚫 Agar admin already logged in hai, block
         if (Auth::check() && $this->userIsAdmin(Auth::user())) {
-            return redirect()->route('admin.dashboard')
-                ->with('info', 'Admin cannot use Google login.');
+            return redirect()->route('dashboard')->with('info', 'Admin cannot use Google login.');
         }
-
         return Socialite::driver('google')->redirect();
     }
 
@@ -27,12 +24,10 @@ class SocialLoginController extends Controller
     {
         $googleUser = Socialite::driver('google')->stateless()->user();
 
-        // 🚫 Prevent admin Gmail from using Google login
         if ($this->isAdminEmail($googleUser->getEmail())) {
-            return redirect('/login')->with('error', 'Admin accounts cannot log in using Google.');
+            return redirect('/login')->with('error', 'Admin cannot login using Google.');
         }
 
-        // ✅ Create or update user
         $user = User::updateOrCreate(
             ['email' => $googleUser->getEmail()],
             [
@@ -44,22 +39,19 @@ class SocialLoginController extends Controller
 
         Auth::login($user);
 
-        // ✅ Assign default role if not assigned
         if (!$user->roles()->exists()) {
-            $user->roles()->attach(2); // Role ID 2 = "User"
+            $user->roles()->attach(2); // User role ID
         }
 
         return $this->redirectAfterLogin($user);
     }
 
-    /** ---------------- FACEBOOK LOGIN ---------------- **/
+    /** ---------------- FACEBOOK ---------------- */
     public function redirectToFacebook()
     {
         if (Auth::check() && $this->userIsAdmin(Auth::user())) {
-            return redirect()->route('admin.dashboard')
-                ->with('info', 'Admin cannot use Facebook login.');
+            return redirect()->route('dashboard')->with('info', 'Admin cannot use Facebook login.');
         }
-
         return Socialite::driver('facebook')->redirect();
     }
 
@@ -68,7 +60,7 @@ class SocialLoginController extends Controller
         $facebookUser = Socialite::driver('facebook')->stateless()->user();
 
         if ($this->isAdminEmail($facebookUser->email)) {
-            return redirect('/login')->with('error', 'Admin accounts cannot log in using Facebook.');
+            return redirect('/login')->with('error', 'Admin cannot login using Facebook.');
         }
 
         $user = User::updateOrCreate(
@@ -83,39 +75,34 @@ class SocialLoginController extends Controller
         Auth::login($user);
 
         if (!$user->roles()->exists()) {
-            $user->roles()->attach(2); // Role ID 2 = "User"
+            $user->roles()->attach(2); // User role ID
         }
 
         return $this->redirectAfterLogin($user);
     }
 
-    /** ---------------- HELPER METHODS ---------------- **/
-
-    // Check if email belongs to admin
+    /** ---------------- HELPERS ---------------- */
     private function isAdminEmail($email)
     {
-        // ✅ Change this to match your admin email(s)
         return $email === 'admin@gmail.com';
     }
 
-    // Check if logged-in user has admin role
     private function userIsAdmin($user)
     {
         return $user->roles()->where('name', 'Admin')->exists();
     }
 
-    // Decide redirect path after login
     private function redirectAfterLogin($user)
     {
         if ($this->userIsAdmin($user)) {
-            return redirect()->route('admin.dashboard');
+            return redirect()->route('dashboard')->with('success', 'Welcome Admin!');
         }
 
-        if (!$user->hasVerifiedEmail()) {
-            event(new Registered($user)); // Trigger verification email
+        if (! $user->hasVerifiedEmail()) {
+            event(new Registered($user));
             return redirect()->route('verification.notice');
         }
 
-        return redirect()->route('user.dashboard');
+        return redirect()->route('dashboard')->with('success', 'Welcome back!');
     }
 }

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -26,31 +25,39 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        $request->authenticate();
-        $request->session()->regenerate();
+        // Attempt login
+        if (! Auth::attempt($request->only('email', 'password'), $request->filled('remember'))) {
+            return back()->withErrors([
+                'email' => 'Invalid credentials.',
+            ]);
+        }
 
+        $request->session()->regenerate();
         $user = Auth::user();
 
-        // ✅ Direct admin access without verification
+        // ✅ Admin login bypass
         if ($user->email === 'admin@gmail.com' || $user->hasRole('Admin')) {
             return redirect()->route('dashboard')->with('success', 'Welcome Admin!');
         }
 
-        // ✅ Normal user
+        // Normal User
+        if (! $user->hasVerifiedEmail()) {
+            event(new Registered($user)); // Send verification email
+            return redirect()->route('verification.notice');
+        }
+
         return redirect()->route('dashboard')->with('success', 'Welcome back!');
     }
 
     /**
-     * Destroy an authenticated session.
+     * Logout
      */
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();
-
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect('/login');
     }
 }
