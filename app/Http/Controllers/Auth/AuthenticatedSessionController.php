@@ -27,18 +27,18 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
-
         $request->session()->regenerate();
 
         $user = Auth::user();
-        if (!$user->hasVerifiedEmail()) {
-            event(new Registered($user)); // triggers verification mail
+
+        // ✅ Direct admin access without verification
+        if ($user->email === 'admin@gmail.com' || $user->hasRole('Admin')) {
+            return redirect()->route('dashboard')->with('success', 'Welcome Admin!');
         }
 
-        return redirect()->intended(RouteServiceProvider::HOME);
+        // ✅ Normal user
+        return redirect()->route('dashboard')->with('success', 'Welcome back!');
     }
-
-
 
     /**
      * Destroy an authenticated session.

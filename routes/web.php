@@ -40,38 +40,36 @@ Route::put('/cart/update/{key}', [CartController::class, 'update'])->name('cart.
 Route::get('/checkout', [HomeController::class, 'checkout'])->name('home.checkout');
 
 // 🧑‍💻 Dashboard
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware(['auth'])->group(function () {
-    // Unified Dashboard for both Admin & User
-    Route::get('/dashboard', [ReportController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', function () {
+        $user = Auth::user();
+
+        // 🧠 Admin login — no verification required
+        if ($user->roles()->where('name', 'Admin')->exists()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        // 🧍 Normal User — must verify email
+        if (!$user->hasVerifiedEmail()) {
+            return redirect()->route('verification.notice');
+        }
+
+        return view('dashboard');
+    })->name('dashboard');
 });
-
-Route::get('/email/verify', function () {
-    return view('auth.verify-email');
-})->middleware('auth')->name('verification.notice');
-
-Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
-    $request->fulfill();
-    return redirect('/dashboard')->with('success', 'Email verified successfully!');
-})->middleware(['auth', 'signed'])->name('verification.verify');
-
-Route::post('/email/verification-notification', function (Request $request) {
-    $request->user()->sendEmailVerificationNotification();
-    return back()->with('success', 'Verification link has been resent to your email.');
-})->middleware(['auth', 'throttle:6,1'])->name('verification.send');
 
 
 // Admin Routes
 Route::middleware(['role:Admin'])->prefix('admin')->as('admin.')->group(function () {
+    Route::get('/dashboard', [ReportController::class, 'index'])->name('dashboard');
     Route::get('/states/{countryId}', [LocationController::class, 'states'])->name('admin.ajax.states');
     Route::get('/cities/{stateId}', [LocationController::class, 'cities'])->name('admin.ajax.cities');
 });
 
 Route::middleware(['role:User'])->prefix('user')->as('user.')->group(function () {
-   
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
 });
 
 // Nomod Payment method 

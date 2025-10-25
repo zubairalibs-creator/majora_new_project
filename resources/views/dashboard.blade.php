@@ -3,6 +3,24 @@
     <div class="row mb-4">
       <div class="col-12">
         <h4 class="fw-bold mb-1">
+          @php 
+            $user = $user ?? Auth::user();
+
+            // Default stats for admin
+            $totalOrders = $totalOrders ?? 0;
+            $totalRevenue = $totalRevenue ?? 0;
+            $todayRevenue = $todayRevenue ?? 0;
+            $dailyGrowth = $dailyGrowth ?? 0;
+            $weeklyGrowth = $weeklyGrowth ?? 0;
+            $months = $months ?? collect();
+            $topCustomers = $topCustomers ?? collect();
+
+            // Default stats for user
+            $pendingOrders = $pendingOrders ?? 0;
+            $completedOrders = $completedOrders ?? 0;
+            $totalSpent = $totalSpent ?? 0;
+            $userOrders = $userOrders ?? collect();
+          @endphp
           Dashboard
           <span class="badge bg-dark ms-2">
             {{ $user->hasRole('Admin') ? 'Admin Dashboard' : 'User Dashboard' }}
@@ -180,7 +198,7 @@
                       {{ ucfirst($order->status) }}
                     </span>
                   </td>
-                  <td>${{ number_format($order->total, 2) }}</td>
+                  <td>${{ number_format($order->total_amount, 2) }}</td>
                   <td>{{ $order->created_at->format('d M, Y') }}</td>
                 </tr>
               @endforeach
