@@ -5,7 +5,7 @@
         <div class="card my-4">
             <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
                 <div class="bg-gradient-dark shadow-dark border-radius-lg pt-4 pb-3">
-                    <h6 class="text-white text-capitalize ps-3">Edit Category</h6>
+                    <h6 class="text-white text-capitalize ps-3">{{ __('changed_lang.edit_category') }}</h6>
                 </div>
             </div>
             <div class="card-body px-0 pb-2">
@@ -38,11 +38,11 @@
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label>Parent Category</label>
+                                <label>{{ __('changed_lang.parent_category') }}</label>
                                 <select name="parent_id" class="form-control">
                                     <option value="">-- None (Main Category) --</option>
                                     @foreach($categories as $cat)
-                                        <option value="{{ $cat->id }}" 
+                                        <option value="{{ $cat->id }}"
                                             {{ (old('parent_id', $category->parent_id) == $cat->id) ? 'selected' : '' }}>
                                             {{ $cat->category }}
                                         </option>
@@ -52,7 +52,7 @@
 
                             <div class="col-md-6 mb-3">
                                 <label>Category <span class="text-danger">*</span></label>
-                                <input type="text" 
+                                <input type="text"
                                        name="category"
                                        value="{{ old('category', $category->category) }}"
                                        class="form-control @error('category') is-invalid @enderror">
@@ -62,7 +62,7 @@
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>Category Image</label>
+                                <label>{{ __('changed_lang.category_image') }}</label>
                                 <input type="file" name="image" class="form-control @error('image') is-invalid @enderror">
                                 @error('image')
                                     <span class="invalid-feedback">{{ $message }}</span>
@@ -76,7 +76,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">Update</button>
+                        <button type="submit" class="btn btn-primary">{{ __('changed_lang.update') }}</button>
                     </form>
 
                 </div>

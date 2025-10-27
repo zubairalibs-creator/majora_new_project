@@ -5,12 +5,12 @@
     <div class="col-12">
         <div class="card my-4 shadow-sm">
             <div class="card-header bg-dark text-white py-3">
-                <h6 class="mb-0">Products List</h6>
+                <h6 class="mb-0">{{ __('changed_lang.products_list') }}</h6>
             </div>
 
             <div class="card-body px-4 pt-3 pb-4">
                 <div class="d-flex justify-content-end mb-3">
-                    <a href="{{ route('admin.product.create') }}" class="btn btn-dark btn-sm">Add More</a>
+                    <a href="{{ route('admin.product.create') }}" class="btn btn-dark btn-sm">{{ __('changed_lang.add_more') }}</a>
                 </div>
 
                 @if (session('success'))
@@ -21,11 +21,11 @@
                     <table class="table table-striped align-items-center mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Categories</th>
-                                <th class="text-center">Manages</th>
-                                <th class="text-center">Action</th>
+                                <th>{{ __('changed_lang.id') }}</th>
+                                <th>{{ __('changed_lang.name') }}</th>
+                                <th>{{ __('changed_lang.category') }}</th>
+                                <th class="text-center">{{ __('changed_lang.manages') }}</th>
+                                <th class="text-center">{{ __('changed_lang.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -40,16 +40,16 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-flex flex-column align-items-center">
-                                            <button 
-                                                class="btn btn-sm btn-secondary w-50" 
-                                                data-bs-toggle="modal" 
+                                            <button
+                                                class="btn btn-sm btn-secondary w-50"
+                                                data-bs-toggle="modal"
                                                 data-bs-target="#variantsModal{{ $product->id }}">
-                                                Variants
+                                               {{ __('changed_lang.variants') }}
                                             </button>
-                                            <button 
-                                                class="btn btn-sm btn-secondary w-50 manage-faqs-btn" 
+                                            <button
+                                                class="btn btn-sm btn-secondary w-50 manage-faqs-btn"
                                                 data-id="{{ $product->id }}">
-                                                FAQs
+                                                {{ __('changed_lang.faqs') }}
                                             </button>
                                         </div>
                                     </td>
@@ -70,7 +70,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="text-center text-muted py-4">No products found.</td>
+                                    <td colspan="5" class="text-center text-muted py-4">{{ __('changed_lang.no_products_found') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -95,12 +95,12 @@
                         <table class="table table-bordered mb-3">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Type</th>
-                                    <th>Name</th>
-                                    <th>Price</th>
-                                    <th>Inventory</th>
-                                    <th>Image</th>
-                                    <th>Actions</th>
+                                    <th>{{ __('changed_lang.type') }}</th>
+                                    <th>{{ __('changed_lang.name') }}</th>
+                                    <th>{{ __('changed_lang.price') }}</th>
+                                    <th>{{ __('changed_lang.inventory') }}</th>
+                                    <th>{{ __('changed_lang.image') }}</th>
+                                    <th>{{ __('changed_lang.actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -111,15 +111,15 @@
                                         <td>${{ $variant->price }}</td>
                                         <td>{{ $variant->inventory }}</td>
                                         <td>
-                                            <img src="{{ asset($variant->image ?? 'images/default.jpg') }}" 
+                                            <img src="{{ asset($variant->image ?? 'images/default.jpg') }}"
                                                 alt="Variant" width="50" height="50" class="rounded">
                                         </td>
                                         <td>
-                                            <a href="{{ route('admin.product.variants.edit', ['product' => $product->id, 'variant' => $variant->id]) }}" 
+                                            <a href="{{ route('admin.product.variants.edit', ['product' => $product->id, 'variant' => $variant->id]) }}"
                                             class="btn btn-sm btn-primary">
                                                 <i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i>
                                             </a>
-                                            <form action="{{ route('admin.product.variants.delete', ['product' => $product->id, 'variant' => $variant->id]) }}" 
+                                            <form action="{{ route('admin.product.variants.delete', ['product' => $product->id, 'variant' => $variant->id]) }}"
                                                 method="POST" class="d-inline">
                                                 @csrf
                                                 @method('DELETE')
@@ -130,24 +130,25 @@
                                         </td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="6" class="text-center text-muted">No variants found.</td></tr>
+                                    <tr><td colspan="6" class="text-center text-muted">{{ __('changed_lang.no_variants_found') }}</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
 
                         <!-- Add Variant Button -->
                         <div class="text-end mb-3">
-                            <button type="button" class="btn btn-success btn-sm toggleAddFormBtn" 
+                            <button type="button" class="btn btn-success btn-sm toggleAddFormBtn"
                                     data-target="#addVariantForm{{ $product->id }}">
-                                + Add New Variant
+                               {{ __('changed_lang.add_new_variant') }}
+
                             </button>
                         </div>
 
                         <!-- Add Variant Form (hidden by default) -->
-                        <form id="addVariantForm{{ $product->id }}" 
-                            action="{{ route('admin.product.variants.store', $product->id) }}" 
-                            method="POST" enctype="multipart/form-data" 
-                            class="border rounded p-3 bg-light" 
+                        <form id="addVariantForm{{ $product->id }}"
+                            action="{{ route('admin.product.variants.store', $product->id) }}"
+                            method="POST" enctype="multipart/form-data"
+                            class="border rounded p-3 bg-light"
                             style="display:none;">
                             @csrf
                             <input type="hidden" name="product_id" value="{{ $product->id }}">
@@ -171,7 +172,7 @@
                             </div>
 
                             <div class="text-end mt-3">
-                                <button type="submit" class="btn btn-success btn-sm">Save Variant</button>
+                                <button type="submit" class="btn btn-success btn-sm">{{ __('changed_lang.save_variant') }}</button>
                             </div>
                         </form>
                     </div>
@@ -185,13 +186,13 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title">Manage FAQs</h5>
+                    <h5 class="modal-title">{{ __('changed_lang.manage_faqs') }}</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div id="faqList">Loading FAQs...</div>
+                    <div id="faqList">{{ __('changed_lang.loading_faqs') }}</div>
                     <hr>
-                    <h6>Add New FAQ</h6>
+                    <h6>{{ __('changed_lang.add_new_faq') }}</h6>
                     <form id="addFaqForm">
                         @csrf
                         <input type="hidden" id="faqProductId">
@@ -201,7 +202,7 @@
                         <div class="mb-2">
                             <textarea id="faqAnswer" class="form-control" placeholder="Answer" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-sm btn-success">Add FAQ</button>
+                        <button type="submit" class="btn btn-sm btn-success">{{ __('changed_lang.add_faq') }}</button>
                     </form>
                 </div>
             </div>
@@ -209,7 +210,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         const faqModal = new bootstrap.Modal(document.getElementById('faqModal'));

@@ -5,21 +5,21 @@
     <div class="col-12">
         <div class="card my-4 shadow-sm">
             <div class="card-header bg-dark text-white py-3">
-                <h6>All Product Reviews</h6>
+                <h6>{{ __('changed_lang.all_product_reviews') }}</h6>
             </div>
 
             <div class="card-body px-4 pt-3 pb-4">
                 <div class="table-responsive">
-                    
+
                     <table class="table table-striped">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>User</th>
-                                <th>Rating</th>
-                                <th>Review</th>
-                                <th>Product Name</th>
-                                <th>Action</th>
+                                <th>{{ __('changed_lang.id') }}</th>
+                                <th>{{ __('changed_lang.user') }}</th>
+                                <th>{{ __('changed_lang.rating') }}</th>
+                                <th>{{ __('changed_lang.review') }}</th>
+                                <th>{{ __('changed_lang.product_name') }}</th>
+                                <th>{{ __('changed_lang.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -36,7 +36,7 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="6" class="text-center">No reviews found.</td>
+                                <td colspan="6" class="text-center">{{ __('changed_lang.no_reviews_found') }}</td>
                             </tr>
                             @endforelse
                         </tbody>
@@ -47,7 +47,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <script>
         document.querySelectorAll('.delete-review-btn').forEach(btn => {
             btn.addEventListener('click', () => {

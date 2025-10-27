@@ -6,31 +6,31 @@
     <div class="col-12">
         <div class="card my-4 shadow-sm">
             <div class="card-header bg-dark text-white py-3">
-                <h6 class="mb-0">Categories List</h6>
+                <h6 class="mb-0">{{ __('changed_lang.categories_list') }}</h6>
             </div>
 
             <div class="card-body px-4 pt-3 pb-4">
                 <div class="d-flex justify-content-end mb-3">
-                    <a href="{{ route('admin.category.create') }}" class="btn btn-dark btn-sm">Add More</a>
+                    <a href="{{ route('admin.category.create') }}" class="btn btn-dark btn-sm">{{ __('changed_lang.add_more') }}</a>
                 </div>
 
                 <div class="table-responsive">
                     <table class="table table-striped align-items-center mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th>ID</th>
-                                <th>Image</th>
-                                <th>Category</th>
-                                <th>Parent Category</th>
-                                <th>Status</th>
-                                <th class="text-center">Action</th>
+                                <th>{{ __('changed_lang.id') }}</th>
+                                <th>{{ __('changed_lang.id') }}</th>
+                                <th>{{ __('changed_lang.category') }}</th>
+                                <th>{{ __('changed_lang.parent_category') }}</th>
+                                <th>{{ __('changed_lang.status') }}</th>
+                                <th class="text-center">{{ __('changed_lang.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse ($categories as $key => $category)
                                 <tr>
                                     <td>{{ $key + 1 }}</td>
-                                    
+
                                     <td>
                                         @if ($category->image)
                                             <img src="{{ asset('uploads/categories/' . $category->image) }}" alt="Category Image" class="rounded" width="60" height="60">
@@ -45,9 +45,9 @@
 
                                     <td>
                                         @if ($category->status == 1)
-                                            <span class="badge bg-success">Active</span>
+                                            <span class="badge bg-success">{{ __('changed_lang.active') }}</span>
                                         @else
-                                            <span class="badge bg-danger">Inactive</span>
+                                            <span class="badge bg-danger">{{ __('changed_lang.inactive') }}</span>
                                         @endif
                                     </td>
 
@@ -65,9 +65,9 @@
                                         </form>
 
                                         @if ($category->status == 1)
-                                            <a href="{{ route('admin.category.status_change', $category->id) }}" class="btn btn-sm btn-warning">Deactivate</a>
+                                            <a href="{{ route('admin.category.status_change', $category->id) }}" class="btn btn-sm btn-warning">  {{ __('changed_lang.deactivate') }} </a>
                                         @else
-                                            <a href="{{ route('admin.category.status_change', $category->id) }}" class="btn btn-sm btn-success">Activate</a>
+                                            <a href="{{ route('admin.category.status_change', $category->id) }}" class="btn btn-sm btn-success">{{ __('changed_lang.activate') }}</a>
                                         @endif
                                     </td>
                                 </tr>

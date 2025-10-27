@@ -22,7 +22,7 @@
                         <tr>
                             <th>Order ID</th>
                             <th>{{ __('changed_lang.date') }}</th>
-                            <th>Amount</th>
+                            <th>{{ __('changed_lang.amount') }}</th>
                             <th>Coupon</th>
                             <th>Status</th>
                             <th>Tracking</th>
@@ -40,7 +40,7 @@
                                 <td>{{ number_format($totalAmount, 2) }}</td>
                                 <td>{{ $order->coupon_code ?? 'N/A' }}</td>
                                 <td>
-                                    <span class="badge 
+                                    <span class="badge
                                         @if($order->status=='approved') bg-success
                                         @elseif($order->status=='pending') bg-warning
                                         @elseif($order->status=='processing') bg-primary
@@ -50,7 +50,7 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <span class="badge 
+                                    <span class="badge
                                         @if($order->tracking_status=='Active') bg-info
                                         @elseif($order->tracking_status=='Ready') bg-warning
                                         @elseif($order->tracking_status=='Delivered') bg-success

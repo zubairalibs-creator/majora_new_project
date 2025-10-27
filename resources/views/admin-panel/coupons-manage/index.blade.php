@@ -6,14 +6,14 @@
         <div class="card my-4 shadow-sm">
             <!-- Header -->
             <div class="card-header bg-dark text-white py-3">
-                <h6 class="mb-0">Coupon List</h6>
+                <h6 class="mb-0">{{ __('changed_lang.coupon_list') }}</h6>
             </div>
 
             <!-- Body -->
             <div class="card-body px-4 pt-3 pb-4">
                 <!-- Add New Coupon Button -->
                 <div class="d-flex justify-content-end mb-3">
-                    <a href="{{ route('admin.coupons.create') }}" class="btn btn-dark btn-sm">Add More</a>
+                    <a href="{{ route('admin.coupons.create') }}" class="btn btn-dark btn-sm">{{ __('changed_lang.add_more') }}</a>
                 </div>
 
                 <!-- Coupons Table -->
@@ -21,11 +21,11 @@
                     <table class="table table-striped align-items-center mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th>ID</th>
-                                <th>Promo Code</th>
-                                <th>Discount</th>
-                                <th>Status</th>
-                                <th class="text-center">Action</th>
+                                <th>{{ __('changed_lang.id') }}</th>
+                                <th>{{ __('changed_lang.promo_code') }}</th>
+                                <th>{{ __('changed_lang.discount') }}</th>
+                                <th>{{ __('changed_lang.status') }}</th>
+                                <th class="text-center">{{ __('changed_lang.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -38,34 +38,34 @@
                                         @if ($coupon->status == 1)
                                             <span class="badge bg-success">Active</span>
                                         @elseif ($coupon->status == 0)
-                                            <span class="badge bg-warning text-dark">Pending</span>
+                                            <span class="badge bg-warning text-dark">{{ __('changed_lang.pending') }}</span>
                                         @elseif ($coupon->status == 2)
-                                            <span class="badge bg-danger">Deactivated</span>
+                                            <span class="badge bg-danger">{{ __('changed_lang.deactivated') }}</span>
                                         @endif
                                     </td>
 
                                     <td class="text-center">
                                         <!-- Edit -->
-                                        <a href="{{ route('admin.coupons.edit', $coupon->id) }}" 
+                                        <a href="{{ route('admin.coupons.edit', $coupon->id) }}"
                                            class="btn btn-sm btn-primary mb-1"><i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i></a>
 
                                         <!-- Delete -->
-                                        <form action="{{ route('admin.coupons.destroy', $coupon->id) }}" 
+                                        <form action="{{ route('admin.coupons.destroy', $coupon->id) }}"
                                               method="POST" class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" onclick="return confirm('Are you sure?')" 
+                                            <button type="submit" onclick="return confirm('Are you sure?')"
                                                     class="btn btn-sm btn-danger mb-1"><i class="bi bi-trash" style="font-size: 1rem; line-height: 1;"></i></button>
                                         </form>
 
                                         <!-- Status Toggle -->
                                         @if ($coupon->status == 1)
-                                            <a href="{{ route('admin.coupons.status_change', $coupon->id) }}" 
+                                            <a href="{{ route('admin.coupons.status_change', $coupon->id) }}"
                                                class="btn btn-sm btn-warning mb-1">
                                                 Deactivate
                                             </a>
                                         @else
-                                            <a href="{{ route('admin.coupons.status_change', $coupon->id) }}" 
+                                            <a href="{{ route('admin.coupons.status_change', $coupon->id) }}"
                                                class="btn btn-sm btn-success mb-1">
                                                 Activate
                                             </a>
@@ -75,7 +75,7 @@
                             @empty
                                 <tr>
                                     <td colspan="5" class="text-center text-muted py-3">
-                                        No coupons found.
+                                      {{ __('changed_lang.no_coupons_found') }}
                                     </td>
                                 </tr>
                             @endforelse

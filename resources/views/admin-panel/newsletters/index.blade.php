@@ -5,8 +5,8 @@
     <div class="col-12">
         <div class="card my-4 shadow-sm">
             <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
-                <h6 class="mb-0">Newsletter Subscribers</h6>
-                <a href="{{ route('admin.newsletter.sendMail') }}" class="btn btn-warning btn-sm">Send Update Email</a>
+                <h6 class="mb-0">{{ __('changed_lang.newsletter_subscribers') }}</h6>
+                <a href="{{ route('admin.newsletter.sendMail') }}" class="btn btn-warning btn-sm">{{ __('changed_lang.send_update_email') }}</a>
             </div>
 
             <div class="card-body px-4 pt-3 pb-4">
@@ -19,9 +19,9 @@
                         <thead class="bg-light">
                             <tr>
                                 <th>#</th>
-                                <th>Email</th>
-                                <th>Subscribed On</th>
-                                <th class="text-center">Action</th>
+                                <th>{{ __('changed_lang.email') }}</th>
+                                <th>{{ __('changed_lang.subscribed_on') }}</th>
+                                <th class="text-center">{{ __('changed_lang.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -40,7 +40,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="text-center text-muted py-4">No subscribers found.</td>
+                                    <td colspan="4" class="text-center text-muted py-4">{{ __('changed_lang.no_subscribers_found') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

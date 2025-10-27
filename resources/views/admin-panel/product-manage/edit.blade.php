@@ -2,7 +2,7 @@
     <main class="container my-5">
         <div class="card">
             <div class="card-body">
-                <h5 class="card-title fw-semibold mb-4">Edit Product</h5>
+                <h5 class="card-title fw-semibold mb-4">{{ __('changed_lang.edit_product') }}</h5>
 
                 @if ($errors->any())
                     <div class="alert alert-danger">
@@ -21,15 +21,15 @@
                     <!-- Name, Price & Coupon -->
                     <div class="row mb-3">
                         <div class="col-lg-4">
-                            <label class="form-label">Name</label>
+                            <label class="form-label">{{ __('changed_lang.name') }}</label>
                             <input type="text" class="form-control" name="title" value="{{ old('title', $product->title) }}" required>
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Price</label>
+                            <label class="form-label">{{ __('changed_lang.price') }}</label>
                             <input type="number" class="form-control" name="price" value="{{ old('price', $product->price) }}" step="0.01" min="0" required>
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Is Coupon</label>
+                            <label class="form-label">{{ __('changed_lang.is_coupon') }}</label>
                             <select name="is_coupon" class="form-select">
                                 <option value="1" {{ old('is_coupon', $product->is_coupon) == 1 ? 'selected' : '' }}>Yes</option>
                                 <option value="0" {{ old('is_coupon', $product->is_coupon) == 0 ? 'selected' : '' }}>No</option>
@@ -40,13 +40,13 @@
                     <!-- Material & Brand -->
                     <div class="row mb-3">
                         <div class="col-lg-6">
-                            <label class="form-label">Material</label>
+                            <label class="form-label">{{ __('changed_lang.material') }}</label>
                             <input type="text" class="form-control" name="process" value="{{ old('process', $product->process) }}">
                         </div>
                         <div class="col-lg-6">
-                            <label class="form-label">Brand</label>
+                            <label class="form-label">{{ __('changed_lang.brand') }}</label>
                             <select name="brand_id" class="form-select">
-                                <option value="">Select Brand</option>
+                                <option value="">{{ __('changed_lang.select_brand') }}</option>
                                 @foreach($brands as $brand)
                                     <option value="{{ $brand->id }}" {{ old('brand_id', $product->brand_id) == $brand->id ? 'selected' : '' }}>
                                         {{ $brand->name }}
@@ -58,35 +58,35 @@
 
                     <!-- Categories -->
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Categories</label>
+                        <label class="form-label fw-semibold">{{ __('changed_lang.categories') }}</label>
                         <input id="categoriesInput" class="form-control"
                                value="{{ $product->categories->pluck('category')->implode(',') }}">
-                        <small class="text-muted">Type or select multiple categories (press Enter to add)</small>
+                        <small class="text-muted">{{ __('changed_lang.type_or_select_multiple_categories') }} (press Enter to add)</small>
                     </div>
 
                     <!-- Dimensions -->
                     <div class="row mb-3">
                         <div class="col-lg-4">
-                            <label class="form-label">Length</label>
+                            <label class="form-label">{{ __('changed_lang.length') }}</label>
                             <input type="text" class="form-control" name="length" value="{{ old('length', $product->length) }}">
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Width</label>
+                            <label class="form-label">{{ __('changed_lang.width') }}</label>
                             <input type="text" class="form-control" name="width" value="{{ old('width', $product->width) }}">
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Height</label>
+                            <label class="form-label">{{ __('changed_lang.height') }}</label>
                             <input type="text" class="form-control" name="height" value="{{ old('height', $product->height) }}">
                         </div>
                     </div>
 
                     <!-- Description -->
                     <div class="mb-3">
-                        <label class="form-label">Description</label>
+                        <label class="form-label">{{ __('changed_lang.description') }}</label>
                         <textarea class="form-control" name="text">{{ old('text', $product->description) }}</textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-success btn-lg">Update Product</button>
+                    <button type="submit" class="btn btn-success btn-lg">{{ __('changed_lang.update_product') }}</button>
                 </form>
             </div>
         </div>

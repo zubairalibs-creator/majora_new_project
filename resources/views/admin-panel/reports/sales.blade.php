@@ -1,8 +1,8 @@
 <x-app-layout>
   <div class="container-fluid py-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
-      <h4 class="fw-bold mb-0">📈 Sales & Revenue Report</h4>
-      <a href="{{ route('dashboard') }}" class="btn btn-sm btn-outline-dark">← Back to Dashboard</a>
+      <h4 class="fw-bold mb-0">📈 {{ __('changed_lang.sales_revenue_report') }}</h4>
+      <a href="{{ route('dashboard') }}" class="btn btn-sm btn-outline-dark">{{ __('changed_lang.back_to_dashboard') }}</a>
     </div>
 
     {{-- Filter Form --}}
@@ -16,7 +16,7 @@
         <input type="date" name="to" value="{{ request('to') }}" class="form-control">
       </div>
       <div class="col-md-3">
-        <label class="form-label">Order Status</label>
+        <label class="form-label">{{ __('changed_lang.order_status') }}</label>
         <select name="status" class="form-select">
           <option value="">All</option>
           <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
@@ -25,7 +25,7 @@
         </select>
       </div>
       <div class="col-md-3 align-self-end">
-        <button type="submit" class="btn btn-dark w-100">Filter</button>
+        <button type="submit" class="btn btn-dark w-100">{{ __('changed_lang.filter') }}</button>
       </div>
     </form>
 
@@ -34,7 +34,7 @@
       <div class="col-md-3">
         <div class="card shadow-sm border-0">
           <div class="card-body">
-            <p class="text-muted mb-1">Total Orders</p>
+            <p class="text-muted mb-1">{{ __('changed_lang.total_orders') }}</p>
             <h3 class="fw-bold">{{ $totalOrders }}</h3>
           </div>
         </div>
@@ -43,7 +43,7 @@
       <div class="col-md-3">
         <div class="card shadow-sm border-0">
           <div class="card-body">
-            <p class="text-muted mb-1">Completed Orders</p>
+            <p class="text-muted mb-1">{{ __('changed_lang.completed_orders') }}</p>
             <h3 class="fw-bold text-success">{{ $completedOrders }}</h3>
           </div>
         </div>
@@ -52,7 +52,7 @@
       <div class="col-md-3">
         <div class="card shadow-sm border-0">
           <div class="card-body">
-            <p class="text-muted mb-1">Total Revenue</p>
+            <p class="text-muted mb-1">{{ __('changed_lang.total_revenue') }}</p>
             <h3 class="fw-bold">${{ number_format($totalRevenue, 2) }}</h3>
           </div>
         </div>
@@ -61,7 +61,7 @@
       <div class="col-md-3">
         <div class="card shadow-sm border-0">
           <div class="card-body">
-            <p class="text-muted mb-1">Average Order Value</p>
+            <p class="text-muted mb-1">{{ __('changed_lang.average_order_value') }}</p>
             <h3 class="fw-bold">${{ number_format($averageOrderValue, 2) }}</h3>
           </div>
         </div>
@@ -71,7 +71,7 @@
     {{-- Sales Chart --}}
     <div class="card shadow-sm border-0 mb-4">
       <div class="card-body">
-        <h6 class="fw-semibold mb-3">Sales Trend</h6>
+        <h6 class="fw-semibold mb-3">{{ __('changed_lang.sales_trend') }}</h6>
         <canvas id="salesChart" height="120"></canvas>
       </div>
     </div>
@@ -79,16 +79,16 @@
     {{-- Orders Table --}}
     <div class="card shadow-sm border-0">
       <div class="card-body">
-        <h6 class="fw-semibold mb-3">Sales Transactions</h6>
+        <h6 class="fw-semibold mb-3">{{ __('changed_lang.sales_transactions') }}</h6>
         <div class="table-responsive">
           <table class="table table-bordered align-middle">
             <thead class="table-dark">
               <tr>
                 <th>#</th>
-                <th>Customer</th>
-                <th>Status</th>
-                <th>Total ($)</th>
-                <th>Date</th>
+                <th>{{ __('changed_lang.customer') }}</th>
+                <th>{{ __('changed_lang.status') }}</th>
+                <th>{{ __('changed_lang.total_dollar') }}</th>
+                <th>{{ __('changed_lang.date') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -97,8 +97,8 @@
                   <td>#{{ $order->id }}</td>
                   <td>{{ $order->user->name ?? 'N/A' }}</td>
                   <td>
-                    <span class="badge 
-                      {{ $order->status == 'completed' ? 'bg-success' : 
+                    <span class="badge
+                      {{ $order->status == 'completed' ? 'bg-success' :
                          ($order->status == 'pending' ? 'bg-warning text-dark' : 'bg-danger') }}">
                       {{ ucfirst($order->status) }}
                     </span>
@@ -108,7 +108,7 @@
                 </tr>
               @empty
                 <tr>
-                  <td colspan="5" class="text-center text-muted py-3">No orders found for selected filters.</td>
+                  <td colspan="5" class="text-center text-muted py-3">{{ __('changed_lang.no_orders_found_filters') }}</td>
                 </tr>
               @endforelse
             </tbody>

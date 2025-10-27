@@ -4,7 +4,7 @@
     <div class="container py-4">
         <div class="card shadow border-0">
             <div class="card-header bg-dark text-white">
-                <h5 class="mb-0">My Profile Settings</h5>
+                <h5 class="mb-0">{{ __('changed_lang.my_profile_settings') }}</h5>
             </div>
             <div class="card-body">
 
@@ -24,13 +24,13 @@
                 {{-- Tabs --}}
                 <ul class="nav nav-tabs" id="settingsTab" role="tablist">
                     <li class="nav-item">
-                        <a class="nav-link active" data-bs-toggle="tab" href="#profileTab" role="tab">Profile Info</a>
+                        <a class="nav-link active" data-bs-toggle="tab" href="#profileTab" role="tab">{{ __('changed_lang.profile_info') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="tab" href="#passwordTab" role="tab">Change Password</a>
+                        <a class="nav-link" data-bs-toggle="tab" href="#passwordTab" role="tab">{{ __('changed_lang.change_password') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="tab" href="#businessTab" role="tab">Business & Language</a>
+                        <a class="nav-link" data-bs-toggle="tab" href="#businessTab" role="tab">{{ __('changed_lang.business_language') }}</a>
                     </li>
                 </ul>
 
@@ -44,25 +44,25 @@
 
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label>Name</label>
+                                    <label>{{ __('changed_lang.name') }}</label>
                                     <input type="text" name="name" class="form-control"
                                         value="{{ old('name', auth()->user()->name) }}">
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label>Email</label>
+                                    <label>{{ __('changed_lang.email') }}</label>
                                     <input type="email" class="form-control" value="{{ auth()->user()->email }}" readonly>
                                 </div>
                             </div>
 
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label>Phone</label>
+                                    <label>{{ __('changed_lang.phone') }}</label>
                                     <input type="text" name="phone" class="form-control"
                                         value="{{ old('phone', optional(auth()->user()->detail)->phone) }}">
                                 </div>
 
                                 <div class="col-md-6 mb-3">
-                                    <label>Date of Birth</label>
+                                    <label>{{ __('changed_lang.date_of_birth') }}</label>
                                     <input type="date" name="dob" class="form-control"
                                         value="{{ old('dob', optional(auth()->user()->detail)->dob) }}">
                                 </div>
@@ -70,7 +70,7 @@
 
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label>Profile Image</label>
+                                    <label>{{ __('changed_lang.profile_image') }}</label>
                                     <input type="file" name="profile_image" class="form-control" onchange="previewImage(event)">
                                     <img id="imagePreview"
                                         src="{{ optional(auth()->user()->detail)->profile_image ? asset('uploads/profile/' . auth()->user()->detail->profile_image) : '#' }}"
@@ -79,7 +79,7 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn btn-dark">Update Profile</button>
+                            <button type="submit" class="btn btn-dark">{{ __('changed_lang.update_profile') }}</button>
                         </form>
                     </div>
 
@@ -90,21 +90,21 @@
                             @method('PUT')
 
                             <div class="mb-3">
-                                <label>Current Password</label>
+                                <label>{{ __('changed_lang.current_password') }}</label>
                                 <input type="password" name="current_password" class="form-control" required>
                             </div>
 
                             <div class="mb-3">
-                                <label>New Password</label>
+                                <label>{{ __('changed_lang.new_password') }}</label>
                                 <input type="password" name="new_password" class="form-control" required>
                             </div>
 
                             <div class="mb-3">
-                                <label>Confirm New Password</label>
+                                <label>{{ __('changed_lang.confirm_new_password') }}</label>
                                 <input type="password" name="new_password_confirmation" class="form-control" required>
                             </div>
 
-                            <button type="submit" class="btn btn-dark">Update Password</button>
+                            <button type="submit" class="btn btn-dark">{{ __('changed_lang.update_password') }}</button>
                         </form>
                     </div>
 
@@ -116,30 +116,30 @@
 
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label>Business Name</label>
+                                    <label>{{ __('changed_lang.business_name') }}</label>
                                     <input type="text" name="business_name" class="form-control"
                                         value="{{ old('business_name', optional(auth()->user()->detail)->business_name) }}">
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label>Phone</label>
+                                    <label>{{ __('changed_lang.phone') }}</label>
                                     <input type="text" name="phone" class="form-control"
                                         value="{{ old('phone', optional(auth()->user()->detail)->phone) }}">
                                 </div>
                             </div>
 
                             <div class="mb-3">
-                                <label>Address</label>
+                                <label>{{ __('changed_lang.address') }}</label>
                                 <textarea name="address" class="form-control">{{ old('address', optional(auth()->user()->detail)->address) }}</textarea>
                             </div>
 
                             <div class="mb-3">
-                                <label>Address 2</label>
+                                <label>{{ __('changed_lang.address_2') }}</label>
                                 <textarea name="address2" class="form-control">{{ old('address2', optional(auth()->user()->detail)->address2) }}</textarea>
                             </div>
 
                             <div class="row">
                                 <div class="col-md-4 mb-3">
-                                    <label>Country</label>
+                                    <label>{{ __('changed_lang.country') }}</label>
                                     <select name="country_id" class="form-control" id="countrySelect">
                                         <option value="">Select Country</option>
                                         @foreach($countries as $country)
@@ -150,7 +150,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-4 mb-3">
-                                    <label>State</label>
+                                    <label>{{ __('changed_lang.state') }}</label>
                                     <select name="state_id" class="form-control" id="stateSelect">
                                         <option value="">Select State</option>
                                         {{-- States will be populated via JS --}}
@@ -165,7 +165,7 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn btn-dark">Update Business Info</button>
+                            <button type="submit" class="btn btn-dark">{{ __('changed_lang.update_business_info') }}</button>
                         </form>
                     </div>
                 </div>

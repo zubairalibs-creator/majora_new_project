@@ -5,22 +5,22 @@
     <div class="col-12">
         <div class="card my-4 shadow-sm">
             <div class="card-header bg-dark text-white py-3">
-                <h6 class="mb-0">States List</h6>
+                <h6 class="mb-0">{{ __('changed_lang.states_list') }}</h6>
             </div>
 
             <div class="card-body px-4 pt-3 pb-4">
                 <div class="d-flex justify-content-end mb-3">
-                    <a href="{{ route('admin.states.create') }}" class="btn btn-dark btn-sm">Add More</a>
+                    <a href="{{ route('admin.states.create') }}" class="btn btn-dark btn-sm">{{ __('changed_lang.add_more') }}</a>
                 </div>
-                
+
                 <div class="table-responsive">
                     <table class="table table-striped align-items-center mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th>ID</th>
-                                <th>State Name</th>
-                                <th>Country</th>
-                                <th class="text-center">Action</th>
+                                <th>{{ __('changed_lang.id') }}</th>
+                                <th>{{ __('changed_lang.state_name') }}</th>
+                                <th>{{ __('changed_lang.country') }}</th>
+                                <th class="text-center">{{ __('changed_lang.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -41,7 +41,7 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="5" class="text-center text-muted py-3">No states found.</td></tr>
+                                <tr><td colspan="5" class="text-center text-muted py-3">{{ __('changed_lang.no_states_found') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
