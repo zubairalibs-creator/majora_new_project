@@ -8,67 +8,513 @@
   <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-</head>
 
+
+</head>
 <style>
-  
+.brand-navbar {
+  background-color: #000; /* Black background */
+  height: 60px;
+}
+
+.brand-navbar ul {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap; /* allow wrapping */
+  justify-content: space-between; /* space between items */
+  gap: 10px; /* optional, adds extra spacing */
+}
+
+.brand-navbar li {
+  flex: 0 auto;
+  padding: 25px;
+  padding-top: 0px;
+}
+
+
+.brand-navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.2rem;
+  padding: 0px 20px;
+  display: block;
+  text-align: center;
+}
+
+/* ✅ Mobile: exactly 3 items per row */
+@media (max-width: 768px) {
+  .brand-navbar {
+    background-color: #000;
+    height: auto; /* let height adjust automatically */
+    padding: 10px 0;
+  }
+
+  .brand-navbar ul {
+    justify-content: flex-start; /* wrap naturally */
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .brand-navbar li {
+   
+   
+    padding: 5px; /* reduce padding */
+    text-align: center;
+  }
+
+  .brand-navbar a {
+    display: block;
+    width: 100%;
+    font-size: 20px;
+  }
+}
 </style>
 
 <body>
 
-  <div class="" style="  background: linear-gradient(135deg, #B1402A, #161616);">
-   @include('master.home_navbar')
+<style>
+  .hero-section {
+    height: 130vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #B1402A, #161616);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Decorative header line */
+  .header-line {
+    position: absolute;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    opacity: 0.8;
+  }
+
+  /* Hero Image */
+  .hero-img {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    object-fit: cover;
+    margin-top: 60px;
+    transform: scaleX(-1);
+    border-top-left-radius: 60%;
+    right: -40px;
+  }
+
+  /* Content column */
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    height: 100%;
+    padding-left: 4rem;
+    position: relative;
+    z-index: 3;
+  }
+
+  /* Elegant text */
+  .elegant-text {
+    letter-spacing: 4px;
+  }
+
+  /* Star beside ELEGANT */
+  .header-star {
+    width: 60px;
+    position: relative;
+    top: -40px;
+    z-index: 4;
+  }
+
+  /* Button */
+  .hero-btn {
+    position: relative;
+    margin-top: 20%;
+    background-color: #fff;
+    color: #000;
+    border-radius: 0px 10px 0px 10px !important;
+    border: 1px solid #fff;
+  }
+
+  /* Indicators + Arrow */
+  .indicators-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 70%;
+    margin-top: 3rem;
+  }
+
+  .indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #fff;
+    transition: 0.3s;
+    opacity: 0.6;
+  }
+
+  .indicator.active {
+    background-color: #fff;
+    opacity: 1;
+  }
+
+  .bi-arrow-down {
+    transition: transform 0.4s ease;
+    cursor: pointer;
+  }
+
+  .bi-arrow-down:hover {
+    transform: translateY(6px);
+  }
+
+  /* ---------- Responsive Fixes ---------- */
+  @media (max-width: 992px) {
+    .hero-section {
+      height: auto;
+      padding: 60px 0 40px;
+    }
+
+   .hero-img {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    object-fit: cover;
+    margin-top: 0px;
+    transform: scaleX(-1);
+    border-top-left-radius: 60%;
+    right: -40px;
+  }
+
+    /* Text moves to top */
+    .hero-content {
+      order: -1; /* Move text above image */
+      align-items: center;
+      text-align: center;
+      padding-left: 0;
+      margin-bottom: 2rem;
+    }
+
+    .header-star {
+      position: static;
+      margin: 10px auto;
+      display: block;
+    }
+
+    /* Button, dots & arrow centered under image */
+    .indicators-wrapper {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.5rem;
+      gap: 1rem;
+      width: auto;
+    }
+
+    .hero-btn {
+      margin: 1.5rem auto 0;
+      display: inline-block;
+    }
+
+    .indicator {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+@media (max-width: 576px) {
+  .hero-section {
+    height: auto; /* auto lets it adapt naturally to content */
+    overflow: hidden; /* prevents layout breaks from large images */
+  }
+
+  .hero-img {
+    position: relative;
+    z-index: 2;
+    height: 85vh; /* ✅ slightly smaller for better mobile balance */
+    object-fit: cover;
+    margin-top: -40% !important; /* your chosen value — okay */
+    transform: scaleX(-1);
+    border-top-left-radius: 60%;
+    right: -40px;
+  }
+
+  /* Move text to top */
+  .hero-content {
+    order: -1; /* text above image */
+    align-items: center;
+    text-align: center;
+    padding-left: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .header-star {
+    position: static;
+    margin: 10px auto;
+    display: block;
+  }
+
+  /* Center indicators + button */
+  .indicators-wrapper {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.5rem;
+    gap: 1rem;
+    width: auto;
+  }
+
+  .hero-btn {
+   /* ✅ less extreme spacing for balance */
+    display: inline-block;
+    position: relative;
+    
+  }
+
+  .indicator {
+    width: 12px;
+    height: 12px;
+  }
+}
 
 
+</style>
 
+<div class="hero-section text-white position-relative">
+  @include('master.home_navbar')
+  <img src="{{ asset('images/header-line.png') }}" alt="Header Line" class="header-line w-100">
 
-
-
-
-    <!-- Hero Section -->
-    <section class="hero">
-     
-      <div class="hero-image">
-        <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}" alt="Hero Image" loading="lazy">
+  <div class="container-fluid h-100">
+    <div class="row h-100 align-items-center">
+      
+      <!-- Left Column: Image -->
+      <div class="col-lg-5 text-center position-relative">
+        <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}" 
+             alt="Elegant Model" 
+             class="img-fluid hero-img"
+             loading="lazy">
       </div>
-      <div class="hero-text">
-        <div class="hero-content mt-5">
-          <div class="text-start" style="padding-left: 40px;">
-            <h1 class="font mb-0">ELEGANT</h1>
-            <h1 class="font mt-0 text-start" style="text-align: left !important;">&</h1>
-            <h1 class="font mt-0">LUXURY</h1>
-          </div>
 
-          <!-- Centered Button -->
-          <div class="text-center w-100 mt-5">
-            <a href="{{ route('home.categories')}}" style="text-decoration: none;">
-              <button>SHOP COLLECTION</button>
-            </a>
-          </div>
+      <!-- Right Column: Text + Button + Indicators -->
+      <div class="col-lg-7 hero-content">
+        <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
+          <h1 class="display-3 fw-bold mb-0 font">ELEGANT</h1>
+          <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star ms-2">
         </div>
+        <h1 class="display-3 fw-bold elegant-text mt-0 font ">&</h1>
+        <h1 class="display-3 fw-bold elegant-text mt-0 font">LUXURY</h1>
 
-    <!-- Centered Indicators and Arrow -->
-<div class="d-flex justify-content-between align-items-start mt-5" 
-     style="width: 100%; margin-left: 40%;">
+        <!-- Button -->
+        <a href="{{ route('home.categories') }}" 
+           class="btn btn-outline-light px-4 py-2 rounded-pill text-uppercase hero-btn">
+          Shop Collection
+        </a>
 
-        <div class="indicators d-flex gap-2 align-items-start justify-content-start text-start mt-5">
-          <div class="indicator active"></div>
-          <div class="indicator"></div>
-          <div class="indicator"></div>
-          <div class="indicator"></div>
-        </div>
-          <div class="mt-5">
-            <i class="bi bi-arrow-down text-white fs-2"></i>
+        <!-- Indicators + Arrow -->
+        <div class="indicators-wrapper">
+          <div class="d-flex gap-2">
+            <div class="indicator active"></div>
+            <div class="indicator"></div>
+            <div class="indicator"></div>
+            <div class="indicator"></div>
           </div>
+          <i class="bi bi-arrow-down fs-2 text-white"></i>
         </div>
-
       </div>
-    </section>
+
+    </div>
   </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Hero Section Content -->
+  <!-- <section class="container-fluid py-5 position-relative overflow-hidden">
+    <div class="row align-items-center">
+       -->
+      <!-- Left Side: Image -->
+      <!-- <div class="col-lg-5 text-center position-relative">
+        <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}" 
+             alt="Elegant Model" 
+             class="img-fluid rounded hero-img" 
+             loading="lazy">
+      </div> -->
+
+      <!-- Right Side: Text + Button + Indicators -->
+      <!-- <div class="col-lg-7 text-lg-start text-center mt-5 mt-lg-0"> -->
+        <!-- Headline -->
+        <!-- <div class="position-relative d-inline-block">
+          <h1 class="display-3 fw-bold elegant-text mb-0">ELEGANT</h1>
+          <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star position-absolute">
+        </div>
+        <h1 class="display-3 fw-bold elegant-text mt-0">&</h1>
+        <h1 class="display-3 fw-bold elegant-text mt-0">LUXURY</h1> -->
+
+        <!-- Button -->
+        <!-- <div class="mt-5">
+          <a href="{{ route('home.categories') }}" class="btn btn-outline-light px-4 py-2 rounded-pill text-uppercase">
+            Shop Collection
+          </a>
+        </div> -->
+
+        <!-- Indicators + Arrow -->
+        <!-- <div class="d-flex align-items-center justify-content-center justify-content-lg-start mt-5">
+          <div class="indicators d-flex gap-2">
+            <div class="indicator active"></div>
+            <div class="indicator"></div>
+            <div class="indicator"></div>
+            <div class="indicator"></div>
+          </div>
+          <i class="bi bi-arrow-down ms-4 fs-2 text-white"></i>
+        </div>
+      </div>
+    </div>
+  </section> -->
+<style>
+
+/*   
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 870px;
+    
+ 
+
+
+
+
+
+
+    
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 90px rgba(22, 22, 22, 0.19);
+      z-index: 1;
+    }
+
+    .hero-image {
+      position: absolute;
+      left: 50px;
+      top: 60%;
+      transform: translateY(-50%);
+      width: 400px;
+      height: 90%;
+      border-top-right-radius: 50%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      max-width: 500px;
+      padding-left: 50px;
+    }
+
+    .hero-text h1 {
+      margin-top: 70px;
+      font-size: 6rem;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    } */
+
+    /* Centered Button */
+    /* .hero-content .text-center button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #fff;
+      color: #000;
+      border: none;
+      border-radius: 0 8px 0 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .hero-content .text-center button:hover {
+      background-color: #ddd;
+    } */
+
+    /* Center the dots horizontally */
+    /* .indicators {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 40px;
+      width: 100%;
+    }
+
+    .indicator {
+      width: 12px;
+      height: 12px;
+      background: #888;
+      cursor: pointer;
+
+      transition: background 0.3s;
+    }
+
+    .indicator.active {
+      background: #fff;
+    } */
+
+
+
+
+</style>
+
+
+
+
+
+
+<nav class="brand-navbar">
+  <ul>
+  <li><a href="" class="brand-gucci" style=" font-weight: 400 !important;">GUCCI</a></li>
+    <li><a href="" class="brand-louis">LOUIS VUITTON</a></li>
+    <li><a href="" class="brand-chenal">CHENAL</a></li>
+    <li><a href="" class="brand-prada fs-4">PRADA</a></li>
+    <li><a href="" class="brand-fendi">FENDI</a></li>
+    <li><a href="" class="brand-zara fs-2">ZARA</a></li>
+  </ul>
+</nav>
+
 
 
   <!-- Brand Navbar -->
-  <nav class="brand-navbar">
+  <!-- <nav class="brand-navbar">
     <ul>
       @foreach ($brands as $brand)
         <li class="brand">
@@ -78,7 +524,7 @@
         </li>
       @endforeach
     </ul>
-  </nav>
+  </nav> -->
 
 
   <!-- Collections -->

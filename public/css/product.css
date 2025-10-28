@@ -13,87 +13,16 @@
       border-radius: 0 0 20px 20px;
     }
 
-    .nav-link {
-      color: #fff !important;
-      font-weight: 500;
-    }
+   
 
-    .navbar-icons i {
-      font-size: 1.4rem;
-      color: #fff;
-      cursor: pointer;
-    }
+  
     /* CSS: hide the default dropdown caret added by .dropdown-toggle::after */
 .navbar .dropdown-toggle::after {
   display: none;
 }
 
 
-    /* Desktop View */
-    @media (min-width: 992px) {
-      .navbar {
-        flex-direction: column;
-        text-align: center;
-        padding-bottom: 0.5rem;
-      }
 
-      .navbar-brand {
-        margin: 10px auto;
-      }
-
-      .navbar-collapse {
-        display: flex !important;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-      }
-
-      .navbar-nav {
-        flex-direction: row;
-        gap: 1.2rem;
-        justify-content: center;
-        width: 100%;
-      }
-
-      .navbar-icons {
-        display: flex;
-        gap: 15px;
-        justify-content: flex-end;
-        margin-right: 20px;
-      }
-    }
-
-    /* Mobile View */
-    @media (max-width: 991px) {
-      .navbar-brand {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .navbar-toggler {
-        position: absolute;
-        right: 15px;
-        top: 15px;
-      }
-
-      .navbar-collapse {
-        text-align: center;
-        background-color: #343a40;
-        border-radius: 0 0 15px 15px;
-        padding-bottom: 15px;
-      }
-
-      .navbar-nav {
-        flex-direction: column;
-      }
-
-      .navbar-icons {
-        justify-content: center;
-        margin-top: 10px;
-        display: flex;
-        gap: 20px;
-      }
-    }
    
   /* Disable Bootstrap hover effect */
   .qty-btn:hover,
