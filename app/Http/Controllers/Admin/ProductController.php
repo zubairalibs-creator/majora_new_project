@@ -83,21 +83,18 @@ class ProductController extends Controller
     /** -------------------------
      * VARIANT MANAGEMENT
      * ------------------------- */
-
     // Show all variants of a specific product
-    public function variants($product_id)
+    public function variantsManage($product_id)
     {
         $product = Product::with('variants')->findOrFail($product_id);
-        $products = Product::with(['categories', 'variants'])->get(); // ✅ Added line
-        return view('admin-panel.product-manage.index', compact('products', 'product'));
+        return view('admin-panel.product-manage.variants.index', compact('product'));
     }
 
     // Show form to add new variant
     public function addVariant($product_id)
     {
         $product = Product::findOrFail($product_id);
-        $products = Product::with(['categories', 'variants'])->get(); // ✅ Added line
-        return view('admin-panel.product-manage.index', compact('products', 'product'));
+        return view('admin-panel.product-manage.variants.create', compact('product'));
     }
 
     // Store new variant
@@ -127,19 +124,21 @@ class ProductController extends Controller
 
         $variant->save();
 
-        return redirect()->route('admin.product.variants', $product_id)
+        return redirect()->route('admin.product.variants.manage', $product_id)
             ->with('success', 'Variant added successfully!');
     }
 
     // Edit variant form
-    public function editVariant($variant_id)
+    public function editVariant($product_id, $variant_id)
     {
+        $product = Product::findOrFail($product_id);
         $variant = ProductVariant::findOrFail($variant_id);
-        return view('admin-panel.product-manage.edit', compact('variant'));
+
+        return view('admin-panel.product-manage.variants.edit', compact('product', 'variant'));
     }
 
     // Update variant
-    public function updateVariant(Request $request, $variant_id)
+    public function updateVariant(Request $request, $product_id, $variant_id)
     {
         $variant = ProductVariant::findOrFail($variant_id);
 
@@ -168,12 +167,12 @@ class ProductController extends Controller
 
         $variant->save();
 
-        return redirect()->route('admin.product.variants', $variant->product_id)
+        return redirect()->route('admin.product.variants.manage', $product_id)
             ->with('success', 'Variant updated successfully!');
     }
 
     // Delete variant
-    public function deleteVariant($variant_id)
+    public function deleteVariant($product_id, $variant_id)
     {
         $variant = ProductVariant::findOrFail($variant_id);
 
@@ -183,7 +182,7 @@ class ProductController extends Controller
 
         $variant->delete();
 
-        return redirect()->route('admin.product.variants', $variant->product_id)
+        return redirect()->route('admin.product.variants.manage', $product_id)
             ->with('success', 'Variant deleted successfully!');
     }
 }

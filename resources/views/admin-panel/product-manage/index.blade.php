@@ -40,12 +40,10 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-flex flex-column align-items-center">
-                                            <button
-                                                class="btn btn-sm btn-secondary w-50"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#variantsModal{{ $product->id }}">
-                                               {{ __('changed_lang.variants') }}
-                                            </button>
+                                            <a href="{{ route('admin.product.variants.manage', $product->id) }}" 
+                                                class="btn btn-sm btn-secondary w-50">
+                                                {{ __('changed_lang.variants') }}
+                                            </a>
                                             <a href="{{ route('admin.product.faqs.manage', $product->id) }}" 
                                                 class="btn btn-sm btn-secondary w-50">
                                                 {{ __('changed_lang.faqs') }}
@@ -80,7 +78,7 @@
     </div>
 
     <!-- Variants Modal for each product -->
-    @foreach ($products as $product)
+    {{-- @foreach ($products as $product)
         <div class="modal fade" id="variantsModal{{ $product->id }}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
@@ -178,7 +176,7 @@
                 </div>
             </div>
         </div>
-    @endforeach
+    @endforeach --}}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 

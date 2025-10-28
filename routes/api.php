@@ -66,12 +66,12 @@ Route::middleware(['web', 'auth'])->group(function () {
 
                 // 🧩 Product Variants
                 Route::prefix('product/{product}')->group(function () {
-                        Route::get('/variants', [ProductController::class, 'variants'])->name('product.variants');
-                        Route::get('/variants/add', [ProductController::class, 'addVariant'])->name('product.variants.add');
-                        Route::post('/variants', [ProductController::class, 'storeVariant'])->name('product.variants.store');
-                        Route::get('/variants/{variant}/edit', [ProductController::class, 'editVariant'])->name('product.variants.edit');
-                        Route::put('/variants/{variant}', [ProductController::class, 'updateVariant'])->name('product.variants.update');
-                        Route::delete('/variants/{variant}', [ProductController::class, 'deleteVariant'])->name('product.variants.delete');
+                        Route::get('/variants', [ProductController::class, 'variantsManage'])->name('product.variants.manage'); // index
+                        Route::get('/variants/add', [ProductController::class, 'addVariant'])->name('product.variants.add'); // create
+                        Route::post('/variants', [ProductController::class, 'storeVariant'])->name('product.variants.store'); // store
+                        Route::get('/variants/{variant}/edit', [ProductController::class, 'editVariant'])->name('product.variants.edit'); // edit
+                        Route::put('/variants/{variant}', [ProductController::class, 'updateVariant'])->name('product.variants.update'); // update
+                        Route::delete('/variants/{variant}', [ProductController::class, 'deleteVariant'])->name('product.variants.delete'); // delete
                 });
 
                 // 📝 Product Reviews (Admin)
