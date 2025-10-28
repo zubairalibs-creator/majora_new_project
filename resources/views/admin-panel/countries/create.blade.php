@@ -5,7 +5,7 @@
         <div class="card my-4">
             <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
                 <div class="bg-gradient-dark shadow-dark border-radius-lg pt-4 pb-3">
-                    <h6 class="text-white text-capitalize ps-3">Register Country</h6>
+                    <h6 class="text-white text-capitalize ps-3">{{ __('changed_lang.register_country') }}</h6>
                 </div>
             </div>
             <div class="card-body px-0 pb-2">
@@ -31,17 +31,17 @@
                         @csrf
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label>Country Name <span class="text-danger">*</span></label>
+                                <label>{{ __('changed_lang.country_name') }}<span class="text-danger">*</span></label>
                                 <input type="text" name="name" value="{{ old('name') }}" class="form-control" required>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>ISO Code</label>
+                                <label>{{ __('changed_lang.iso_code') }}</label>
                                 <input type="text" name="iso_code" value="{{ old('iso_code') }}" class="form-control">
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <button type="submit" class="btn btn-primary">{{ __('changed_lang.submit') }}</button>
                     </form>
 
                 </div>

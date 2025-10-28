@@ -1,16 +1,16 @@
 <x-app-layout>
     <div class="container mt-4">
-        <h3 class="mb-3">Top Customers by Spending</h3>
+        <h3 class="mb-3">{{ __('changed_lang.top_customers_by_spending') }}</h3>
 
         <table class="table table-bordered table-hover align-middle">
             <thead class="table-dark">
                 <tr>
-                    <th>Rank</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Total Orders</th>
-                    <th>Total Spent</th>
-                    <th>Joined</th>
+                    <th>{{ __('changed_lang.rank') }}</th>
+                    <th>{{ __('changed_lang.name') }}</th>
+                    <th>{{ __('changed_lang.email') }}</th>
+                    <th>{{ __('changed_lang.total_orders') }}</th>
+                    <th>{{ __('changed_lang.total_spent') }}</th>
+                    <th>{{ __('changed_lang.joined') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -25,12 +25,12 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="text-center">No data available</td>
+                        <td colspan="6" class="text-center">{{ __('changed_lang.no_data_available') }}</td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
 
-        <a href="{{ route('admin.customers.index') }}" class="btn btn-dark mt-3">← Back to Customers</a>
+        <a href="{{ route('admin.customers.index') }}" class="btn btn-dark mt-3">{{ __('changed_lang.back_to_customers') }}</a>
     </div>
 </x-app-layout>

@@ -5,12 +5,12 @@
     <div class="col-12">
         <div class="card my-4 shadow-sm">
             <div class="card-header bg-dark text-white py-3">
-                <h6 class="mb-0">Brands List</h6>
+                <h6 class="mb-0">{{ __('changed_lang.brands_list') }}</h6>
             </div>
 
             <div class="card-body px-4 pt-3 pb-4">
                 <div class="d-flex justify-content-end mb-3">
-                    <a href="{{ route('admin.brands.create') }}" class="btn btn-success btn-sm">Add More</a>
+                    <a href="{{ route('admin.brands.create') }}" class="btn btn-success btn-sm">{{ __('changed_lang.add_more') }}</a>
                 </div>
 
                 @if (session('success'))
@@ -21,10 +21,10 @@
                     <table class="table table-striped align-items-center mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Slug</th>
-                                <th class="text-center">Action</th>
+                                <th>{{ __('changed_lang.id') }}</th>
+                                <th>{{ __('changed_lang.name') }}</th>
+                                <th>{{ __('changed_lang.slug') }}</th>
+                                <th class="text-center">{{ __('changed_lang.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -46,7 +46,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="text-center text-muted py-4">No brands found.</td>
+                                    <td colspan="4" class="text-center text-muted py-4">{{ __('changed_lang.no_brands_found') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

@@ -8,7 +8,7 @@
         <div class="card my-4">
             <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
                 <div class="bg-gradient-dark shadow-dark border-radius-lg pt-4 pb-3">
-                    <h6 class="text-white text-capitalize ps-3">Register Categories</h6>
+                    <h6 class="text-white text-capitalize ps-3">{{ __('changed_lang.register_categories') }}</h6>
                 </div>
             </div>
             <div class="card-body px-0 pb-2">
@@ -56,7 +56,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            
+
 
                             <div class="col-md-6 mb-3">
                                 <label>Category<span class="text-danger">*</span></label>

@@ -15,7 +15,7 @@
             <div class="card-body">
                 <form method="GET" action="{{ route('admin.orders.index') }}" class="row g-3 align-items-end">
                     <div class="col-md-3">
-                        <label class="form-label fw-semibold">Category</label>
+                        <label class="form-label fw-semibold">{{ __('changed_lang.category') }}</label>
                         <select name="category" class="form-select">
                             <option value="All">All Categories</option>
                             @foreach($categories as $cat)
@@ -27,7 +27,7 @@
                     </div>
 
                     <div class="col-md-2">
-                        <label class="form-label fw-semibold">Coupon</label>
+                        <label class="form-label fw-semibold">{{ __('changed_lang.coupon') }}</label>
                         <select name="coupon_products" class="form-select">
                             <option value="All">All</option>
                             <option value="Yes" {{ request('coupon_products')=='Yes'?'selected':'' }}>With Coupon</option>
@@ -36,7 +36,7 @@
                     </div>
 
                     <div class="col-md-2">
-                        <label class="form-label fw-semibold">Status</label>
+                        <label class="form-label fw-semibold">{{ __('changed_lang.status') }}</label>
                         <select name="status" class="form-select">
                             <option value="All">All</option>
                             <option value="approved" {{ request('status')=='approved'?'selected':'' }}>Approved</option>
@@ -47,13 +47,13 @@
                     </div>
 
                     <div class="col-md-3">
-                        <label class="form-label fw-semibold">Search Coupon Code</label>
+                        <label class="form-label fw-semibold">{{ __('changed_lang.search_coupon_code') }}</label>
                         <input type="text" name="coupon_code" class="form-control" placeholder="Enter coupon code..." value="{{ request('coupon_code') }}">
                     </div>
 
                     <div class="col-md-2 d-flex gap-2">
-                        <button type="submit" class="btn btn-primary w-50">Search</button>
-                        <a href="{{ route('admin.orders.index') }}" class="btn btn-secondary w-50">Reset</a>
+                        <button type="submit" class="btn btn-primary w-50">{{ __('changed_lang.search') }}</button>
+                        <a href="{{ route('admin.orders.index') }}" class="btn btn-secondary w-50">{{ __('changed_lang.reset') }}</a>
                     </div>
                 </form>
             </div>
@@ -62,21 +62,21 @@
         <!-- Orders Table -->
         <div class="card">
             <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
-                <h6 class="mb-0">Orders Management</h6>
+                <h6 class="mb-0">{{ __('changed_lang.orders_management') }}</h6>
             </div>
 
             <div class="">
                 <table class="table table-bordered table-striped align-middle text-center mb-0">
                     <thead class="bg-dark text-white">
                         <tr>
-                            <th>Username</th>
-                            <th>Date Time</th>
-                            <th>OrderId</th>
-                            <th>Amount</th>
-                            <th>Coupon</th>
-                            <th>Status</th>
-                            <th>Tracking Status</th>
-                            <th class="text-center">Action</th>
+                            <th>{{ __('changed_lang.username') }}</th>
+                            <th>{{ __('changed_lang.date_time') }}</th>
+                            <th>{{ __('changed_lang.order_id') }}</th>
+                            <th>{{ __('changed_lang.amount') }}</th>
+                            <th>{{ __('changed_lang.coupon') }}</th>
+                            <th>{{ __('changed_lang.status') }}</th>
+                            <th>{{ __('changed_lang.tracking_status') }}</th>
+                            <th class="text-center">{{ __('changed_lang.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -91,7 +91,7 @@
                                 <td>{{ number_format($totalAmount,2) }}</td>
                                 <td>{{ $order->coupon_code ?? 'N/A' }}</td>
                                 <td>
-                                    <span class="badge 
+                                    <span class="badge
                                         @if($order->status=='approved') bg-success
                                         @elseif($order->status=='pending') bg-warning
                                         @elseif($order->status=='processing') bg-primary
@@ -101,7 +101,7 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <span class="badge 
+                                    <span class="badge
                                         @if($order->tracking_status=='Active') bg-info
                                         @elseif($order->tracking_status=='Ready') bg-warning
                                         @elseif($order->tracking_status=='Delivered') bg-success
@@ -111,16 +111,16 @@
                                 </td>
                                 <td>
                                     <div class="dropdown dropend position-static">
-                                        <button class="btn btn-sm btn-warning dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+                                        <button class="btn btn-sm btn-warning dropdown-toggle" type="button" data-bs-toggle="dropdown">{{ __('changed_lang.action') }}</button>
                                         <ul class="dropdown-menu dropdown-menu-end shadow-sm mt-1">
-                                            <li><a href="#" class="dropdown-item text-info view-order-btn" data-id="{{ $order->id }}">View</a></li>
+                                            <li><a href="#" class="dropdown-item text-info view-order-btn" data-id="{{ $order->id }}">{{ __('changed_lang.view') }}</a></li>
                                             <li><hr class="dropdown-divider"></li>
-                                            <li><a href="#" class="dropdown-item text-primary update-status" data-id="{{ $order->id }}" data-status="approved">Mark Approved</a></li>
-                                            <li><a href="#" class="dropdown-item text-warning update-status" data-id="{{ $order->id }}" data-status="pending">Mark Pending</a></li>
+                                            <li><a href="#" class="dropdown-item text-primary update-status" data-id="{{ $order->id }}" data-status="approved">{{ __('changed_lang.mark_approved') }}</a></li>
+                                            <li><a href="#" class="dropdown-item text-warning update-status" data-id="{{ $order->id }}" data-status="pending">{{ __('changed_lang.mark_pending') }}</a></li>
                                             <li><hr class="dropdown-divider"></li>
-                                            <li><a href="#" class="dropdown-item text-primary update-status" data-id="{{ $order->id }}" data-tracking="Active">Tracking Active</a></li>
-                                            <li><a href="#" class="dropdown-item text-warning update-status" data-id="{{ $order->id }}" data-tracking="Ready">Tracking Ready</a></li>
-                                            <li><a href="#" class="dropdown-item text-success update-status" data-id="{{ $order->id }}" data-tracking="Delivered">Tracking Delivered</a></li>
+                                            <li><a href="#" class="dropdown-item text-primary update-status" data-id="{{ $order->id }}" data-tracking="Active">{{ __('changed_lang.tracking_active') }}</a></li>
+                                            <li><a href="#" class="dropdown-item text-warning update-status" data-id="{{ $order->id }}" data-tracking="Ready">{{ __('changed_lang.tracking_ready') }}</a></li>
+                                            <li><a href="#" class="dropdown-item text-success update-status" data-id="{{ $order->id }}" data-tracking="Delivered">{{ __('changed_lang.tracking_delivered') }}</a></li>
                                         </ul>
                                     </div>
                                 </td>
@@ -142,7 +142,7 @@
                     <h5 class="modal-title">Order Details</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body" id="orderDetails">Loading...</div>
+                <div class="modal-body" id="orderDetails">{{ __('changed_lang.loading') }}</div>
             </div>
         </div>
     </div>

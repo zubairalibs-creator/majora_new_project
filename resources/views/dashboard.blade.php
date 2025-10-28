@@ -3,15 +3,34 @@
     <div class="row mb-4">
       <div class="col-12">
         <h4 class="fw-bold mb-1">
-          Dashboard
+          @php
+            $user = $user ?? Auth::user();
+
+            // Default stats for admin
+            $totalOrders = $totalOrders ?? 0;
+            $totalRevenue = $totalRevenue ?? 0;
+            $todayRevenue = $todayRevenue ?? 0;
+            $dailyGrowth = $dailyGrowth ?? 0;
+            $weeklyGrowth = $weeklyGrowth ?? 0;
+            $months = $months ?? collect();
+            $topCustomers = $topCustomers ?? collect();
+
+            // Default stats for user
+            $pendingOrders = $pendingOrders ?? 0;
+            $completedOrders = $completedOrders ?? 0;
+            $totalSpent = $totalSpent ?? 0;
+            $userOrders = $userOrders ?? collect();
+          @endphp
+          {{ __('changed_lang.dashboard') }}
           <span class="badge bg-dark ms-2">
-            {{ $user->hasRole('Admin') ? 'Admin Dashboard' : 'User Dashboard' }}
+            {{ $user->hasRole('Admin')  ? __('changed_lang.admin_dashboard')
+               : __('changed_lang.user_dashboard') }}
           </span>
         </h4>
         <p class="text-muted mb-0">
-          {{ $user->hasRole('Admin') 
-              ? 'Overview of sales, revenue, and top customers'
-              : 'Overview of your orders and spending summary' }}
+          {{ $user->hasRole('Admin')
+               ? __('changed_lang.admin_overview')
+                 : __('changed_lang.user_overview') }}
         </p>
       </div>
     </div>
@@ -23,7 +42,7 @@
         <div class="col-xl-3 col-sm-6">
           <div class="card shadow-sm border-0">
             <div class="card-body">
-              <p class="text-muted mb-1">Total Orders</p>
+              <p class="text-muted mb-1">{{ __('changed_lang.total_orders') }}</p>
               <h3 class="fw-bold">{{ $totalOrders }}</h3>
               <small class="text-success fw-semibold">
                 <i class="fa fa-arrow-up"></i> {{ number_format($weeklyGrowth, 2) }}% this week
@@ -35,7 +54,7 @@
         <div class="col-xl-3 col-sm-6">
           <div class="card shadow-sm border-0">
             <div class="card-body">
-              <p class="text-muted mb-1">Total Revenue</p>
+              <p class="text-muted mb-1">{{ __('changed_lang.total_revenue') }}</p>
               <h3 class="fw-bold">${{ number_format($totalRevenue, 2) }}</h3>
               <small class="text-success fw-semibold">
                 <i class="fa fa-arrow-up"></i> {{ number_format($dailyGrowth, 2) }}% daily growth
@@ -47,7 +66,7 @@
         <div class="col-xl-3 col-sm-6">
           <div class="card shadow-sm border-0">
             <div class="card-body">
-              <p class="text-muted mb-1">Today's Revenue</p>
+              <p class="text-muted mb-1">{{ __('changed_lang.todays_revenue') }}</p>
               <h3 class="fw-bold">${{ number_format($todayRevenue, 2) }}</h3>
             </div>
           </div>
@@ -56,7 +75,7 @@
         <div class="col-xl-3 col-sm-6">
           <div class="card shadow-sm border-0">
             <div class="card-body">
-              <p class="text-muted mb-1">Active Customers</p>
+              <p class="text-muted mb-1">{{ __('changed_lang.active_customers') }}</p>
               <h3 class="fw-bold">{{ $topCustomers->count() }}</h3>
             </div>
           </div>
@@ -68,7 +87,7 @@
         <div class="col-lg-8">
           <div class="card shadow-sm border-0">
             <div class="card-body">
-              <h6 class="fw-semibold mb-3">Monthly Revenue ({{ now()->year }})</h6>
+              <h6 class="fw-semibold mb-3">{{ __('changed_lang.monthly_revenue') }} ({{ now()->year }})</h6>
               <canvas id="revenueChart" height="120"></canvas>
             </div>
           </div>
@@ -78,7 +97,7 @@
         <div class="col-lg-4">
           <div class="card shadow-sm border-0">
             <div class="card-body">
-              <h6 class="fw-semibold mb-3">Top 5 Customers</h6>
+              <h6 class="fw-semibold mb-3">{{ __('changed_lang.top_5_customers') }}</h6>
               <ul class="list-group">
                 @foreach($topCustomers as $customer)
                   <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -175,12 +194,12 @@
                 <tr>
                   <td>#{{ $order->id }}</td>
                   <td>
-                    <span class="badge 
+                    <span class="badge
                       {{ $order->status == 'completed' ? 'bg-success' : ($order->status == 'pending' ? 'bg-warning text-dark' : 'bg-secondary') }}">
                       {{ ucfirst($order->status) }}
                     </span>
                   </td>
-                  <td>${{ number_format($order->total, 2) }}</td>
+                  <td>${{ number_format($order->total_amount, 2) }}</td>
                   <td>{{ $order->created_at->format('d M, Y') }}</td>
                 </tr>
               @endforeach
