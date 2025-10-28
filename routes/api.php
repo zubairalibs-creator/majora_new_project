@@ -96,11 +96,13 @@ Route::middleware(['web', 'auth'])->group(function () {
                 Route::get('coupons/{id}/status-change', [CouponController::class, 'status_change'])
                 ->name('coupons.status_change');
 
-                // Products FAQs
-                Route::get('/products/{product}/faqs', [ProductFaqController::class, 'index']);
-                Route::post('/products/{product}/faqs', [ProductFaqController::class, 'store']);
-                Route::put('/products/faqs/{faq}', [ProductFaqController::class, 'update']);
-                Route::delete('/products/faqs/{faq}', [ProductFaqController::class, 'destroy']); 
+                // 📝 Prdouct Faqs
+                Route::get('{product}/faqs/manage', [ProductFaqController::class, 'manage'])->name('product.faqs.manage');
+                Route::get('{product}/faqs/create', [ProductFaqController::class, 'create'])->name('product.faqs.create');
+                Route::post('{product}/faqs', [ProductFaqController::class, 'store'])->name('product.faqs.store');
+                Route::get('faqs/{faq}/edit', [ProductFaqController::class, 'edit'])->name('product.faqs.edit');
+                Route::put('faqs/{faq}', [ProductFaqController::class, 'update'])->name('product.faqs.update');
+                Route::delete('faqs/{faq}', [ProductFaqController::class, 'destroy'])->name('product.faqs.destroy');
 
                 // Newsletter subscribers table
                 Route::get('/newsletter', [NewsletterController::class, 'index'])->name('newsletter.index');

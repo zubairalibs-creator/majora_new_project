@@ -9,67 +9,73 @@ use App\Http\Controllers\Controller;
 
 class ProductFaqController extends Controller
 {
-    public function index($product_id)
+    // ✅ Manage Page
+    public function manage($product_id)
     {
-        $product = Product::findOrFail($product_id);
-        $faqs = ProductFaq::where('product_id', $product_id)->get();
-
-        return response()->json([
-            'success' => true,
-            'product' => $product,
-            'faqs' => $faqs
-        ]);
+        $product = Product::with('faqs')->findOrFail($product_id);
+        return view('admin-panel.product-manage.faqs.index', compact('product'));
     }
 
+    // ✅ Create Page
+    public function create($product_id)
+    {
+        $product = Product::findOrFail($product_id);
+        return view('admin-panel.product-manage.faqs.create', compact('product'));
+    }
+
+    // ✅ Store Data
     public function store(Request $request, $product_id)
     {
         $request->validate([
             'question' => 'required|string',
-            'answer' => 'required|string'
+            'answer' => 'required|string',
         ]);
 
-        $faq = ProductFaq::create([
+        ProductFaq::create([
             'product_id' => $product_id,
             'question' => $request->question,
-            'answer' => $request->answer
+            'answer' => $request->answer,
         ]);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'FAQ added successfully!',
-            'faq' => $faq
-        ]);
+        return redirect()->route('admin.product.faqs.manage', $product_id)
+            ->with('success', 'FAQ added successfully!');
     }
 
+    // ✅ Edit Page
+    public function edit($faq_id)
+    {
+        $faq = ProductFaq::findOrFail($faq_id);
+        $product = Product::findOrFail($faq->product_id);
+        return view('admin-panel.product-manage.faqs.edit', compact('faq', 'product'));
+    }
+
+    // ✅ Update FAQ
     public function update(Request $request, $faq_id)
     {
         $faq = ProductFaq::findOrFail($faq_id);
 
         $request->validate([
             'question' => 'required|string',
-            'answer' => 'required|string'
+            'answer' => 'required|string',
         ]);
 
         $faq->update([
             'question' => $request->question,
-            'answer' => $request->answer
+            'answer' => $request->answer,
         ]);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'FAQ updated successfully!',
-            'faq' => $faq
-        ]);
+        return redirect()->route('admin.product.faqs.manage', $faq->product_id)
+            ->with('success', 'FAQ updated successfully!');
     }
 
+    // ✅ Delete
     public function destroy($faq_id)
     {
         $faq = ProductFaq::findOrFail($faq_id);
+        $product_id = $faq->product_id;
         $faq->delete();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'FAQ deleted successfully!'
-        ]);
+        return redirect()->route('admin.product.faqs.manage', $product_id)
+            ->with('success', 'FAQ deleted successfully!');
     }
 }
