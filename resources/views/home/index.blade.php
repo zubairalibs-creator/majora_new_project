@@ -3,7 +3,16 @@
 
 <head>
 @include('master.home_header')
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
 </head>
+
+<style>
+  
+</style>
 
 <body>
 
@@ -12,8 +21,13 @@
 
 
 
+
+
+
+
     <!-- Hero Section -->
     <section class="hero">
+     
       <div class="hero-image">
         <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}" alt="Hero Image" loading="lazy">
       </div>
@@ -33,13 +47,21 @@
           </div>
         </div>
 
-        <!-- Centered Indicators -->
-        <div class="indicators mt-5">
+    <!-- Centered Indicators and Arrow -->
+<div class="d-flex justify-content-between align-items-start mt-5" 
+     style="width: 100%; margin-left: 40%;">
+
+        <div class="indicators d-flex gap-2 align-items-start justify-content-start text-start mt-5">
           <div class="indicator active"></div>
           <div class="indicator"></div>
           <div class="indicator"></div>
           <div class="indicator"></div>
         </div>
+          <div class="mt-5">
+            <i class="bi bi-arrow-down text-white fs-2"></i>
+          </div>
+        </div>
+
       </div>
     </section>
   </div>

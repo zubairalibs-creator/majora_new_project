@@ -23,6 +23,9 @@ Route::get('/lang/{lang}', function($lang){
 // 🏠 Home
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
 Route::get('/categories', [HomeController::class, 'categoryPage'])->name('home.categories');
+Route::get('/feedback', [HomeController::class, 'feedback'])->name('home.feedback');
+Route::get('/about', [HomeController::class, 'about'])->name('home.about');
+Route::get('/contact', [HomeController::class, 'contact'])->name('home.contact');
 Route::get('/category/{id?}', [HomeController::class, 'categoryPage'])->name('home.category');
 Route::get('/brand/{slug}', [HomeController::class, 'categoryPage'])->name('home.brand');
 Route::get('/product/{id}', [HomeController::class, 'showProduct'])->name('home.product');

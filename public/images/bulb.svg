@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120" fill="none">
+  <defs><style>.a{fill:#ffd166}.b{fill:#0b3b66}.c{fill:#ef476f}</style></defs>
+  <!-- Bulb -->
+  <g transform="translate(20,10)">
+    <path d="M80 12 C56 12 40 32 40 54 C40 74 56 86 56 94 L104 94 C104 86 120 74 120 54 C120 32 104 12 80 12 Z" class="a"/>
+    <!-- Inner glow -->
+    <ellipse cx="80" cy="46" rx="22" ry="18" fill="#fff7d6" opacity="0.6"/>
+    <!-- Base -->
+    <rect x="66" y="92" width="28" height="12" rx="3" class="b"/>
+    <rect x="64" y="104" width="32" height="8" rx="3" class="b"/>
+    <!-- Rays -->
+    <g stroke="#ffd166" stroke-width="3" stroke-linecap="round" transform="translate(80,40)">
+      <line x1="0" y1="-34" x2="0" y2="-48"/>
+      <line x1="0" y1="-34" x2="18" y2="-44"/>
+      <line x1="0" y1="-34" x2="-18" y2="-44"/>
+      <line x1="-26" y1="-20" x2="-40" y2="-28"/>
+      <line x1="26" y1="-20" x2="40" y2="-28"/>
+    </g>
+  </g>
+</svg>
