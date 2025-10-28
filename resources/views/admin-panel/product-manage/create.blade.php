@@ -58,7 +58,7 @@
                     <!-- Categories -->
                     <div class="mb-3">
                         <label class="form-label fw-semibold">{{ __('changed_lang.categories') }}</label>
-                        <input id="categoriesInput" class="form-control" placeholder="Select or add categories">
+                        <input id="categoriesInput" class="form-control" placeholder="Search or add categories">
                         <small class="text-muted">{{ __('changed_lang.type_or_select_multiple_categories') }}(press Enter to add)</small>
                     </div>
 
@@ -103,9 +103,18 @@
         ];
         const input = document.querySelector('#categoriesInput');
         const tagify = new Tagify(input, {
-            whitelist: categories.map(c => c.value),
+            whitelist: categories,
             enforceWhitelist: false,
-            dropdown: { enabled: 0 }
+            dropdown: {
+                enabled: 1, // show suggestions when typing
+                maxItems: 10, // show max 10 suggestions
+                closeOnSelect: false, // keep dropdown open for multiple selections
+                highlightFirst: true,
+                fuzzySearch: true,
+                classname: 'tags-look'
+            },
+            maxTags: 20,
+            originalInputValueFormat: valuesArr => valuesArr.map(item => item.id || item.value).join(',')
         });
 
         document.querySelector('#productForm').addEventListener('submit', function () {
