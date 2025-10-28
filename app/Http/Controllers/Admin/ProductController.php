@@ -60,9 +60,18 @@ class ProductController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
+            'categories' => 'nullable|array',
+            'categories.*' => 'exists:categories,id',
         ]);
 
-        $product->update($validated);
+        $product->update([
+            'title' => $validated['title'],
+            'price' => $validated['price'],
+            'brand_id' => $request->brand_id,
+        ]);
+
+        $product->categories()->sync($request->input('categories', []));
+
         return redirect()->route('admin.product.index')->with('success', 'Product updated successfully.');
     }
 
