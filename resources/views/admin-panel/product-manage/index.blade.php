@@ -40,17 +40,14 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="d-flex flex-column align-items-center">
-                                            <button
-                                                class="btn btn-sm btn-secondary w-50"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#variantsModal{{ $product->id }}">
-                                               {{ __('changed_lang.variants') }}
-                                            </button>
-                                            <button
-                                                class="btn btn-sm btn-secondary w-50 manage-faqs-btn"
-                                                data-id="{{ $product->id }}">
+                                            <a href="{{ route('admin.product.variants.manage', $product->id) }}" 
+                                                class="btn btn-sm btn-secondary w-50">
+                                                {{ __('changed_lang.variants') }}
+                                            </a>
+                                            <a href="{{ route('admin.product.faqs.manage', $product->id) }}" 
+                                                class="btn btn-sm btn-secondary w-50">
                                                 {{ __('changed_lang.faqs') }}
-                                            </button>
+                                            </a>
                                         </div>
                                     </td>
                                     <td class="text-center">
@@ -81,7 +78,7 @@
     </div>
 
     <!-- Variants Modal for each product -->
-    @foreach ($products as $product)
+    {{-- @foreach ($products as $product)
         <div class="modal fade" id="variantsModal{{ $product->id }}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
@@ -179,189 +176,12 @@
                 </div>
             </div>
         </div>
-    @endforeach
-
-    <!-- FAQs Modal -->
-    <div class="modal fade" id="faqModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title">{{ __('changed_lang.manage_faqs') }}</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div id="faqList">{{ __('changed_lang.loading_faqs') }}</div>
-                    <hr>
-                    <h6>{{ __('changed_lang.add_new_faq') }}</h6>
-                    <form id="addFaqForm">
-                        @csrf
-                        <input type="hidden" id="faqProductId">
-                        <div class="mb-2">
-                            <input type="text" id="faqQuestion" class="form-control" placeholder="Question" required>
-                        </div>
-                        <div class="mb-2">
-                            <textarea id="faqAnswer" class="form-control" placeholder="Answer" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-sm btn-success">{{ __('changed_lang.add_faq') }}</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+    @endforeach --}}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const faqModal = new bootstrap.Modal(document.getElementById('faqModal'));
-        const faqListDiv = document.getElementById('faqList');
-        const faqProductIdInput = document.getElementById('faqProductId');
-
-        // CSRF token for fetch
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '{{ csrf_token() }}';
-
-        // Open FAQs Modal
-        document.querySelectorAll('.manage-faqs-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const productId = btn.dataset.id;
-                faqProductIdInput.value = productId;
-                faqListDiv.innerHTML = 'Loading FAQs...';
-                faqModal.show();
-
-                fetch(`/api/admin/products/${productId}/faqs`, {
-                    headers: { 'X-CSRF-TOKEN': csrfToken }
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success && data.faqs.length) {
-                        let html = '<ul class="list-group">';
-                        data.faqs.forEach(f => {
-                            html += `<li class="list-group-item d-flex justify-content-between align-items-center" id="faq-${f.id}">
-                                <div class="faq-content">
-                                    <strong>Q:</strong> <span class="faq-question">${f.question}</span><br>
-                                    <strong>A:</strong> <span class="faq-answer">${f.answer}</span>
-                                </div>
-                                <div class="faq-actions d-flex gap-1">
-                                    <button class="btn btn-sm btn-warning edit-faq-btn" data-id="${f.id}">
-                                        <i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i>
-                                    </button>
-                                    <button class="btn btn-sm btn-danger delete-faq-btn" data-id="${f.id}">
-                                        <i class="bi bi-trash" style="font-size: 1rem; line-height: 1;"></i>
-                                    </button>
-                                </div>
-                            </li>`;
-                        });
-                        html += '</ul>';
-                        faqListDiv.innerHTML = html;
-
-                        // Delete FAQ
-                        document.querySelectorAll('.delete-faq-btn').forEach(delBtn => {
-                            delBtn.addEventListener('click', () => {
-                                const faqId = delBtn.dataset.id;
-                                fetch(`/api/admin/products/faqs/${faqId}`, {
-                                    method: 'DELETE',
-                                    headers: { 'X-CSRF-TOKEN': csrfToken }
-                                })
-                                .then(res => res.json())
-                                .then(resData => {
-                                    alert(resData.message);
-                                    delBtn.parentElement.remove();
-                                });
-                            });
-                        });
-                    } else {
-                        faqListDiv.innerHTML = 'No FAQs found.';
-                    }
-                })
-                .catch(err => {
-                    faqListDiv.innerHTML = 'Error loading FAQs.';
-                    console.error(err);
-                });
-            });
-        });
-
-        // Add new FAQ
-        document.getElementById('addFaqForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const productId = faqProductIdInput.value;
-            const question = document.getElementById('faqQuestion').value;
-            const answer = document.getElementById('faqAnswer').value;
-
-            fetch(`/api/admin/products/${productId}/faqs`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken
-                },
-                body: JSON.stringify({ question, answer })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    alert(data.message);
-                    document.getElementById('faqQuestion').value = '';
-                    document.getElementById('faqAnswer').value = '';
-                    // Refresh FAQs list
-                    document.querySelector(`.manage-faqs-btn[data-id="${productId}"]`).click();
-                }
-            });
-        });
-        // Event delegation for edit buttons
-        faqListDiv.addEventListener('click', function(e) {
-            if (e.target && e.target.classList.contains('edit-faq-btn')) {
-                const editBtn = e.target;
-                const faqId = editBtn.dataset.id;
-                const li = document.getElementById(`faq-${faqId}`);
-                const questionSpan = li.querySelector('.faq-question');
-                const answerSpan = li.querySelector('.faq-answer');
-
-                // Agar already editing ho, return
-                if (editBtn.dataset.editing === 'true') return;
-
-                editBtn.dataset.editing = 'true';
-
-                const qVal = questionSpan.innerText;
-                const aVal = answerSpan.innerText;
-
-                questionSpan.innerHTML = `<input type="text" class="form-control form-control-sm edit-question" value="${qVal}">`;
-                answerSpan.innerHTML = `<textarea class="form-control form-control-sm edit-answer">${aVal}</textarea>`;
-
-                editBtn.innerText = 'Save';
-                editBtn.classList.remove('btn-warning');
-                editBtn.classList.add('btn-success');
-
-                const saveHandler = () => {
-                    const newQ = li.querySelector('.edit-question').value;
-                    const newA = li.querySelector('.edit-answer').value;
-
-                    fetch(`/api/admin/products/faqs/${faqId}`, {
-                        method: 'PUT',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': csrfToken
-                        },
-                        body: JSON.stringify({ question: newQ, answer: newA })
-                    })
-                    .then(res => res.json())
-                    .then(data => {
-                        if(data.success){
-                            questionSpan.innerText = newQ;
-                            answerSpan.innerText = newA;
-                            editBtn.innerText = 'Edit';
-                            editBtn.classList.remove('btn-success');
-                            editBtn.classList.add('btn-warning');
-                            editBtn.dataset.editing = 'false';
-                            editBtn.removeEventListener('click', saveHandler);
-                        }
-                    });
-                };
-
-                // Replace listener with saveHandler
-                editBtn.addEventListener('click', saveHandler);
-            }
-        });
-    });
-
+    
     document.addEventListener('DOMContentLoaded', function() {
         // Toggle variant add form inside modal
         document.querySelectorAll('.toggleAddFormBtn').forEach(button => {
