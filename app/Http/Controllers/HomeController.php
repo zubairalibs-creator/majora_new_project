@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Newsletter;
 use Illuminate\Http\Request;
+use App\Models\ContactMessage;
 use App\Models\ProductVariant;
 use Illuminate\Support\Facades\DB;
 
@@ -184,18 +185,18 @@ class HomeController extends Controller
     }
 
     public function feedback()
-{
-    return view('home.feedback');
-}
+    {
+        return view('home.feedback');
+    }
 
     public function about()
-{
-    return view('home.about');
-}
+    {
+        return view('home.about');
+    }
 
     public function contact()
-{
-    return view('home.contact');
-}
+    {
+        return view('home.contact');
+    }
 
 }

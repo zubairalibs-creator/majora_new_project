@@ -121,4 +121,9 @@ class OrderController extends Controller
 
         return redirect()->route('order.success');
     }
+    public function myOrders()
+    {
+        $orders = Order::where('user_id', auth()->id())->latest()->get();
+        return view('home.MyOrders', compact('orders'));
+    }
 }

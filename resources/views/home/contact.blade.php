@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Include Header -->
     @include('master.header')
 
     <style>
-        /* Base Styles */
         body {
             background-color: #fde8de;
             margin: 0;
@@ -16,10 +13,9 @@
             flex-direction: column;
         }
 
-        /* Navbar and Footer stay at top/bottom naturally */
         .men-section {
             background-color: #ffe6f0;
-            flex: 1; /* Take all remaining space between navbar and footer */
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -29,7 +25,7 @@
             width: 80%;
             max-width: 600px;
             padding: 30px;
-             background-color: #fde8de;
+            background-color: #fde8de;
             border-radius: 15px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
             text-align: center;
@@ -121,32 +117,37 @@
 </head>
 
 <body>
-    <!-- Navbar -->
     @include('master.navbar')
 
-    <!-- Contact Section -->
+    @if(session('success'))
+        <div class="alert alert-success mt-3 rounded-pill px-4 py-2 text-center">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <section class="men-section">
         <div class="contact-container">
-            <div class="">
             <h1>CONTACT Us</h1>
             <p>Any question or remark? Just write a message!</p>
 
-            <form class="cat">
+            <!-- FORM -->
+            <form id="contactForm" action="{{ route('home.contact.store') }}" method="POST">
+                @csrf
                 <div class="field-row">
                     <div class="form-group">
                         <label for="first-name">First Name</label>
-                        <input type="text" id="first-name" name="first-name">
+                        <input type="text" id="first-name" name="first_name" required>
                     </div>
                     <div class="form-group">
                         <label for="last-name">Last Name</label>
-                        <input type="text" id="last-name" name="last-name">
+                        <input type="text" id="last-name" name="last_name" required>
                     </div>
                 </div>
 
                 <div class="field-row">
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email">
+                        <input type="email" id="email" name="email" required>
                     </div>
                     <div class="form-group">
                         <label for="phone">Phone Number</label>
@@ -156,22 +157,18 @@
 
                 <div class="form-group">
                     <label for="message">Message</label>
-                    <textarea id="message" name="message" placeholder="Write your message"></textarea>
+                    <textarea id="message" name="message" placeholder="Write your message" required></textarea>
                 </div>
-
-                
             </form>
-            </div>
-            <button type="submit" class="submit-button">SUBMIT</button>
+
+            <!-- BUTTON OUTSIDE FORM -->
+            <button type="submit" class="submit-button" form="contactForm">SUBMIT</button>
         </div>
     </section>
 
-    <!-- Footer -->
     @include('master.footer')
 
-    <!-- JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/script.js') }}"></script>
 </body>
-
 </html>
