@@ -16,16 +16,22 @@
       color: var(--text-color-dark);
     }
 
+     .font{
+      font-family: 'Cinzel Decorative', serif;
+    }
+
     .container {
-      margin: 0 auto;
+
+      margin:auto;
       text-align: center;
-      min-height: 70vh;
+      min-height: 60vh;
+ 
     }
 
     .brand-logo img {
       width: 300px;
       max-width: 100%;
-      margin-bottom: 20px;
+      
     }
 
     .order-complete-heading {
@@ -115,7 +121,7 @@
     </header>
 
     <main class="message-section">
-      <h1 class="order-complete-heading">ORDER COMPLETE</h1>
+      <h1 class="order-complete-heading font">ORDER COMPLETE</h1>
       <p class="thank-you-text">Thank You For The Purchase</p>
     </main>
 

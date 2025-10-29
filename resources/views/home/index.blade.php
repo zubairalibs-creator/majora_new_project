@@ -465,13 +465,13 @@
       <!-- Right Column: Text + Button + Indicators -->
       <div class="col-lg-7 hero-content">
         <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
-  <h1 class="display-3 fw-bold mb-0 font">ELEGANT</h1>
-  
-  <!-- Circular background div -->
-  <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
-    <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star">
-  </div>
-</div>
+          <h1 class="display-3 fw-bold mb-0 font">ELEGANT</h1>
+          
+          <!-- Circular background div -->
+          <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
+            <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star">
+          </div>
+        </div>
 
         <h1 class="display-3 fw-bold elegant-text mt-0 font ">&</h1>
         <h1 class="display-3 fw-bold elegant-text mt-0 font">LUXURY</h1>
@@ -500,167 +500,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-  <!-- Hero Section Content -->
-  <!-- <section class="container-fluid py-5 position-relative overflow-hidden">
-    <div class="row align-items-center">
-       -->
-      <!-- Left Side: Image -->
-      <!-- <div class="col-lg-5 text-center position-relative">
-        <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}" 
-             alt="Elegant Model" 
-             class="img-fluid rounded hero-img" 
-             loading="lazy">
-      </div> -->
-
-      <!-- Right Side: Text + Button + Indicators -->
-      <!-- <div class="col-lg-7 text-lg-start text-center mt-5 mt-lg-0"> -->
-        <!-- Headline -->
-        <!-- <div class="position-relative d-inline-block">
-          <h1 class="display-3 fw-bold elegant-text mb-0">ELEGANT</h1>
-          <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star position-absolute">
-        </div>
-        <h1 class="display-3 fw-bold elegant-text mt-0">&</h1>
-        <h1 class="display-3 fw-bold elegant-text mt-0">LUXURY</h1> -->
-
-        <!-- Button -->
-        <!-- <div class="mt-5">
-          <a href="{{ route('home.categories') }}" class="btn btn-outline-light px-4 py-2 rounded-pill text-uppercase">
-            Shop Collection
-          </a>
-        </div> -->
-
-        <!-- Indicators + Arrow -->
-        <!-- <div class="d-flex align-items-center justify-content-center justify-content-lg-start mt-5">
-          <div class="indicators d-flex gap-2">
-            <div class="indicator active"></div>
-            <div class="indicator"></div>
-            <div class="indicator"></div>
-            <div class="indicator"></div>
-          </div>
-          <i class="bi bi-arrow-down ms-4 fs-2 text-white"></i>
-        </div>
-      </div>
-    </div>
-  </section> -->
-<style>
-
-/*   
-
-    .hero {
-      position: relative;
-      width: 100%;
-      height: 870px;
-    
- 
-
-
-
-
-
-
-    
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 90px rgba(22, 22, 22, 0.19);
-      z-index: 1;
-    }
-
-    .hero-image {
-      position: absolute;
-      left: 50px;
-      top: 60%;
-      transform: translateY(-50%);
-      width: 400px;
-      height: 90%;
-      border-top-right-radius: 50%;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .hero-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scaleX(-1);
-    }
-
-    .hero-text {
-      position: relative;
-      z-index: 2;
-      text-align: left;
-      max-width: 500px;
-      padding-left: 50px;
-    }
-
-    .hero-text h1 {
-      margin-top: 70px;
-      font-size: 6rem;
-      line-height: 1.2;
-      color: #fff;
-    }
-
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-    } */
-
-    /* Centered Button */
-    /* .hero-content .text-center button {
-      margin-top: 20px;
-      padding: 15px 30px;
-      font-size: 18px;
-      background-color: #fff;
-      color: #000;
-      border: none;
-      border-radius: 0 8px 0 8px;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-
-    .hero-content .text-center button:hover {
-      background-color: #ddd;
-    } */
-
-    /* Center the dots horizontally */
-    /* .indicators {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 40px;
-      width: 100%;
-    }
-
-    .indicator {
-      width: 12px;
-      height: 12px;
-      background: #888;
-      cursor: pointer;
-
-      transition: background 0.3s;
-    }
-
-    .indicator.active {
-      background: #fff;
-    } */
-
-
-
-
-</style>
 
 
 
