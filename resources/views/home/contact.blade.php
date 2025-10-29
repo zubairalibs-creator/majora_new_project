@@ -7,7 +7,7 @@
         body {
             background-color: #fde8de;
             margin: 0;
-            font-family: Arial, sans-serif;
+           
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -25,14 +25,14 @@
             width: 80%;
             max-width: 600px;
             padding: 30px;
-            background-color: #fde8de;
+           
             border-radius: 15px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+           
             text-align: center;
         }
 
         h1 {
-            font-family: 'Times New Roman', Times, serif;
+           
             font-size: 2.5em;
             margin-bottom: 5px;
             font-weight: normal;
@@ -43,12 +43,12 @@
             margin-bottom: 30px;
         }
 
-        .cat{
+        form {
             border: 1px solid black !important;
             padding: 30px;
             border-radius: 15px;
-            text-align: left;
-            background-color: #fde8de;
+            text-align: left !important;
+           
         }
 
         .field-row {
@@ -66,6 +66,7 @@
             display: block;
             margin-bottom: 5px;
             font-weight: bold;
+             text-align: left !important;
             color: #333;
             padding-left: 10px;
             font-size: 0.9em;
@@ -80,7 +81,7 @@
             border: 1px solid black;
             border-radius: 10px;
             box-sizing: border-box;
-            background-color: #fde8de;
+           background-color: #ffe6f0;
             font-family: inherit;
             resize: none;
         }
