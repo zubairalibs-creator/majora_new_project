@@ -1,7 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
- @include('master.header')
+@include('master.header')
   <style>
     /* Base Styles and Colors */
     :root {
@@ -111,6 +112,7 @@
 </head>
 <body>
     @include('master.navbar')
+
   <div class="container">
     <header class="brand-logo">
       <img src="images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png" alt="Majora Logo">
@@ -128,5 +130,6 @@
   </div>
 
    @include('master.footer')
+
 </body>
 </html>
