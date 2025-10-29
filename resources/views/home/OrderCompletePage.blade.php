@@ -126,8 +126,8 @@
     </main>
 
     <div class="button-group">
-      <a href="#" class="btn shop-more">SHOP MORE</a>
-      <a href="#" class="btn view-order">VIEW ORDER</a>
+      <a href="{{ route('home.categories') }}" class="btn shop-more">SHOP MORE</a>
+      <a href="{{ route('home.myOrders') }}" class="btn view-order">VIEW ORDER</a>
     </div>
   </div>
 

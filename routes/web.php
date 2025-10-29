@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Session;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\SocialLoginController;
@@ -26,12 +27,14 @@ Route::get('/categories', [HomeController::class, 'categoryPage'])->name('home.c
 Route::get('/feedback', [HomeController::class, 'feedback'])->name('home.feedback');
 Route::get('/about', [HomeController::class, 'about'])->name('home.about');
 Route::get('/contact', [HomeController::class, 'contact'])->name('home.contact');
+Route::post('/contact/send', [ContactController::class, 'send'])->name('home.contact.store');
 Route::get('/category/{id?}', [HomeController::class, 'categoryPage'])->name('home.category');
 Route::get('/brand/{slug}', [HomeController::class, 'categoryPage'])->name('home.brand');
 Route::get('/product/{id}', [HomeController::class, 'showProduct'])->name('home.product');
 Route::post('/product/{id}/review', [ProductReviewController::class, 'store'])->name('review.store');
 Route::post('/place-order', [OrderController::class, 'placeOrder'])->name('place.order');
 Route::post('/newsletter', [HomeController::class, 'subscribeNewsletter'])->name('newsletter.store');
+Route::get('/my-orders', [OrderController::class, 'myOrders'])->name('home.myOrders');
 
 // cart page
 Route::get('/cart', [CartController::class, 'index'])->name('home.cart');
