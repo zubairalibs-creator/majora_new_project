@@ -103,7 +103,7 @@
             <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 2]) }}">Women</a></li>
             <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 3]) }}">Kids</a></li>
             <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 4]) }}">Accessories</a></li>
-            <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 5]) }}">Sale</a></li>
+            <li><a class="dropdown-item" href="{{ route('home.category', ['id' => 5]) }}">Sale</a></li>
           </ul>
         </li>
 
@@ -154,3 +154,7 @@
     </div>
   </div>
 </div>
+
+<!-- Bootstrap Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+

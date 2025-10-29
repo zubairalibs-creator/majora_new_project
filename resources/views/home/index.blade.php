@@ -105,7 +105,8 @@
     margin-top: 60px;
     transform: scaleX(-1);
     border-top-left-radius: 60%;
-    right: -40px;
+     left: -45px;
+   
   }
 
   /* Content column */
@@ -115,9 +116,13 @@
     align-items: flex-start;
     justify-content: center;
     height: 100%;
+    font-
     padding-left: 4rem;
     position: relative;
     z-index: 3;
+    top: 10%;
+    left: -45px;
+    font-weight: 400;
   }
 
   /* Elegant text */
@@ -136,7 +141,7 @@
   /* Button */
   .hero-btn {
     position: relative;
-    margin-top: 20%;
+    margin-top: 10%;
     background-color: #fff;
     color: #000;
     border-radius: 0px 10px 0px 10px !important;
@@ -243,6 +248,7 @@
     margin-top: 0px;
     transform: scaleX(-1);
     border-top-left-radius: 60%;
+   
    
   }
 
@@ -465,7 +471,7 @@
       <!-- Right Column: Text + Button + Indicators -->
       <div class="col-lg-7 hero-content">
         <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
-          <h1 class="display-3 fw-bold mb-0 font">ELEGANT</h1>
+          <h1 class="display-3  mb-0 font">ELEGANT</h1>
           
           <!-- Circular background div -->
           <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
@@ -473,8 +479,8 @@
           </div>
         </div>
 
-        <h1 class="display-3 fw-bold elegant-text mt-0 font ">&</h1>
-        <h1 class="display-3 fw-bold elegant-text mt-0 font">LUXURY</h1>
+        <h1 class="display-3  elegant-text mt-0 font ">&</h1>
+        <h1 class="display-3  elegant-text mt-0 font">LUXURY</h1>
 
         <!-- Button -->
         <a href="{{ route('home.categories') }}" 
@@ -561,7 +567,7 @@
   </div>
 
   <!-- Banner Section -->
-  <section class="banner midil">
+  <section class="banner midil" style=" height: 550px;">
     <img src="{{ asset('images/8239682a3ee23f2fae74500e9b2297e02b9f949f.jpg') }}" alt="Luxury Perfumes" loading="lazy">
     <div class="banner-content">
       <div>
@@ -694,18 +700,25 @@
     </div>
   </section>
 
-  <!-- Second Last Section -->
-    <section class="second-last">
-      <div class="container-fluid position-relative mt-4">
-        <img src="{{ asset('images/289cee8366eb80812bac7a931b7b0ba3c7a367f4.jpg') }}" alt="Shop Banner"
-          class="img-fluid w-100 second-last-img" loading="lazy">
-        <div class="second-last-content">
-          <h1 class="font">CUSTOMIZED <br>GIFT</h1>
-          <p>GET A CUSTOMIZED PACKAGE FOR A PERFECT GIFT</p>
-          <a href="{{ route('home.categories')}}"><button>SHOP NOW</button></a>
-        </div>
-      </div>
-    </section>
+
+
+<!-- Second Last Section -->
+<section class="second-last mt-4">
+  <img src="{{ asset('images/289cee8366eb80812bac7a931b7b0ba3c7a367f4.jpg') }}" 
+       alt="Shop Banner"
+       class="second-last-img" 
+       loading="lazy">
+
+  <div class="second-last-content">
+    <h1 class="font">CUSTOMIZED <br>GIFT</h1>
+    <p>GET A CUSTOMIZED PACKAGE FOR A PERFECT GIFT</p>
+    <a href="{{ route('home.categories') }}">
+      <button>SHOP NOW</button>
+    </a>
+  </div>
+</section>
+
+
 
     <!-- Last Section -->
     <section class="last-section">
