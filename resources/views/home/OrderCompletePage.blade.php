@@ -6,7 +6,6 @@
     :root {
       --background-color: #fcece3;
       --text-color-dark: #222;
-      --logo-color: #aa864e;
       --button-bg: #000000;
       --button-text: #ffffff;
     }
@@ -18,22 +17,17 @@
     }
 
     .container {
-      width: 90%;
-      max-width: 500px;
-      padding: 80px 20px; /* space from navbar */
-      margin: 0 auto; /* center horizontally */
+      margin: 0 auto;
       text-align: center;
       min-height: 70vh;
     }
 
-    /* --- Logo --- */
     .brand-logo img {
       width: 300px;
       max-width: 100%;
       margin-bottom: 20px;
     }
 
-    /* --- Heading and Text --- */
     .order-complete-heading {
       font-size: 3.2rem;
       font-weight: 400;
@@ -47,7 +41,6 @@
       font-weight: 600;
     }
 
-    /* --- Buttons --- */
     .button-group {
       display: flex;
       justify-content: center;
@@ -63,25 +56,29 @@
       font-weight: 600;
       padding: 12px 25px;
       border-radius: 30px;
-      transition: background-color 0.3s, opacity 0.3s;
-      letter-spacing: 0.1em;
       min-width: 150px;
       text-align: center;
-    }
-
-    .shop-more,
-    .view-order {
+      border: 1px solid var(--button-bg);
       background-color: var(--button-bg);
       color: var(--button-text);
-      border: 1px solid var(--button-bg);
+      transition: none !important;
     }
 
-    /* --- Footer spacing --- */
+    /* 🚫 Disable hover effect completely */
+    .btn:hover,
+    .btn:focus,
+    .btn:active {
+      background-color: var(--button-bg) !important;
+      color: var(--button-text) !important;
+      border-color: var(--button-bg) !important;
+      opacity: 1 !important;
+      box-shadow: none !important;
+    }
+
     footer {
       margin-top: 40px;
     }
 
-    /* --- Responsive --- */
     @media (max-width: 576px) {
       .brand-logo img {
         width: 200px;
@@ -123,8 +120,8 @@
     </main>
 
     <div class="button-group">
-      <a href="{{ route('shop') }}" class="btn shop-more">SHOP MORE</a>
-      <a href="{{ route('orders') }}" class="btn view-order">VIEW ORDER</a>
+      <a href="#" class="btn shop-more">SHOP MORE</a>
+      <a href="#" class="btn view-order">VIEW ORDER</a>
     </div>
   </div>
 
