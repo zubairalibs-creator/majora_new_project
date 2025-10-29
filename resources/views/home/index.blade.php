@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -48,7 +49,8 @@
   .brand-navbar {
     background-color: #000;
     height: auto; /* let height adjust automatically */
-    padding: 10px 0;
+  
+   
   }
 
   .brand-navbar ul {
@@ -79,7 +81,7 @@
     height: 130vh;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(135deg, #B1402A, #161616);
+    background: linear-gradient(  #B1402A, #B1402A, #161616, #161616,  #161616, #161616,  #B1402A);
     overflow: hidden;
     position: relative;
   }
@@ -227,60 +229,220 @@
     }
   }
 
-@media (max-width: 576px) {
+  @media (min-width: 665px) and (max-width: 990px) {
   .hero-section {
-    height: auto; /* auto lets it adapt naturally to content */
-    overflow: hidden; /* prevents layout breaks from large images */
+      height: auto;
+      padding: 60px 0 40px;
+    }
+
+   .hero-img {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    object-fit: cover;
+    margin-top: 0px;
+    transform: scaleX(-1);
+    border-top-left-radius: 60%;
+   
+  }
+
+    /* Text moves to top */
+    .hero-content {
+     
+      align-items: center;
+      text-align: center;
+      padding-left: 0;
+      margin-bottom: 2rem;
+    }
+
+    .header-star {
+      position: static;
+      margin: 10px auto;
+      display: block;
+    }
+
+    /* Button, dots & arrow centered under image */
+    .indicators-wrapper {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.5rem;
+      gap: 1rem;
+      width: auto;
+    }
+
+    .hero-btn {
+      margin: 1.5rem auto 0;
+      display: inline-block;
+    }
+
+    .indicator {
+      width: 12px;
+      height: 12px;
+    }
+}
+
+@media (min-width: 580px) and (max-width: 650px) {
+  .hero-section {
+    height: auto;
+    overflow: hidden;
+    margin-top: -60px;
+    padding-bottom: 0px;
   }
 
   .hero-img {
     position: relative;
     z-index: 2;
-    height: 85vh; /* ✅ slightly smaller for better mobile balance */
+    height: 85vh;
     object-fit: cover;
-    margin-top: -40% !important; /* your chosen value — okay */
+    margin-top: -5% !important;
     transform: scaleX(-1);
     border-top-left-radius: 60%;
-    right: -40px;
+    right: 10px;
   }
 
-  /* Move text to top */
   .hero-content {
-    order: -1; /* text above image */
+    order: -1;
+    align-items: center;
+    text-align: center;
+    padding-left: 0;
+   
+  }
+
+  /* ✅ Button below text */
+  .hero-btn {
+    position: absolute;
+    top: 250%; /* Move button below text */
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* ✅ Indicators section */
+  .indicators-wrapper {
+    width: 100%;
+   
+    display: flex;
+    align-items: center;
+    justify-content: center;  /* ✅ Dots centered */
+    position: absolute;
+    top: 290%;                /* ✅ Below button */
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  /* ✅ Dots container (center) */
+  .indicators-wrapper .d-flex {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  /* ✅ Dots design */
+  .indicator {
+    width: 12px;
+    height: 12px;
+   
+    background: #fff;
+    opacity: 0.5;
+  }
+
+  .indicator.active {
+    opacity: 1;
+  }
+
+  /* ✅ Arrow stays on right side */
+  .indicators-wrapper i {
+    margin-left: auto;
+    color: white;
+    font-size: 1.8rem;
+    margin-top: -25px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    height: auto;
+    overflow: hidden;
+    margin-top: -60px;
+    padding-bottom: 0px;
+  }
+
+  .hero-img {
+    position: relative;
+    z-index: 2;
+    height: 85vh;
+    object-fit: cover;
+    margin-top: -5% !important;
+    transform: scaleX(-1);
+    border-top-left-radius: 60%;
+    right: 10px;
+  }
+
+  .hero-content {
+    order: -1;
     align-items: center;
     text-align: center;
     padding-left: 0;
     margin-bottom: 1.5rem;
-  }
-
-  .header-star {
-    position: static;
-    margin: 10px auto;
-    display: block;
-  }
-
-  /* Center indicators + button */
-  .indicators-wrapper {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1.5rem;
-    gap: 1rem;
-    width: auto;
-  }
-
-  .hero-btn {
-   /* ✅ less extreme spacing for balance */
-    display: inline-block;
     position: relative;
-    
+     font-size: 20px !important;
   }
 
+  /* ✅ Button below text */
+  .hero-btn {
+    position: absolute;
+    top: 250%; /* Move button below text */
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* ✅ Indicators section */
+  .indicators-wrapper {
+    width: 100%;
+   
+    display: flex;
+    align-items: center;
+    justify-content: center;  /* ✅ Dots centered */
+    position: absolute;
+    top: 290%;                /* ✅ Below button */
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  /* ✅ Dots container (center) */
+  .indicators-wrapper .d-flex {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  /* ✅ Dots design */
   .indicator {
     width: 12px;
     height: 12px;
+   
+    background: #fff;
+    opacity: 0.5;
+  }
+
+  .indicator.active {
+    opacity: 1;
+  }
+
+  /* ✅ Arrow stays on right side */
+  .indicators-wrapper i {
+    margin-left: auto;
+    color: white;
+    font-size: 1.8rem;
+    margin-top: -25px;
   }
 }
+
+
 
 
 </style>
@@ -303,9 +465,14 @@
       <!-- Right Column: Text + Button + Indicators -->
       <div class="col-lg-7 hero-content">
         <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
-          <h1 class="display-3 fw-bold mb-0 font">ELEGANT</h1>
-          <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star ms-2">
-        </div>
+  <h1 class="display-3 fw-bold mb-0 font">ELEGANT</h1>
+  
+  <!-- Circular background div -->
+  <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
+    <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star">
+  </div>
+</div>
+
         <h1 class="display-3 fw-bold elegant-text mt-0 font ">&</h1>
         <h1 class="display-3 fw-bold elegant-text mt-0 font">LUXURY</h1>
 
