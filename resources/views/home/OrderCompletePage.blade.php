@@ -1,10 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-@include('master.header')
+  @include('master.header')
   <style>
-    /* Base Styles and Colors */
     :root {
       --background-color: #fcece3;
       --text-color-dark: #222;
@@ -15,31 +13,27 @@
 
     body {
       margin: 0;
-      font-family: 'Cormorant Garamond', serif;
       background-color: var(--background-color);
       color: var(--text-color-dark);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      text-align: center;
     }
 
     .container {
       width: 90%;
       max-width: 500px;
-      padding: 40px 20px;
+      padding: 80px 20px; /* space from navbar */
+      margin: 0 auto; /* center horizontally */
+      text-align: center;
+      min-height: 70vh;
     }
 
-    /* --- Logo Styling --- */
+    /* --- Logo --- */
     .brand-logo img {
       width: 300px;
-      height: auto;
       max-width: 100%;
       margin-bottom: 20px;
     }
 
-    /* --- Message Styling --- */
+    /* --- Heading and Text --- */
     .order-complete-heading {
       font-size: 3.2rem;
       font-weight: 400;
@@ -53,13 +47,13 @@
       font-weight: 600;
     }
 
-    /* --- Button Styling --- */
+    /* --- Buttons --- */
     .button-group {
       display: flex;
       justify-content: center;
       gap: 15px;
       margin-top: 50px;
-      flex-wrap: wrap; /* allow wrapping on small screens */
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -75,7 +69,6 @@
       text-align: center;
     }
 
-    /* Black Buttons */
     .shop-more,
     .view-order {
       background-color: var(--button-bg);
@@ -83,7 +76,12 @@
       border: 1px solid var(--button-bg);
     }
 
-    /* --- Responsive Design --- */
+    /* --- Footer spacing --- */
+    footer {
+      margin-top: 40px;
+    }
+
+    /* --- Responsive --- */
     @media (max-width: 576px) {
       .brand-logo img {
         width: 200px;
@@ -110,12 +108,13 @@
     }
   </style>
 </head>
+
 <body>
-    @include('master.navbar')
+  @include('master.navbar')
 
   <div class="container">
     <header class="brand-logo">
-      <img src="images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png" alt="Majora Logo">
+      <img src="{{ asset('images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png') }}" alt="Majora Logo">
     </header>
 
     <main class="message-section">
@@ -124,12 +123,11 @@
     </main>
 
     <div class="button-group">
-      <a href="#" class="btn shop-more">SHOP MORE</a>
-      <a href="#" class="btn view-order">VIEW ORDER</a>
+      <a href="{{ route('shop') }}" class="btn shop-more">SHOP MORE</a>
+      <a href="{{ route('orders') }}" class="btn view-order">VIEW ORDER</a>
     </div>
   </div>
 
-   @include('master.footer')
-
+  @include('master.footer')
 </body>
 </html>
