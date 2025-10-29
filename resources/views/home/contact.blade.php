@@ -47,8 +47,8 @@
             margin-bottom: 30px;
         }
 
-        form {
-            border: 1px solid black;
+        .cat{
+            border: 1px solid black !important;
             padding: 30px;
             border-radius: 15px;
             text-align: left;
@@ -131,7 +131,7 @@
             <h1>CONTACT Us</h1>
             <p>Any question or remark? Just write a message!</p>
 
-            <form>
+            <form class="cat">
                 <div class="field-row">
                     <div class="form-group">
                         <label for="first-name">First Name</label>
