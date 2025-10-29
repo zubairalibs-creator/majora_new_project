@@ -1,5 +1,4 @@
-
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 @include('master.header')
@@ -46,7 +45,7 @@
                             </form>
 
                             <!-- Quantity -->
-                            <form action="{{ route('cart.update', $key) }}" method="POST" class="d-flex align-items-center">
+                            <form action="{{ route('cart.update', $key) }}" method="POST" class="d-flex align-items-center bg-light border rounded-pill">
                                 @csrf
                                 @method('PUT')
                                 <button type="submit" name="quantity" value="{{ max($item['quantity']-1,1) }}" class="btn btn-sm">-</button>
@@ -71,6 +70,35 @@
                     <div class="d-flex justify-content-between mb-2"><span>Delivery Fee</span><span>${{ $deliveryFee }}</span></div>
                     <hr>
                     <div class="d-flex justify-content-between mb-3 fs-5"><span>Total</span><span>${{ $total }}</span></div>
+                    <hr>
+                    <form action="{{ url('cart/apply-coupon') }}" method="POST" class="d-flex align-items-center mb-3">
+                      @csrf
+                      <div class="position-relative flex-grow-1 me-2">
+                          <input type="text" name="coupon_code"
+                                class="form-control bg-light rounded-pill ps-5 py-2"
+                                placeholder="Add promo code"
+                                style="width: 100%; height: 45px;">
+                          <i class="bi bi-tag-fill position-absolute"
+                            style="left: 16px; top: 50%; transform: translateY(-50%); color: #6c757d;"></i>
+                      </div>
+                      <button type="submit" class="apply-btn btn btn-dark rounded-pill px-4 py-2"
+                              style="width: 20%; height: 45px; white-space: nowrap;">
+                          Apply
+                      </button>
+                    </form>
+
+                    @if(Session::has('coupon'))
+                        <p class="text-success mb-2">
+                            Coupon Applied: <b>{{ Session::get('coupon')['code'] }}</b>
+                            ({{ Session::get('coupon')['discount'] }}% OFF)
+                        </p>
+                    @endif
+                    @if(session('error'))
+                        <div class="alert alert-danger alert-dismissible fade show mb-3 rounded-pill px-4 py-2 shadow-sm" role="alert">
+                            <strong>Error!</strong> {{ session('error') }}
+                            <button type="button" class="btn-close" style="top: -12%;" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    @endif
                     <a href="{{ route('home.checkout') }}" class="btn btn-dark w-100 rounded-pill py-2">Go to Checkout →</a>
                 </div>
             </div>

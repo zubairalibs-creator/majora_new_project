@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Coupon;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Mail\OrderPlacedMail;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -36,33 +36,38 @@ class OrderController extends Controller
             'postal' => 'required|string|max:20',
         ]);
 
-        // ✅ Check if user is logged in
+        // ✅ Ensure user login or auto-register
         if (!Auth::check()) {
-            // Check if user with this email already exists
             $existingUser = User::where('email', $request->email)->first();
 
             if ($existingUser) {
-                // Log that user in
                 Auth::login($existingUser);
             } else {
-                // Create a new user automatically
-                $password = Str::random(10); // random password
+                $password = Str::random(10);
                 $newUser = User::create([
                     'name' => $request->first_name . ' ' . $request->last_name,
                     'email' => $request->email,
                     'password' => Hash::make($password),
                 ]);
-
                 Auth::login($newUser);
-
                 session()->regenerate();
             }
         }
 
-        // Now user is guaranteed to be logged in
         $user = Auth::user();
 
-        // Create order
+        // ✅ Coupon handling
+        $coupon = Session::get('coupon');
+        $subtotal = collect($cart)->sum(fn($item) => $item['price'] * $item['quantity']);
+        $discount = 0;
+
+        if ($coupon) {
+            $discount = round($subtotal * ($coupon['discount'] / 100), 2);
+        }
+
+        $total = $subtotal - $discount;
+
+        // ✅ Create Order
         $order = new Order();
         $order->user_id = $user->id;
         $order->first_name = $request->first_name;
@@ -78,10 +83,13 @@ class OrderController extends Controller
         $order->status = 'Pending';
         $order->tracking_status = 'Order Placed';
         $order->order_number = 'ORD-' . strtoupper(Str::random(8));
-        $order->total_amount = collect($cart)->sum(fn($item) => $item['price'] * $item['quantity']);
+        $order->subtotal = $subtotal;
+        $order->discount = $discount;
+        $order->total_amount = $total;
+        $order->coupon_code = $coupon['code'] ?? null;
         $order->save();
 
-        // Save order items
+        // ✅ Save order items
         foreach ($cart as $item) {
             OrderItem::create([
                 'order_id' => $order->id,
@@ -94,17 +102,23 @@ class OrderController extends Controller
             ]);
         }
 
-        // Clear cart after order
-        Session::forget('cart');
+        // ✅ Mark coupon as used (if exists)
+        if ($coupon) {
+            $usedCoupons = Session::get('used_coupons', []);
+            $usedCoupons[] = $coupon['code'];
+            Session::put('used_coupons', $usedCoupons);
+        }
 
-        // Send confirmation email
+        // ✅ Clear cart and coupon
+        Session::forget(['cart', 'coupon']);
+
+        // ✅ Send order confirmation email
         try {
             Mail::to($order->email)->queue(new OrderPlacedMail($order, $cart));
         } catch (\Exception $e) {
             \Log::error('Mail send failed: ' . $e->getMessage());
         }
 
-        return redirect()->route('home.index')->with('success', '✅ Order placed successfully! Check your email.');
+        return redirect()->route('order.success');
     }
-
 }

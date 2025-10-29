@@ -38,10 +38,13 @@ Route::get('/cart', [CartController::class, 'index'])->name('home.cart');
 Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
 Route::delete('/cart/remove/{key}', [CartController::class, 'remove'])->name('cart.remove');
 Route::put('/cart/update/{key}', [CartController::class, 'update'])->name('cart.update');
+Route::post('/cart/apply-coupon', [CartController::class, 'applyCoupon'])->name('cart.applyCoupon');
 
 // Checkout page
 Route::get('/checkout', [HomeController::class, 'checkout'])->name('home.checkout');
-
+Route::get('/order-success', function () {
+    return view('home.OrderCompletePage');
+})->name('order.success');
 // 🧑‍💻 Dashboard
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
