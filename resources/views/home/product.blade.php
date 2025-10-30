@@ -138,7 +138,7 @@
 
         @if($product->variants->count() > 0)
           <div class="mb-4 mt-4">
-            <h5>Select Color</h5>
+            <h5 class="fount">Select Color</h5>
             <div class="d-flex flex-wrap gap-2 mt-2">
               @foreach($product->variants->unique('color') as $variant)
                 <div class="color-circle" 
@@ -189,17 +189,17 @@
   <div class="container d-flex justify-content-between">
     <!-- Tabs -->
     <div class="tab-item text-center " data-tab="details">
-      <h5 class="fw-bold mb-1">Product Details</h5>
+      <h5 class="fw-bold mb-1 fount">Product Details</h5>
       <div class="tab-line-div mt-3"></div>
     </div>
 
     <div class="tab-item text-center" data-tab="reviews">
-      <h5 class="fw-bold mb-1">Rating & Reviews</h5>
+      <h5 class="fw-bold mb-1 fount">Rating & Reviews</h5>
       <div class="tab-line-div mt-3"></div>
     </div>
 
     <div class="tab-item text-center" data-tab="faqs">
-      <h5 class="fw-bold mb-1">FAQs</h5>
+      <h5 class="fw-bold mb-1 fount">FAQs</h5>
       <div class="tab-line-div mt-3"></div>
     </div>
   </div>
@@ -210,7 +210,7 @@
 
       <!-- Left: Reviews Title -->
       <div class="col-12 col-md-4 text-center text-md-start mb-3 mb-md-0">
-        <h5 id="sectionTitle" class="mb-0 fw-bold">
+        <h5 id="sectionTitle" class="mb-0 fw-bold fount">
           All Reviews <span id="sectionCount" class="text-muted fw-normal">(451)</span>
         </h5>
       </div>
@@ -498,7 +498,7 @@
 
       <!-- Left Column -->
       <div class="col-12 col-md-6 mb-3 mb-md-0">
-        <h4 class="fw-bold text-uppercase text-md-start text-center" style="color: gold;">
+        <h4 class=" fount fw-bold text-uppercase text-md-start text-center" style="color: gold;">
           STAY UPTO DATE ABOUT <br> LATEST OFFERS
         </h4>
       </div>

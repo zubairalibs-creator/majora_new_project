@@ -23,7 +23,7 @@
             </ul>
             <!-- Cart Items -->
             <div class="col-12 col-md-7">
-                <h3 class="mb-3">Your Cart</h3>
+                <h3 class=" fount mb-3">Your Cart</h3>
                 <div class=" p-2" style="border-radius: 20px; border: solid 1px black;">
                     @forelse($cart as $key => $item)
                     <div class="cart-item d-flex p-3 mb-0 position-relative">
@@ -64,7 +64,7 @@
             <!-- Order Summary -->
             <div class="col-12 col-md-5">
                 <div class="order-summary p-4 rounded-4 shadow-sm" style="border:1px solid #000;">
-                    <h4 class="mb-4">Order Summary</h4>
+                    <h4 class=" fount mb-4">Order Summary</h4>
                     <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span>${{ $subtotal }}</span></div>
                     <div class="d-flex justify-content-between mb-2"><span>Discount (-20%)</span><span class="text-danger">-${{ $discount }}</span></div>
                     <div class="d-flex justify-content-between mb-2"><span>Delivery Fee</span><span>${{ $deliveryFee }}</span></div>
@@ -118,7 +118,7 @@
 
           <!-- Left Column -->
           <div class="col-12 col-md-6 mb-3 mb-md-0">
-            <h4 class="fw-bold text-uppercase text-md-start text-center" style="color: gold;">
+            <h4 class=" fount fw-bold text-uppercase text-md-start text-center" style="color: gold;">
               STAY UPTO DATE ABOUT <br> LATEST OFFERS
             </h4>
           </div>

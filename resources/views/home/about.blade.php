@@ -90,12 +90,12 @@
   <!-- About Us Section -->
  <section class="men-section mt-0" style="margin-bottom:-160px;">
   <div class="container">
-      <h2 class="mb-5 text-center" style="font-family: 'Georgia', serif;">ABOUT US</h2>
+      <h2 class="mb-5 text-center fount">ABOUT US</h2>
 
       <div class="row align-items-center">
           <!-- Left Column -->
           <div class="col-7 col-md-7 text-start mb-4 mb-lg-0">
-              <h3 class="fw-bold mb-3">Who We Are</h3>
+              <h3 class="fw-bold mb-3 fount">Who We Are</h3>
               <p style="font-size: 16px; line-height: 1.8;">
                   Welcome to our platform! We are passionate about delivering quality, reliability, and a seamless shopping experience. 
                   Our mission is to bring you the best products at competitive prices while maintaining the highest level of customer satisfaction.
@@ -109,7 +109,7 @@
                             <i class="bi bi-rocket-takeoff fs-2"></i>
                         </div>
                         <div>
-                            <h6 class="fw-bold mb-1">High Quality</h6>
+                            <h6 class="fw-bold mb-1 fount">High Quality</h6>
                             <p class="mb-0 small text-muted">
                                 We ensure premium quality in every product we offer.
                             </p>
@@ -122,7 +122,7 @@
                             <i class="bi bi-lightbulb fs-1"></i>
                         </div>
                         <div>
-                            <h6 class="fw-bold mb-1">24/7 Support</h6>
+                            <h6 class="fw-bold mb-1 fount">24/7 Support</h6>
                             <p class="mb-0 small text-muted">
                                 Our support team is always here to assist you.
                             </p>
@@ -151,7 +151,7 @@
       <!-- Highlight Box -->
 <div class="highlight-box py-2 py-md-4">
     <p class="text-dark mb-1">Lorem Ipsum is simply dummy</p>
-    <h5 class="text-dark mb-1">Looking for help?</h5>
+    <h5 class="text-dark mb-1 fount">Looking for help?</h5>
     <p class="text-dark mb-0">
         Lorem Ipsum is simply dummy text of the printing and typesetting industry.
     </p>

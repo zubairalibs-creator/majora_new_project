@@ -11,8 +11,64 @@
 
 
 
+<!-- ✅ Include Slick Slider (CDN) -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"
+/>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 </head>
+
 <style>
+.brand-navbar {
+  background-color: #000;
+  height: 60px;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.brand-navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.brand-navbar li {
+  padding: 10px;
+}
+
+.brand-navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.2rem;
+  text-align: center;
+  display: block;
+  transition: color 0.3s ease;
+}
+
+
+
+/* ✅ Mobile Responsive */
+@media (max-width: 768px) {
+  .brand-navbar {
+    height: auto;
+  }
+
+  .brand-navbar a {
+    font-size: 20px;
+  }
+}
+
+
+
+
+
 
   .fount{
     font-family: 'Cormorant SC', serif;
@@ -20,8 +76,8 @@
     .font{
       font-family: 'Cinzel Decorative', serif;
     }
-.brand-navbar {
-  background-color: #000; /* Black background */
+/* .brand-navbar {
+  background-color: #000;
   height: 60px;
 }
 
@@ -29,9 +85,9 @@
   list-style: none;
   margin: 0;
   display: flex;
-  flex-wrap: wrap; /* allow wrapping */
-  justify-content: space-between; /* space between items */
-  gap: 10px; /* optional, adds extra spacing */
+  flex-wrap: wrap; 
+  justify-content: space-between; 
+  gap: 10px; 
 }
 
 .brand-navbar li {
@@ -51,17 +107,17 @@
   text-align: center;
 }
 
-/* ✅ Mobile: exactly 3 items per row */
+
 @media (max-width: 768px) {
   .brand-navbar {
     background-color: #000;
-    height: auto; /* let height adjust automatically */
+    height: auto;
   
    
   }
 
   .brand-navbar ul {
-    justify-content: flex-start; /* wrap naturally */
+    justify-content: flex-start; 
     width: 100%;
     padding: 0 10px;
   }
@@ -69,7 +125,7 @@
   .brand-navbar li {
    
    
-    padding: 5px; /* reduce padding */
+    padding: 5px; 
     text-align: center;
   }
 
@@ -78,7 +134,7 @@
     width: 100%;
     font-size: 20px;
   }
-}
+} */
 </style>
 
 <body>
@@ -108,12 +164,12 @@
     position: relative;
     z-index: 2;
     height: 100vh;
-    width: 60%;
+    width: 80%;
     object-fit: cover;
-    margin-top: 60px;
+    margin-top: 57px;
     transform: scaleX(-1);
-    border-top-left-radius: 70%;
-     left: -22%;
+    border-top-left-radius: 60%;
+     left: -15%;
    
   }
 
@@ -130,9 +186,14 @@
     position: relative;
     z-index: 3;
    
-    left: -17%;
+    left: -10%;
     font-weight: 400;
-  }S
+  }
+  .hero-content h1{
+    font-size:120px !important;
+     line-height: 1; /* increases line spacing */
+
+  }
 
   /* Elegant text */
   .elegant-text {
@@ -143,7 +204,7 @@
   .header-star {
     width: 60px;
     position: relative;
-    top: -40px;
+    top: -45px;
     z-index: 4;
   }
 
@@ -404,10 +465,15 @@
   padding-left: 0;
   margin-bottom: 1.5rem;
   position: relative;
-  font-size: 20px !important;
+  font-size: 10px !important;
   left: 1%;
   display: block; /* ensure it's not flex or grid */
 }
+  .hero-content h1{
+    font-size:80px !important;
+     line-height: 1; /* increases line spacing */
+
+  }
 
   /* ✅ Button below text */
   .hero-btn {
@@ -484,7 +550,7 @@
       <!-- Right Column: Text + Button + Indicators -->
       <div class="col-lg-7 hero-content">
         <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
-          <h1 class="display-3  mb-0 font" style="font-size:90px !important;">ELEGANT</h1>
+          <h1 class="display-3  mb-0 font">ELEGANT</h1>
           
           <!-- Circular background div -->
           <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
@@ -492,8 +558,8 @@
           </div>
         </div>
 
-        <h1 class="display-3  elegant-text mt-0 font"  style="font-size:90px !important;">&</h1>
-        <h1 class="display-3  elegant-text mt-0 font"  style="font-size:90px !important;">LUXURY</h1>
+        <h1 class="display-3  elegant-text mt-0 font">&</h1>
+        <h1 class="display-3  elegant-text mt-0 font">LUXURY</h1>
 
         <!-- Button -->
         <a href="{{ route('home.categories') }}" 
@@ -524,10 +590,10 @@
 
 
 
-
+<!-- ✅ Navbar with Slick Slider -->
 <nav class="brand-navbar">
-  <ul>
-  <li><a href="" class="brand-gucci" style=" font-weight: 400 !important;">GUCCI</a></li>
+  <ul class="brand-slider">
+    <li><a href="" class="brand-gucci" style="font-weight: 400 !important;">GUCCI</a></li>
     <li><a href="" class="brand-louis">LOUIS VUITTON</a></li>
     <li><a href="" class="brand-chenal">CHENAL</a></li>
     <li><a href="" class="brand-prada fs-4">PRADA</a></li>
@@ -535,6 +601,9 @@
     <li><a href="" class="brand-zara fs-2">ZARA</a></li>
   </ul>
 </nav>
+
+
+
 
 
 
@@ -556,7 +625,7 @@
   <div class="collections container-fluid">
     <div class="d-flex align-items-center justify-content-center">
      
-      <h2 class="text-center font">Collections</h2>
+      <h2 class="text-center fount">Collections</h2>
     
     </div>
     <div class="collection-carousel position-relative">
@@ -597,7 +666,7 @@
     <div class="collections container-fluid">
       <div class="d-flex align-items-center justify-content-center p-3">
         {{-- <i class="bi bi-chevron-left"></i> --}}
-        <h2 class="m-0 text-center">NEW ARRIVALS</h2>
+        <h2 class="m-0 text-center fount">NEW ARRIVALS</h2>
         {{-- <i class="bi bi-chevron-right"></i> --}}
       </div>
       <div class="collection-carousel position-relative">
@@ -628,7 +697,7 @@
   <!-- Customer Reviews -->
   <section class="customer-reviews">
     <div class="container">
-      <h2>Customer Reviews</h2>
+      <h2 class="fount">Customer Reviews</h2>
       <div class="row">
         @forelse($customerReviews as $review)
           @php
@@ -672,17 +741,17 @@
       <div class="row text-center align-items-center">
         <div class="col-12 col-md-4 mb-2">
           <i class="bi bi-arrow-counterclockwise icon" aria-label="Return"></i>
-          <h2 class="small-heading">RETURN & EXCHANGE</h2>
+          <h2 class="small-heading fount">RETURN & EXCHANGE</h2>
           <p class="small-text">Committed to return the money in 30 days</p>
         </div>
         <div class="col-12 col-md-4 mb-2">
           <i class="bi bi-gift icon" aria-label="Gift Cards"></i>
-          <h2 class="small-heading">RECEIVE GIFT CARDS</h2>
+          <h2 class="small-heading fount">RECEIVE GIFT CARDS</h2>
           <p class="small-text">Receive gifts on all orders over $50</p>
         </div>
         <div class="col-12 col-md-4 mb-2">
           <i class="bi bi-headset icon" aria-label="Support"></i>
-          <h2 class="small-heading">ONLINE SUPPORT</h2>
+          <h2 class="small-heading fount">ONLINE SUPPORT</h2>
           <p class="small-text">24/7 online support is always ready</p>
         </div>
       </div>
@@ -699,7 +768,7 @@
             loading="lazy">
         </div>
         <div class="col-md-6 col-12 testimonial-content">
-          <h2 class="mb-5">Customer Experiences</h2>
+          <h2 class="mb-5 fount">Customer Experiences</h2>
           <div style="width: 60%;">
             <p id="testimonial-text">"Loading testimonials..."</p>
           </div>
@@ -738,7 +807,7 @@
       <section class="new-arrival">
         <div class="collections container-fluid">
           <div class="section-header text-center p-3">
-            <h3 class="m-0">FEATURED FASHION DRESS</h3>
+            <h3 class="m-0 fount">FEATURED FASHION DRESS</h3>
           </div>
           <div class="collection-carousel position-relative">
             <i class="bi bi-chevron-left carousel-icon left"></i>
@@ -774,7 +843,7 @@
 
           <!-- Left Column -->
           <div class="col-12 col-md-6 mb-3 mb-md-0">
-            <h4 class="fw-bold text-uppercase text-md-start text-center" style="color: gold;">
+            <h4 class=" fount fw-bold text-uppercase text-md-start text-center" style="color: gold;">
               STAY UPTO DATE ABOUT <br> LATEST OFFERS
             </h4>
           </div>
@@ -899,6 +968,33 @@
         // Initialize first testimonial
         updateTestimonial(0);
       });
+
+        $(document).ready(function () {
+    $(".brand-slider").slick({
+      slidesToShow: 4,          // Desktop: 4 brands at a time
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 1500,      // Slide speed
+      arrows: false,            // No next/prev arrows
+      dots: false,              // No dots below
+      infinite: true,
+      pauseOnHover: false,
+      responsive: [
+        {
+          breakpoint: 992, // Tablet
+          settings: { slidesToShow: 3 },
+        },
+        {
+          breakpoint: 768, // Mobile
+          settings: { slidesToShow: 2 },
+        },
+        {
+          breakpoint: 480, // Small mobile
+          settings: { slidesToShow: 1 },
+        },
+      ],
+    });
+  });
     </script>
 </body>
 

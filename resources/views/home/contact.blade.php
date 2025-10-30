@@ -13,6 +13,10 @@
             flex-direction: column;
         }
 
+    .fount{
+    font-family: 'Cormorant SC', serif;
+  }
+
         .men-section {
             background-color: #ffe6f0;
             flex: 1;
@@ -128,7 +132,7 @@
 
     <section class="men-section">
         <div class="contact-container">
-            <h1>CONTACT Us</h1>
+            <h1 class="fount">CONTACT Us</h1>
             <p>Any question or remark? Just write a message!</p>
 
             <!-- FORM -->

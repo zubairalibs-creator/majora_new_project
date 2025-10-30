@@ -15,6 +15,9 @@
       /* 👇 Navbar ke neeche hero dikhane ke liye thoda space */
       /* adjust based on your navbar height */
     }
+      .fount{
+    font-family: 'Cormorant SC', serif;
+  }
     .font{
       font-family: 'Cinzel Decorative', serif;
     }
@@ -235,22 +238,20 @@
     .banner.midil .banner-content {
       position: absolute;
       top: 50%;
-      left: 10%;
+      left: 5%;
       transform: translateY(-50%);
-
-
-      padding: 20px;
+      padding: 10px;
       border-radius: 10px;
     }
 
     .banner.midil .banner-content h1 {
-      font-size: 5rem;
+      font-size: 100px;
       margin-bottom: 15px;
       color: black;
     }
 
     .banner.midil .banner-content p {
-      font-size: 1.2rem;
+      font-size: 22px;
       margin-bottom: 20px;
       color: black;
     }
@@ -263,8 +264,13 @@
       border: none;
       border-radius: 30px;
       cursor: pointer;
-      transition: background-color 0.3s;
+      
+       position: relative;
+       left: 10%;
+     
     }
+
+ 
 
     .banner.midil .banner-content button:hover {
       background-color: #333;
@@ -519,7 +525,7 @@
   .second-last-content {
     position: absolute;
     top: 50%;
-    left: 10%;
+    left: 5%;
     transform: translateY(-50%);
     color: #FFFC5C;
     padding: 20px;
@@ -527,7 +533,7 @@
   }
 
   .second-last-content h1 {
-    font-size: 4.5rem;
+    font-size: 90px;
     margin-bottom: 15px;
     font-weight: 400;
   }
@@ -547,6 +553,8 @@
     cursor: pointer;
     font-weight: 600;
     transition: all 0.3s ease;
+     position: relative;
+      left: 10%;
   }
 
  

@@ -38,7 +38,7 @@
           <div class="filter-column border bg-white p-3" style="border-radius: 20px; background-color: #ffe6f0 !important;">
             <!-- Header: Title + Filter Button -->
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="mb-0">Filters</h5>
+              <h5 class="mb-0 fount">Filters</h5>
 
               <!-- Filter Button -->
               <button class="btn d-flex align-items-center justify-content-center p-0"
@@ -53,7 +53,7 @@
             <!-- Filter List -->
             @if(isset($allCategories))
             <div class="mb-3">
-              <h6>Category</h6>
+              <h6 class="fount">Category</h6>
               <ul class="list-unstyled mb-0">
                 @foreach($allCategories as $cat)
                   <li class="d-flex justify-content-between align-items-center py-2">
@@ -189,7 +189,7 @@
             @if(isset($dressStyles) && count($dressStyles))
             <div class="mb-3">
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <h6 class="mb-0">Dress Style</h6>
+                <h6 class="mb-0 fount">Dress Style</h6>
                 <i class="bi bi-chevron-up"></i>
               </div>
 
@@ -235,7 +235,7 @@
             
             <!-- Header -->
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="mb-0">Filters</h5>
+              <h5 class="mb-0 fount">Filters</h5>
               <button class="btn d-flex align-items-center justify-content-center p-0"
                 style="width:40px; height:40px; border-radius:50%; border:none; background-color:#ffe6f0; color:black;">
                 <i class="bi bi-sliders2-vertical fs-5"></i>
@@ -272,7 +272,7 @@
               <!-- Price -->
               <div class="mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h6 class="mb-0">Price</h6>
+                  <h6 class="mb-0 fount">Price</h6>
                   <i class="bi bi-chevron-up"></i>
                 </div>
 
@@ -297,7 +297,7 @@
               @if(isset($colors) && count($colors))
                 <div class="mb-3">
                   <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="mb-0">Colors</h6>
+                    <h6 class="mb-0 fount">Colors</h6>
                     <i class="bi bi-chevron-up"></i>
                   </div>
 
@@ -335,7 +335,7 @@
               @if(isset($sizes) && count($sizes))
                 <div class="mb-3">
                   <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="mb-0">Size</h6>
+                    <h6 class="mb-0 fount">Size</h6>
                     <i class="bi bi-chevron-up"></i>
                   </div>
 
@@ -369,7 +369,7 @@
               @if(isset($dressStyles) && count($dressStyles))
                 <div class="mb-3">
                   <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="mb-0">Dress Style</h6>
+                    <h6 class="mb-0 fount">Dress Style</h6>
                     <i class="bi bi-chevron-up"></i>
                   </div>
 
@@ -413,7 +413,7 @@
           <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-3 px-3">
             <!-- Left: Category / Title -->
             <div>
-              <h5 class="mb-2 mb-md-0">
+              <h5 class="mb-2 mb-md-0 fount">
                 @if(isset($brand))
                   {{ $brand->name }} Collection
                 @elseif(isset($category))
@@ -571,7 +571,7 @@
 
           <!-- Left Column -->
           <div class="col-12 col-md-6 mb-3 mb-md-0">
-            <h4 class="fw-bold text-uppercase text-md-start text-center" style="color: gold;">
+            <h4 class="fw-bold text-uppercase text-md-start text-center fount" style="color: gold;">
               STAY UPTO DATE ABOUT <br> LATEST OFFERS
             </h4>
           </div>

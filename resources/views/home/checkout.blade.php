@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <style>
-    .font {
-      font-family: 'Cinzel Decorative', serif;
-    }
+      .fount{
+    font-family: 'Cormorant SC', serif;
+  }
 
     /* Checkout input & select styling */
     .checkout-form input,
@@ -57,7 +57,7 @@
 
       <!-- Shipping Form -->
       <div class="col-12">
-        <h3 class="font mb-4 text-start fw-bold">SHIPPING DETAILS</h3>
+        <h3 class="fount mb-4 text-start fw-bold">SHIPPING DETAILS</h3>
         <div class="shadow-sm" style="border-radius: 20px; border: solid 1px black; width: 50%; margin: auto; padding: 30px; background-color: #ffe6f0;">
           <div class="p-2">
 
@@ -77,14 +77,14 @@
 
                 <!-- Contact Info -->
                 <div class="form-section">
-                  <h6 class="mb-3 fw-semibold">CONTACT INFO</h6>
+                  <h6 class=" fount mb-3 fw-semibold">CONTACT INFO</h6>
                   <input type="email" name="email" class="form-control mb-3" placeholder="Email" required>
                   <input type="text" name="phone" class="form-control" placeholder="Phone" required>
                 </div>
 
                 <!-- Shipping Address -->
                 <div class="form-section mt-4">
-                  <h6 class="mb-3 fw-semibold">SHIPPING ADDRESS</h6>
+                  <h6 class=" fount mb-3 fw-semibold">SHIPPING ADDRESS</h6>
                   <div class="row g-3" >
                     <div class="col-md-6">
                       <input type="text" name="first_name" class="form-control" placeholder="First Name" required>
@@ -132,7 +132,7 @@
 
                 <!-- Payment -->
                 <div class="form-section mt-4">
-                  <h6 class="mb-3 fw-semibold">PAYMENT METHOD</h6>
+                  <h6 class=" fount mb-3 fw-semibold">PAYMENT METHOD</h6>
                   <select name="payment_method" class="form-select">
                     <option value="COD" selected>Cash on Delivery</option>
                     <option value="Stripe">Stripe</option>

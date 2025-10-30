@@ -21,7 +21,7 @@
             </div>
           </div>
           <div class="col-12 col-md-2 mb-3">
-            <h5 class="text-warning">ABOUT</h5>
+            <h5 class="text-warning fount">ABOUT</h5>
             <ul class="list-unstyled mt-4">
               <li><a href="#" class="text-white text-decoration-none">About Us</a></li>
               <li><a href="#" class="text-white text-decoration-none">Our Story</a></li>
@@ -29,7 +29,7 @@
             </ul>
           </div>
           <div class="col-12 col-md-2 mb-2">
-            <h5 class="text-warning">SHOP</h5>
+            <h5 class="text-warning fount">SHOP</h5>
             <ul class="list-unstyled mt-4">
               <li><a href="#" class="text-white text-decoration-none">Dresses</a></li>
               <li><a href="#" class="text-white text-decoration-none">Accessories</a></li>
@@ -37,7 +37,7 @@
             </ul>
           </div>
           <div class="col-12 col-md-2 mb-2">
-            <h5 class="text-warning">POLICY</h5>
+            <h5 class="text-warning fount">POLICY</h5>
             <ul class="list-unstyled mt-4">
               <li><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
               <li><a href="#" class="text-white text-decoration-none">Terms of Service</a></li>

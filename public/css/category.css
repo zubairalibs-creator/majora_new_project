@@ -6,6 +6,10 @@
       color: #000;
     }
 
+      .fount{
+    font-family: 'Cormorant SC', serif;
+  }
+
 
     .category-img {
         width: 100%;       /* full width of the card */

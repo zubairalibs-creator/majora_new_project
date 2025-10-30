@@ -9,6 +9,10 @@
       color: #1a1a1a;
     }
 
+    .fount{
+    font-family: 'Cormorant SC', serif;
+  }
+
     .order-container {
       max-width: 1100px;
       margin: 60px auto;
@@ -151,7 +155,7 @@
             <div class="remove-btn"><i class="bi bi-trash3-fill"></i></div>
             <img src="images/f04a017db094f9a20c2328f54a31b153619784f3 - Copy.png" alt="T-Shirt" class="order-img">
             <div class="order-details">
-              <h6>Goofiest Graphic T-shirt</h6>
+              <h6 class="fount">Goofiest Graphic T-shirt</h6>
               <p> <b>Size:</b> Large</p>
               <p> <b>Color:</b> White</p>
               <div class="price-quantity">
@@ -167,7 +171,7 @@
             <div class="remove-btn"><i class="bi bi-trash3-fill"></i></div>
             <img src="images/image.png" alt="Jeans" class="order-img">
             <div class="order-details">
-              <h6>Checkered Shirt</h6>
+              <h6 class="fount">Checkered Shirt</h6>
               <p><b>Size:</b> Medium</p>
               <p><b>Color:</b>  Red</p>
               <div class="price-quantity">
@@ -183,7 +187,7 @@
             <div class="remove-btn"><i class="bi bi-trash3-fill"></i></div>
             <img src="images/769b9d60ff941dde9bc0e54431b8d8fe3182f5e9.png" alt="Jeans" class="order-img">
             <div class="order-details">
-              <h6>Skinny Fit Jeans</h6>
+              <h6 class="fount">Skinny Fit Jeans</h6>
               <p><b>Size:</b> Free</p>
               <p> <b>Color:</b> Blue</p>
               <div class="price-quantity">
@@ -201,7 +205,7 @@
       <!-- Right: Order Summary -->
       <div class="col-md-4" >
         <div class="summary-box" style="border: #000 solid 1px; border-radius: 20px;">
-          <h5>Order Summary</h5>
+          <h5 class="fount">Order Summary</h5>
           <p><span>Subtotal</span> <span>$965</span></p>
           <p class="discount"><span>Discount (13%)</span> <span>-$113</span></p>
           <p><span>Delivery Fee</span> <span>$15</span></p>

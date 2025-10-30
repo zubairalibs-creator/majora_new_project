@@ -6,6 +6,9 @@
 
   @include('master.header')
   <style>
+    .fount{
+    font-family: 'Cormorant SC', serif;
+  }
     /* Input Group Styling */
     .input-group {
       border-radius: 10px;
@@ -96,7 +99,7 @@
   <!-- Feedback Section -->
   <section class="men-section" style="background-color: #ffe6f0; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
     <div class="container text-center">
-      <h2 class="mb-4" style="font-family: 'Georgia', serif; letter-spacing: 1px;">FEEDBACK FORM</h2>
+      <h2 class="mb-4 fount">FEEDBACK FORM</h2>
 
       <div class="card mx-auto p-4 shadow-sm" style="max-width: 400px; border-radius: 15px; border: 1px solid black; background-color: #ffe6f0;">
         <form action="submit_feedback.php" method="POST">
