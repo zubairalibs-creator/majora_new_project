@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   @include('master.header')
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     /* ========== General Layout ========== */
     body {
@@ -158,7 +161,7 @@
         <i class="bi bi-chevron-right mx-2"></i> Back
       </a>
     </li>
-    <li><h6 class="m-0">Sign Up</h6></li>
+    <li><h6 class="m-0 fount">Sign Up</h6></li>
   </ul>
 
   <hr class="border-dark opacity-75">

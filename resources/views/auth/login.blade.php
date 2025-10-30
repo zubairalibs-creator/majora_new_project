@@ -9,8 +9,8 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Cinzel+Decorative:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   @include('master.header')
 
@@ -19,6 +19,9 @@
       background-color: #f5d8ca;
       
     }
+    .fount{
+    font-family: 'Cormorant SC', serif;
+  }
 
     .login-card {
       background: #f5d8ca;
@@ -179,7 +182,7 @@
     <div class="row align-items-center">
       <!-- Left Column -->
       <div class="col-md-5">
-        <h6 class="mb-5 text-uppercase text-center">Log In</h6>
+        <h6 class="mb-5 text-uppercase text-center fount">Log In</h6>
 
         <form method="POST" action="{{ route('login') }}">
           @csrf
