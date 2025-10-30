@@ -591,7 +591,7 @@
 
 
 <!-- ✅ Navbar with Slick Slider -->
-<nav class="brand-navbar">
+{{-- <nav class="brand-navbar">
   <ul class="brand-slider">
     <li><a href="" class="brand-gucci" style="font-weight: 400 !important;">GUCCI</a></li>
     <li><a href="" class="brand-louis">LOUIS VUITTON</a></li>
@@ -600,7 +600,7 @@
     <li><a href="" class="brand-fendi">FENDI</a></li>
     <li><a href="" class="brand-zara fs-2">ZARA</a></li>
   </ul>
-</nav>
+</nav> --}}
 
 
 
@@ -608,8 +608,8 @@
 
 
   <!-- Brand Navbar -->
-  <!-- <nav class="brand-navbar">
-    <ul>
+  <nav class="brand-navbar pt-1">
+    <ul class="brand-slider">
       @foreach ($brands as $brand)
         <li class="brand">
           <a href="{{ url('category?brand=' . $brand->slug) }}" class="text-decoration-none text-light">
@@ -618,7 +618,7 @@
         </li>
       @endforeach
     </ul>
-  </nav> -->
+  </nav>
 
 
   <!-- Collections -->

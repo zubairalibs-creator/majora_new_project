@@ -184,11 +184,6 @@ class HomeController extends Controller
         return back()->with('success', 'Thank you for subscribing!');
     }
 
-    public function feedback()
-    {
-        return view('home.feedback');
-    }
-
     public function about()
     {
         return view('home.about');
