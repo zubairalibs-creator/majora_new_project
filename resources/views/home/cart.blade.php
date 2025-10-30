@@ -130,7 +130,7 @@
               <!-- Email Input -->
               <div class="position-relative mb-2">
                 <i class="bi bi-envelope-fill position-absolute"
-                  style="left: 40px; top: 50%; transform: translatey(-50%); color: black;"></i>
+                  style="left: 20px; top: 50%; transform: translatey(-50%); color: black;"></i>
                 <input type="email" name="email" placeholder="Enter your email address" required
                   class="form-control text-center bg-light"
                   style="border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 15px;">
