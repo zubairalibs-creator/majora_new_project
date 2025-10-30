@@ -16,6 +16,12 @@
       background-color: #ffe6f0;
       overflow: hidden;
     }
+    form input {
+      background-color: #ffe6f0 !important;
+       border-radius: 10px;
+      
+
+    }
 
     .input-group-text {
       border: none;
@@ -152,7 +158,7 @@
   <!-- Feedback Display Section -->
   <section class="py-5" style="background-color: #ffe6f0;">
     <div class="container text-center">
-      <h3 class="mb-4" style="font-family: 'Georgia', serif;">What Our Customers Say</h3>
+      <h3 class="mb-4 fount">What Our Customers Say</h3>
 
       <div id="feedbackCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
         <div class="carousel-inner">
@@ -160,14 +166,14 @@
           <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
             <div class="card mx-auto shadow-sm p-4" style="max-width: 450px; border-radius: 15px; border: 1px solid black; background-color: #ffe6f0;">
               <div class="card-body">
-                <h5 class="fw-bold mb-2">{{ $feedback->name }}</h5>
+                <h5 class="fw-bold mb-2 fount">{{ $feedback->name }}</h5>
                 <p class="text-muted mb-3">{{ $feedback->email }}</p>
                 <div class="rating mb-3">
                   @for($i = 1; $i <= 5; $i++)
                     <i class="bi {{ $i <= $feedback->rating ? 'bi-star-fill text-warning' : 'bi-star text-dark' }}"></i>
                   @endfor
                 </div>
-                <p class="fst-italic">"{{ $feedback->message }}"</p>
+                <p class="">"{{ $feedback->message }}"</p>
               </div>
             </div>
           </div>

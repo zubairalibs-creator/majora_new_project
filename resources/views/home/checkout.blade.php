@@ -77,7 +77,7 @@
 
                 <!-- Contact Info -->
                 <div class="form-section">
-                  <h6 class=" fount mb-3 fw-semibold">CONTACT INFO</h6>
+                  <h6 class="fount mb-3 fw-semibold">CONTACT INFO</h6>
                   <input type="email" name="email" class="form-control mb-3" placeholder="Email" required>
                   <input type="text" name="phone" class="form-control" placeholder="Phone" required>
                 </div>
@@ -132,7 +132,7 @@
 
                 <!-- Payment -->
                 <div class="form-section mt-4">
-                  <h6 class=" fount mb-3 fw-semibold">PAYMENT METHOD</h6>
+                  <h6 class="fount mb-3 fw-semibold">PAYMENT METHOD</h6>
                   <select name="payment_method" class="form-select">
                     <option value="COD" selected>Cash on Delivery</option>
                     <option value="Stripe">Stripe</option>

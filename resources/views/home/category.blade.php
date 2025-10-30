@@ -94,7 +94,7 @@
                 @endif
 
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h6 class="mb-0">Price</h6>
+                  <h6 class="fount mb-0">Price</h6>
                   <i class="bi bi-chevron-up"></i>
                 </div>
 
@@ -152,7 +152,7 @@
             @if(isset($sizes) && count($sizes))
             <div class="mb-3">
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <h6 class="mb-0">Size</h6>
+                <h6 class="mb-0 fount">Size</h6>
                 <i class="bi bi-chevron-up"></i>
               </div>
 
@@ -571,7 +571,7 @@
 
           <!-- Left Column -->
           <div class="col-12 col-md-6 mb-3 mb-md-0">
-            <h4 class="fw-bold text-uppercase text-md-start text-center fount" style="color: gold;">
+            <h4 class="fount fw-bold text-uppercase text-md-start text-center" style="color: gold;">
               STAY UPTO DATE ABOUT <br> LATEST OFFERS
             </h4>
           </div>

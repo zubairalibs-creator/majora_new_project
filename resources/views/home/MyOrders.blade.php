@@ -144,7 +144,7 @@
     @include('master.navbar')
 
   <div class="order-container">
-    <h4 class="mb-4">My Orders</h4>
+    <h4 class="mb-4 fount">My Orders</h4>
 
     <div class="row g-3">
       <!-- Left: Order List -->
@@ -188,7 +188,7 @@
             <img src="images/769b9d60ff941dde9bc0e54431b8d8fe3182f5e9.png" alt="Jeans" class="order-img">
             <div class="order-details">
               <h6 class="fount">Skinny Fit Jeans</h6>
-              <p><b>Size:</b> Free</p>
+              <p ><b>Size:</b> Free</p>
               <p> <b>Color:</b> Blue</p>
               <div class="price-quantity">
                 <div class="price">$280</div>
@@ -206,10 +206,10 @@
       <div class="col-md-4" >
         <div class="summary-box" style="border: #000 solid 1px; border-radius: 20px;">
           <h5 class="fount">Order Summary</h5>
-          <p><span>Subtotal</span> <span>$965</span></p>
-          <p class="discount"><span>Discount (13%)</span> <span>-$113</span></p>
-          <p><span>Delivery Fee</span> <span>$15</span></p>
-          <p class="total"><span>Total</span> <span>$467</span></p>
+          <p class="fount"><span>Subtotal</span> <span>$965</span></p>
+          <p class="fount discount"><span>Discount (13%)</span> <span>-$113</span></p>
+          <p class="fount"><span>Delivery Fee</span> <span>$15</span></p>
+          <p class="fount total"><span>Total</span> <span>$467</span></p>
           <button class="cancel-btn w-100">Cancel Order</button>
         </div>
       </div>

@@ -655,7 +655,7 @@
       <div>
         <h1 class="font">LUXURY <br>PERFUMES</h1>
       </div>
-      <p>FEEL THE LUXURY WITH OUR PERFUMES COLLECTION</p>
+      <p class="font">FEEL THE LUXURY WITH OUR PERFUMES COLLECTION</p>
       <a href="{{ route('home.categories') }}"><button>SHOP NOW</button></a>
     </div>
   </section>
@@ -713,7 +713,7 @@
                   : asset('images/default-avatar.png'); // fallback avatar
           @endphp
           <div class="col-6 text-center">
-            <div class="review-card">
+            <div class=" review-card">
               <img
                 src="{{ $imagePath }}"
                 alt="{{ $userName }}"
@@ -793,7 +793,7 @@
 
   <div class="second-last-content">
     <h1 class="font">CUSTOMIZED <br>GIFT</h1>
-    <p>GET A CUSTOMIZED PACKAGE FOR A PERFECT GIFT</p>
+    <p class="font">GET A CUSTOMIZED PACKAGE FOR A PERFECT GIFT</p>
     <a href="{{ route('home.categories') }}">
       <button>SHOP NOW</button>
     </a>

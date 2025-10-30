@@ -150,7 +150,7 @@
           </div>
 
           <div class="mb-4 mt-4">
-            <h5>Select Size</h5>
+            <h5 class="fount">Select Size</h5>
             <div class="d-flex flex-wrap gap-2 mt-2">
               @foreach($product->variants->unique('size') as $variant)
                 <button type="button" 
@@ -258,7 +258,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content" style="border-radius:20px;">
       <div class="modal-header">
-        <h5 class="modal-title" id="filterModalLabel">Filter Reviews</h5>
+        <h5 class="fount modal-title" id="filterModalLabel">Filter Reviews</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
@@ -276,7 +276,7 @@
         <hr>
 
         <!-- Date Sorting -->
-        <h6>Sort By</h6>
+        <h6 class="fount">Sort By</h6>
         <select class="form-select mt-2" id="sortSelect">
           <option value="latest">Latest</option>
           <option value="oldest">Oldest</option>
@@ -352,8 +352,8 @@
         @if($value)
           <div class="col-12 col-md-6">
             <div class="detail-card p-3 border h-100" style="background: #ffe6f0; border-radius: 30px;">
-              <h5 class="fw-bold mb-2">{{ $title }}</h5>
-              <p style="font-size:0.95rem; line-height:1.4;">{{ $value }}</p>
+              <h5 class="fount fw-bold mb-2">{{ $title }}</h5>
+              <p style=" fount font-size:0.95rem; line-height:1.4;">{{ $value }}</p>
             </div>
           </div>
         @endif
@@ -396,19 +396,19 @@
           </div>
 
           <!-- Review Text -->
-          <p class="mb-2" style="font-size:0.95rem; line-height:1.4;">
+          <p class="fount mb-2" style="font-size:0.95rem; line-height:1.4;">
             "{{ $review->review }}"
           </p>
 
           <!-- Date -->
-          <p class="text-muted mb-0" style="font-size:0.85rem;">
+          <p class=" fount text-muted mb-0" style="font-size:0.85rem;">
             Posted on {{ $review->created_at->format('F d, Y') }}
           </p>
         </div>
       </div>
       @empty
         <div class="col-12 text-center">
-          <p>No reviews yet. Be the first to write one!</p>
+          <p class="fount">No reviews yet. Be the first to write one!</p>
         </div>
       @endforelse
     </div>
@@ -434,8 +434,8 @@
       @foreach($product->faqs as $faq)
         <div class="col-12">
           <div class="faq-card p-3 border h-100" style="background: #ffe6f0; border-radius: 30px;">
-            <h5 class="fw-bold mb-2">{{ $faq->question }}</h5>
-            <p style="font-size:0.95rem; line-height:1.4;">{{ $faq->answer }}</p>
+            <h5 class="  fount fw-bold mb-2">{{ $faq->question }}</h5>
+            <p style="fount font-size:0.95rem; line-height:1.4;">{{ $faq->answer }}</p>
           </div>
         </div>
       @endforeach
@@ -449,7 +449,7 @@
   <div class="container">
     
     <div class="section-header text-center mb-4">
-      <h2 class="m-0">You might also like</h2>
+      <h2 class="m-0  fount">You might also like</h2>
     </div>
 
     <div class="row g-3 justify-content-center">

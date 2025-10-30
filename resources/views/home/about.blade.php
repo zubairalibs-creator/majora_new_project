@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
  @include('master.header')
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -13,7 +15,11 @@
         display: flex;
         align-items: center;
         padding: 60px 0;
-    }
+    } 
+    .fount{
+    font-family: 'Cormorant SC', serif;
+  }
+
 
  .feature-icon {
     width: 50px;
@@ -96,7 +102,7 @@
           <!-- Left Column -->
           <div class="col-7 col-md-7 text-start mb-4 mb-lg-0">
               <h3 class="fw-bold mb-3 fount">Who We Are</h3>
-              <p style="font-size: 16px; line-height: 1.8;">
+              <p class="fount" style="font-size: 16px; line-height: 1.8;">
                   Welcome to our platform! We are passionate about delivering quality, reliability, and a seamless shopping experience. 
                   Our mission is to bring you the best products at competitive prices while maintaining the highest level of customer satisfaction.
               </p>
@@ -110,7 +116,7 @@
                         </div>
                         <div>
                             <h6 class="fw-bold mb-1 fount">High Quality</h6>
-                            <p class="mb-0 small text-muted">
+                            <p class="fount mb-0 small text-muted">
                                 We ensure premium quality in every product we offer.
                             </p>
                         </div>
@@ -123,7 +129,7 @@
                         </div>
                         <div>
                             <h6 class="fw-bold mb-1 fount">24/7 Support</h6>
-                            <p class="mb-0 small text-muted">
+                            <p class="fount mb-0 small text-muted">
                                 Our support team is always here to assist you.
                             </p>
                         </div>
@@ -150,9 +156,9 @@
 
       <!-- Highlight Box -->
 <div class="highlight-box py-2 py-md-4">
-    <p class="text-dark mb-1">Lorem Ipsum is simply dummy</p>
+    <p class="fount text-dark mb-1">Lorem Ipsum is simply dummy</p>
     <h5 class="text-dark mb-1 fount">Looking for help?</h5>
-    <p class="text-dark mb-0">
+    <p class="fount text-dark mb-0">
         Lorem Ipsum is simply dummy text of the printing and typesetting industry.
     </p>
 </div>
