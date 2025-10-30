@@ -39,7 +39,13 @@ class ProductController extends Controller
         $product = Product::create([
             'title' => $validated['title'],
             'price' => $validated['price'],
-            'brand_id' => $validated['brand_id'] ?? null,
+            'brand_id' => $request->brand_id,
+            'is_coupon' => $request->is_coupon ?? 0,
+            'process' => $request->process,
+            'length' => $request->length,
+            'width' => $request->width,
+            'height' => $request->height,
+            'description' => strip_tags($request->text),
         ]);
 
         $product->categories()->sync($request->input('categories', []));
