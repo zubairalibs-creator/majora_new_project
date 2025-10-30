@@ -20,13 +20,13 @@
                 <table class="table table-bordered table-striped align-middle text-center mb-0">
                     <thead class="bg-dark text-white">
                         <tr>
-                            <th>Order ID</th>
+                            <th>{{ __('changed_lang.order_id') }}</th>
                             <th>{{ __('changed_lang.date') }}</th>
                             <th>{{ __('changed_lang.amount') }}</th>
-                            <th>Coupon</th>
-                            <th>Status</th>
-                            <th>Tracking</th>
-                            <th>Actions</th>
+                            <th>{{ __('changed_lang.coupon') }}</th>
+                            <th>{{ __('changed_lang.status') }}</th>
+                            <th>{{ __('changed_lang.tracking') }}</th>
+                            <th>{{ __('changed_lang.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -59,13 +59,13 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <button class="btn btn-sm btn-primary view-order-btn" data-id="{{ $order->id }}">View</button>
-                                    <button class="btn btn-sm btn-dark track-order-btn" data-id="{{ $order->id }}">Track</button>
+                                    <button class="btn btn-sm btn-primary view-order-btn" data-id="{{ $order->id }}">{{ __('changed_lang.view') }}</button>
+                                    <button class="btn btn-sm btn-dark track-order-btn" data-id="{{ $order->id }}">{{ __('changed_lang.track') }}</button>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7">No orders found.</td>
+                                <td colspan="7">{{ __('changed_lang.no_orders_found') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -84,7 +84,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title">Order Details</h5>
+                    <h5 class="modal-title">{{ __('changed_lang.order_details') }}</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body" id="orderDetails">Loading...</div>
@@ -97,7 +97,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title">Order Tracking</h5>
+                    <h5 class="modal-title">{{ __('changed_lang.order_tracking') }}</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body" id="trackingDetails">Loading...</div>
