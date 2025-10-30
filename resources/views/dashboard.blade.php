@@ -145,7 +145,7 @@
         <div class="col-md-3">
           <div class="card shadow-sm border-0">
             <div class="card-body">
-              <p class="text-muted mb-1">Total Orders</p>
+              <p class="text-muted mb-1">{{ __('changed_lang.total_orders') }}</p>
               <h3 class="fw-bold">{{ $totalOrders }}</h3>
             </div>
           </div>
@@ -153,7 +153,7 @@
         <div class="col-md-3">
           <div class="card shadow-sm border-0">
             <div class="card-body">
-              <p class="text-muted mb-1">Pending Orders</p>
+              <p class="text-muted mb-1">{{ __('changed_lang.pending_orders') }}</p>
               <h3 class="fw-bold text-warning">{{ $pendingOrders }}</h3>
             </div>
           </div>
@@ -161,7 +161,7 @@
         <div class="col-md-3">
           <div class="card shadow-sm border-0">
             <div class="card-body">
-              <p class="text-muted mb-1">Completed Orders</p>
+              <p class="text-muted mb-1">{{ __('changed_lang.completed_orders') }}</p>
               <h3 class="fw-bold text-success">{{ $completedOrders }}</h3>
             </div>
           </div>
@@ -169,7 +169,7 @@
         <div class="col-md-3">
           <div class="card shadow-sm border-0">
             <div class="card-body">
-              <p class="text-muted mb-1">Total Spent</p>
+              <p class="text-muted mb-1">{{ __('changed_lang.total_spent') }}</p>
               <h3 class="fw-bold">${{ number_format($totalSpent, 2) }}</h3>
             </div>
           </div>
@@ -179,14 +179,14 @@
       {{-- User Order History --}}
       <div class="card shadow-sm border-0">
         <div class="card-body">
-          <h6 class="fw-semibold mb-3">Your Recent Orders</h6>
+          <h6 class="fw-semibold mb-3">{{ __('changed_lang.your_recent_orders') }}</h6>
           <table class="table table-striped table-bordered align-middle">
             <thead class="table-dark">
               <tr>
-                <th>Order ID</th>
-                <th>Status</th>
-                <th>Total</th>
-                <th>Date</th>
+                <th>{{ __('changed_lang.order_id') }}</th>
+                <th>{{ __('changed_lang.status') }}</th>
+                <th>{{ __('changed_lang.total') }}</th>
+                <th>{{ __('changed_lang.date') }}</th>
               </tr>
             </thead>
             <tbody>
