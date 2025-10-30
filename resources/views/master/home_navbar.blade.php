@@ -97,7 +97,7 @@
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.about') }}">ABOUT</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.contact') }}">CONTACT</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="#">STORES</a></li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.feedback') }}">FEEDBACK</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('feedback.index') }}">FEEDBACK</a></li>
       </ul>
     </div>
 
