@@ -74,6 +74,12 @@ class ProductController extends Controller
             'title' => $validated['title'],
             'price' => $validated['price'],
             'brand_id' => $request->brand_id,
+            'is_coupon' => $request->is_coupon,
+            'process' => $request->process,
+            'length' => $request->length,
+            'width' => $request->width,
+            'height' => $request->height,
+            'description' => strip_tags($request->text),
         ]);
 
         $product->categories()->sync($request->input('categories', []));
