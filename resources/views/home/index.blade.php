@@ -13,6 +13,13 @@
 
 </head>
 <style>
+
+  .fount{
+    font-family: 'Cormorant SC', serif;
+  }
+    .font{
+      font-family: 'Cinzel Decorative', serif;
+    }
 .brand-navbar {
   background-color: #000; /* Black background */
   height: 60px;
@@ -101,11 +108,12 @@
     position: relative;
     z-index: 2;
     height: 100vh;
+    width: 60%;
     object-fit: cover;
     margin-top: 60px;
     transform: scaleX(-1);
-    border-top-left-radius: 60%;
-     left: -45px;
+    border-top-left-radius: 70%;
+     left: -22%;
    
   }
 
@@ -116,14 +124,15 @@
     align-items: flex-start;
     justify-content: center;
     height: 100%;
-    font-
+     
+   
     padding-left: 4rem;
     position: relative;
     z-index: 3;
-    top: 10%;
-    left: -45px;
+   
+    left: -17%;
     font-weight: 400;
-  }
+  }S
 
   /* Elegant text */
   .elegant-text {
@@ -146,6 +155,7 @@
     color: #000;
     border-radius: 0px 10px 0px 10px !important;
     border: 1px solid #fff;
+    left:10%;
   }
 
   /* Indicators + Arrow */
@@ -154,8 +164,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 70%;
+    width: 80%;
     margin-top: 3rem;
+    left:18%;
   }
 
   .indicator {
@@ -386,21 +397,23 @@
     right: 10px;
   }
 
-  .hero-content {
-    order: -1;
-    align-items: center;
-    text-align: center;
-    padding-left: 0;
-    margin-bottom: 1.5rem;
-    position: relative;
-     font-size: 20px !important;
-  }
+.hero-content {
+  order: -1;
+  align-items: flex-start;
+  text-align: left !important; /* or start */
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+  position: relative;
+  font-size: 20px !important;
+  left: 1%;
+  display: block; /* ensure it's not flex or grid */
+}
 
   /* ✅ Button below text */
   .hero-btn {
     position: absolute;
-    top: 250%; /* Move button below text */
-    left: 50%;
+    top: 190%; /* Move button below text */
+    left: 35%;
     transform: translateX(-50%);
   }
 
@@ -412,8 +425,8 @@
     align-items: center;
     justify-content: center;  /* ✅ Dots centered */
     position: absolute;
-    top: 290%;                /* ✅ Below button */
-    left: 50%;
+    top: 220%;                /* ✅ Below button */
+     left: 35%;
     transform: translateX(-50%);
     padding: 0 1rem;
     gap: 1rem;
@@ -471,7 +484,7 @@
       <!-- Right Column: Text + Button + Indicators -->
       <div class="col-lg-7 hero-content">
         <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
-          <h1 class="display-3  mb-0 font">ELEGANT</h1>
+          <h1 class="display-3  mb-0 font" style="font-size:90px !important;">ELEGANT</h1>
           
           <!-- Circular background div -->
           <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
@@ -479,8 +492,8 @@
           </div>
         </div>
 
-        <h1 class="display-3  elegant-text mt-0 font ">&</h1>
-        <h1 class="display-3  elegant-text mt-0 font">LUXURY</h1>
+        <h1 class="display-3  elegant-text mt-0 font"  style="font-size:90px !important;">&</h1>
+        <h1 class="display-3  elegant-text mt-0 font"  style="font-size:90px !important;">LUXURY</h1>
 
         <!-- Button -->
         <a href="{{ route('home.categories') }}" 
@@ -543,7 +556,7 @@
   <div class="collections container-fluid">
     <div class="d-flex align-items-center justify-content-center">
      
-      <h2 class="text-center">Collections</h2>
+      <h2 class="text-center font">Collections</h2>
     
     </div>
     <div class="collection-carousel position-relative">
