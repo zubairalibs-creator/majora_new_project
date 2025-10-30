@@ -50,6 +50,7 @@
         border-radius: 30px;
         margin-top: 40px;
         width: 30%;
+       padding: 10px;
     }
 
     .about-img {
@@ -101,7 +102,7 @@
       <div class="row align-items-center">
           <!-- Left Column -->
           <div class="col-7 col-md-7 text-start mb-4 mb-lg-0">
-              <h3 class="fw-bold mb-3 fount">Who We Are</h3>
+              <h2 class="fw-bold fs-2 mb-3 fount">Who We Are</h2>
               <p class="fount" style="font-size: 16px; line-height: 1.8;">
                   Welcome to our platform! We are passionate about delivering quality, reliability, and a seamless shopping experience. 
                   Our mission is to bring you the best products at competitive prices while maintaining the highest level of customer satisfaction.
@@ -115,7 +116,7 @@
                             <i class="bi bi-rocket-takeoff fs-2"></i>
                         </div>
                         <div>
-                            <h6 class="fw-bold mb-1 fount">High Quality</h6>
+                            <h6 class="fw-bold fs-4 mb-1 fount">High Quality</h6>
                             <p class="fount mb-0 small text-muted">
                                 We ensure premium quality in every product we offer.
                             </p>
@@ -128,7 +129,7 @@
                             <i class="bi bi-lightbulb fs-1"></i>
                         </div>
                         <div>
-                            <h6 class="fw-bold mb-1 fount">24/7 Support</h6>
+                            <h6 class="fw-bold fs-4 mb-1 fount">24/7 Support</h6>
                             <p class="fount mb-0 small text-muted">
                                 Our support team is always here to assist you.
                             </p>

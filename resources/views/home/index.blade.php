@@ -655,7 +655,7 @@
       <div>
         <h1 class="font">LUXURY <br>PERFUMES</h1>
       </div>
-      <p class="font">FEEL THE LUXURY WITH OUR PERFUMES COLLECTION</p>
+      <p class="fount">FEEL THE LUXURY WITH OUR PERFUMES COLLECTION</p>
       <a href="{{ route('home.categories') }}"><button>SHOP NOW</button></a>
     </div>
   </section>
@@ -786,14 +786,14 @@
 
 <!-- Second Last Section -->
 <section class="second-last mt-4">
-  <img src="{{ asset('images/289cee8366eb80812bac7a931b7b0ba3c7a367f4.jpg') }}" 
+  <img src="{{ asset('images/edaffe0073e94d66e2af85b425e1d6b4fb06c9bd.jpg') }}" 
        alt="Shop Banner"
        class="second-last-img" 
        loading="lazy">
 
   <div class="second-last-content">
     <h1 class="font">CUSTOMIZED <br>GIFT</h1>
-    <p class="font">GET A CUSTOMIZED PACKAGE FOR A PERFECT GIFT</p>
+    <p class="fount">GET A CUSTOMIZED PACKAGE FOR A PERFECT GIFT</p>
     <a href="{{ route('home.categories') }}">
       <button>SHOP NOW</button>
     </a>

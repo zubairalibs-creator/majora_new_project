@@ -93,18 +93,18 @@
     <div class="mt-5 mt-lg-7 d-flex justify-content-center w-100">
       <ul class="navbar-nav d-flex flex-row flex-wrap gap-2 text-center">
         <li class="nav-item dropdown"> 
-          <a class="nav-link nav-responsive dropdown-toggle d-flex align-items-center" href="#" id="collectionDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <a class="nav-link nav-responsive dropdown-toggle d-flex align-items-center" href="{{ route('home.category') }}" id="collectionDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
              COLLECTION
               <i class="bi bi-chevron-down ms-1"></i> 
                </a>
                 <ul class="dropdown-menu bg-dark" aria-labelledby="collectionDropdown">
-                 <li><a class="dropdown-item text-white " href="{{ route('home.category', ['id' => 1]) }}">Men</a></li>
-                  <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 2]) }}">Women</a></li>
-                   <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 3]) }}">Kids</a></li> 
-                   <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 4]) }}">Accessories</a></li>
-                    <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 5]) }}">Sale</a></li>
-                   </ul>
-                   </li>
+              <li><a class="dropdown-item text-white " href="{{ route('home.category', ['id' => 1]) }}">Men</a></li>
+              <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 2]) }}">Women</a></li>
+              <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 3]) }}">Kids</a></li> 
+              <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 4]) }}">Accessories</a></li>
+              <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 5]) }}">Sale</a></li>
+            </ul>
+        </li> 
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.index') }}">HOME</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.about') }}">ABOUT</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.contact') }}">CONTACT</a></li>

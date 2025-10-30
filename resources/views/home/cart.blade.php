@@ -138,7 +138,7 @@
 
               <!-- Subscribe Button -->
               <button type="submit" class="btn w-100"
-                style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000;">
+                style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 10px;">
                 Subscribe to Newsletter
               </button>
             </form>
