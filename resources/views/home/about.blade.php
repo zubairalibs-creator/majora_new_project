@@ -4,12 +4,7 @@
  @include('master.header')
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
  <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-
-<body>
-  @include('master.navbar')
-
- <style>
+  <style>
     .men-section {
         background-color: #ffe6f0;
         display: flex;
@@ -93,6 +88,11 @@
     }
     
 </style>
+</head>
+<body>
+  @include('master.navbar')
+
+
 
   <!-- About Us Section -->
  <section class="men-section mt-0" style="margin-bottom:-160px;">
