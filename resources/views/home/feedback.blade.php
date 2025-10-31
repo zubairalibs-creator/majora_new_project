@@ -95,6 +95,25 @@
       font-size: 20px;
       color: gold;
     }
+
+    /* Remove background from carousel control icons */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-image: none !important;
+  background-color: transparent !important;
+  filter: none !important;
+}
+
+.carousel-control-prev-icon::after,
+.carousel-control-next-icon::after {
+  content: '';
+}
+
+.carousel-control-prev i,
+.carousel-control-next i {
+  color: black !important;
+}
+
   </style>
 </head>
 
@@ -180,13 +199,13 @@
           @endforeach
         </div>
 
-        <!-- Carousel Controls -->
-        <button class="carousel-control-prev" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="next">
-          <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
-        </button>
+       <!-- Carousel Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="prev">
+        <i class="bi bi-chevron-left fs-2 text-dark"></i>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="next">
+        <i class="bi bi-chevron-right fs-2 text-dark"></i>
+      </button>
       </div>
     </div>
   </section>
