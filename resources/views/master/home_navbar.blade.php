@@ -104,7 +104,14 @@
     <!-- 💻 Desktop Icons -->
     <div class="d-none d-lg-flex align-items-center gap-3 ms-auto" style="position: absolute; right: 0; top: 40%; padding:20px;">
       <i class="bi bi-search fs-5 text-white" data-bs-toggle="modal" data-bs-target="#searchModal" style="cursor:pointer;"></i>
-      <a href="{{ route('home.cart') }}" class="text-white"><i class="bi bi-cart fs-5"></i></a>
+      <a href="{{ route('home.cart') }}" class="text-white position-relative">
+        <i class="bi bi-cart fs-5"></i>
+        @if($uniqueProductCount > 0)
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {{ $uniqueProductCount }}
+          </span>
+        @endif
+      </a>
       <a href="{{ route('dashboard') }}" class="text-white"><i class="bi bi-person fs-5"></i></a>
 
       <div class="dropdown">

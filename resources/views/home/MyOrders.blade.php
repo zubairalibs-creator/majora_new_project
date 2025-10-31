@@ -145,28 +145,33 @@
 
   <div class="order-container">
     <h4 class="mb-4 fount">My Orders</h4>
-
+    
+    @forelse($orders as $order)
     <div class="row g-3">
       <!-- Left: Order List -->
       <div class="col-md-8" >
         <div class="order-box" style="border: #000 solid 1px; border-radius: 20px;">
           <!-- Item 1 -->
-          <div class="order-item">
-            <div class="remove-btn"><i class="bi bi-trash3-fill"></i></div>
-            <img src="images/f04a017db094f9a20c2328f54a31b153619784f3 - Copy.png" alt="T-Shirt" class="order-img">
+          @foreach($order->items as $item)
+          <div class="order-item mb-3">
+            {{-- <div class="remove-btn"><i class="bi bi-trash3-fill"></i></div> --}}
+            <img src="{{ asset('storage/' . ($item->product->image ?? 'no-image.png')) }}" class="order-img">
             <div class="order-details">
-              <h6 class="fount">Goofiest Graphic T-shirt</h6>
-              <p> <b>Size:</b> Large</p>
-              <p> <b>Color:</b> White</p>
+              <h6 class="fount">{{ $item->product->title ?? 'Unknown Product' }}t</h6>
+              <p> <b>Size:</b> {{ $item->size ?? 'N/A' }}</p>
+              <p> <b>Color:</b> {{ $item->color ?? 'N/A' }}</p>
               <div class="price-quantity">
-                <div class="price">$145</div>
-                <div class="quantity">1</div>
+                <div class="price">${{ number_format($item->price, 2) }}</div>
+                <div class="quantity">{{ $item->quantity }}</div>
               </div>
             </div>
           </div>
-          <div class="mt-3 mb-3" style="height: 1px; background-color: #000;"></div>
+          @if(!$loop->last)
+            <div class="mt-3 mb-3" style="height: 1px; background-color: #000;"></div>
+          @endif
+          @endforeach
 
-          <!-- Item 2 -->
+          {{-- <!-- Item 2 -->
           <div class="order-item">
             <div class="remove-btn"><i class="bi bi-trash3-fill"></i></div>
             <img src="images/image.png" alt="Jeans" class="order-img">
@@ -196,7 +201,7 @@
               </div>
             </div>
           </div>
-           <div class="mt-3 mb-3" style="height: 1px; background-color: #000;"></div>
+           <div class="mt-3 mb-3" style="height: 1px; background-color: #000;"></div> --}}
         </div>
       </div>
 
@@ -206,14 +211,20 @@
       <div class="col-md-4" >
         <div class="summary-box" style="border: #000 solid 1px; border-radius: 20px;">
           <h5 class="fount">Order Summary</h5>
-          <p class="fount"><span>Subtotal</span> <span>$965</span></p>
-          <p class="fount discount"><span>Discount (13%)</span> <span>-$113</span></p>
-          <p class="fount"><span>Delivery Fee</span> <span>$15</span></p>
-          <p class="fount total"><span>Total</span> <span>$467</span></p>
-          <button class="cancel-btn w-100">Cancel Order</button>
+          <p class="fount"><span>Subtotal</span> <span>${{ number_format($order->subtotal, 2) }}</span></p>
+          <p class="fount"><span>Discount</span> <span>${{ number_format($order->discount, 2) }}</span></p>
+          <p class="fount"><span>Payment Method</span> <span>{{ $order->payment_method }}</span></p>
+          <p class="fount total"><span>Total</span> <span>${{ number_format($order->total_amount, 2) }}</span></p>
+          <form action="{{ route('order.cancel', $order->id) }}" method="POST">
+            @csrf
+            <button type="submit" class="cancel-btn">Cancel Order</button>
+          </form>
         </div>
       </div>
     </div>
+    @empty
+      <p class="text-center">You have no orders yet.</p>
+    @endforelse
   </div>
 
    @include('master.footer')

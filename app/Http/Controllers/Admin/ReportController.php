@@ -65,7 +65,7 @@ class ReportController extends Controller
         }
 
         // ✅ If USER — show personal analytics
-        $userOrders = $user->orders()->get();
+        $userOrders = Order::where('user_id', $user->id)->get();
         $totalSpent = $userOrders->sum('total_amount');
         $totalOrders = $userOrders->count();
         $pendingOrders = $userOrders->where('status', 'pending')->count();
