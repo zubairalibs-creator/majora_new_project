@@ -24,6 +24,8 @@
     font-size: 80px;
 }
 
+
+
     .highlight-box {
         background-color: #ffe6f0;
         width: 30%;
@@ -55,37 +57,60 @@
         border-radius: 20px;
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     }
+/* ✅ Responsive fix for mobile (below 768px) */
+@media (max-width: 660px) {
+  
+  /* Highlight box smaller and nicely placed */
+  .highlight-box {
+    width: 70%;
+    top: -88px;
+    right: -8px;
+    padding: 10px;
+    font-size: 12px;
+    height: auto;
+    border: 1px solid #000;
+    border-radius: 10px;
+        
+  }
+  h2{
+    text-align: center;
+    
+  }
 
-    /* ✅ Responsive fix for mobile */
-    @media (max-width: 768px) {
-        .highlight-box {
-            width: 70%;
-            top: -80px; /* less overlap */
-            padding: 10px;
-            font-size: 12px;
-            height: auto; /* make height adjust naturally */
-            right: -10px; /* move a bit to the right */
-            
+  /* Button smaller and centered */
+  .our-team-btn {
+    border-radius: 30px;
+    margin-top: 1px;
+    width: 40%;
+  }
 
-        }
+  /* Reduce about section image height */
+  .about-img {
+    height: 880px;
+    object-fit: cover; /* prevent image stretch */
+  }
 
-        .our-team-btn {
-        border-radius: 30px;
-        margin-top: 1px;
-        width: 40%;
-    }
+  /* Fix section spacing */
+  .men-section {
+    margin-bottom: -140px !important;
+  }
 
-        .about-img {
-            height: 700px; /* reduce image height on mobile */
-        }
+  /* ✅ Image & text alignment in features */
+  .feature-icon img {
+    margin-left: 0;
+  }
 
-          .men-section {
-            margin-bottom:-140px !important;
-      
-    }
-         
-      
-    }
+  .div-dog {
+    text-align: left !important;
+    padding-left: 8px; /* small spacing for clean look */
+  }
+  .about-heading {
+  text-align: center !important;
+  width: 100%;
+  display: block;
+}
+}
+
     
 </style>
 </head>
@@ -97,45 +122,52 @@
   <!-- About Us Section -->
  <section class="men-section mt-0" style="margin-bottom:-160px;">
   <div class="container">
-      <h2 class="mb-5 text-center fount">ABOUT US</h2>
+      <h2 class="mb-5 text-center fount about-heading">ABOUT US</h2>
+
 
       <div class="row align-items-center">
           <!-- Left Column -->
           <div class="col-7 col-md-7 text-start mb-4 mb-lg-0">
-              <h2 class="fw-bold fs-2 mb-3 fount">Who We Are</h2>
+              <h2 class="fw-bold fs-2 mb-3 fount">We Help To Get Solutions  </h2>
               <p class="fount" style="font-size: 16px; line-height: 1.8;">
                   Welcome to our platform! We are passionate about delivering quality, reliability, and a seamless shopping experience. 
                   Our mission is to bring you the best products at competitive prices while maintaining the highest level of customer satisfaction.
               </p>
 
-              <div class="row gy-4 mt-4">
-                 
-                    <!-- Feature 1 -->
-                    <div class="col-lg-6 col-md-6 col-12 d-flex align-items-center">
-                        <div class="feature-icon me-3">
-                            <i class="bi bi-rocket-takeoff fs-2"></i>
-                        </div>
-                        <div>
-                            <h6 class="fw-bold fs-4 mb-1 fount">High Quality</h6>
-                            <p class="fount mb-0 small text-muted">
-                                We ensure premium quality in every product we offer.
-                            </p>
-                        </div>
-                    </div>
+             <div class="row gy-4 mt-4">
 
-                    <!-- Feature 2 -->
-                    <div class="col-lg-6 col-md-6 col-12 d-flex align-items-center">
-                        <div class="feature-icon me-3">
-                            <i class="bi bi-lightbulb fs-1"></i>
-                        </div>
-                        <div>
-                            <h6 class="fw-bold fs-4 mb-1 fount">24/7 Support</h6>
-                            <p class="fount mb-0 small text-muted">
-                                Our support team is always here to assist you.
-                            </p>
-                        </div>
+                <!-- Feature 1 -->
+                <div class="col-lg-6 col-md-6 col-12 d-flex flex-column flex-lg-row align-items-center text-center text-lg-start">
+                    <div class="feature-icon me-lg-3 mb-3 mb-lg-0" style="width: 80px; height: 100px;">
+                    <img src="{{ asset('images/Group.png') }}" alt="" style="width:70px; height: 80px; margin-top:10px;">
+                    </div>
+                    <div>
+                    <h6 class="fw-bold fs-4 mb-1 fount  div-dog">Lorem Ipsum</h6>
+                    <p class="fount mb-0 small text-muted" style="width:185px; margin: 0 auto;">
+                        Lorem Ipsum is simply dummy
+                        text of the printing and
+                        typesetting industry.
+                    </p>
                     </div>
                 </div>
+
+                <!-- Feature 2 -->
+                <div class="col-lg-6 col-md-6 col-12 d-flex flex-column flex-lg-row align-items-center text-center text-lg-start">
+                    <div class="feature-icon me-lg-3 mb-3 mb-lg-0" style="width: 80px; height: 110px;">
+                    <img src="{{ asset('images/Group (1).png') }}" alt="" style="width:65px; height: 110px; margin-top:-13px;">
+                    </div>
+                    <div>
+                    <h6 class="fw-bold fs-4 mb-1 fount  div-dog">Lorem Ipsum</h6>
+                    <p class="fount mb-0 small text-muted" style="width:185px; margin: 0 auto;">
+                        Lorem Ipsum is simply dummy
+                        text of the printing and
+                        typesetting industry.
+                    </p>
+                    </div>
+                </div>
+
+                </div>
+
 
                   <!-- Button -->
                 <div class="text-start mt-3 mt-lg-5 text-center text-lg-start">
@@ -170,7 +202,11 @@
 
   @include('master.footer')
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="{{ asset('js/script.js') }}"></script>
-</body>
+
+
+    <!-- JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/script.js') }}"></script>
 </html>

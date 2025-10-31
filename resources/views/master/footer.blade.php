@@ -7,7 +7,7 @@
         </div>
         <div class="row text-center text-md-start">
           <div class="col-12 col-md-6">
-            <h5 class="text-warning">CONTACT US</h5>
+            <h5 class="text-warning fount">CONTACT US</h5>
             <p class="mt-4">Need Help?</p>
             <p>For any queries, Please feel free to contact us</p>
             <p>on <a href="mailto:support@majora.com" class="text-white">support@majora.com</a> or call us at <a
