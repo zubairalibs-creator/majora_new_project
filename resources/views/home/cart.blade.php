@@ -24,7 +24,7 @@
             <!-- Cart Items -->
             <div class="col-12 col-md-7">
                 <h3 class=" fount mb-3">Your Cart</h3>
-                <div class=" p-2" style="border-radius: 20px; border: solid 1px black;">
+                <div id="cart-items" class="p-2" style="border-radius: 20px; border: solid 1px black;">
                     @forelse($cart as $key => $item)
                     <div class="cart-item d-flex p-3 mb-0 position-relative">
                         <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" width="100" height="100" style="border-radius: 10px; object-fit: cover;">
@@ -38,20 +38,14 @@
 
                         <div class="d-flex flex-column justify-content-between align-items-end">
                             <!-- Delete -->
-                            <form action="{{ route('cart.remove', $key) }}" method="POST" onsubmit="return confirm('Are you sure you want to remove this item?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
-                            </form>
+                            <button class="btn btn-sm btn-danger remove-item" data-key="{{ $key }}"><i class="bi bi-trash"></i></button>
 
                             <!-- Quantity -->
-                            <form action="{{ route('cart.update', $key) }}" method="POST" class="d-flex align-items-center bg-light border rounded-pill">
-                                @csrf
-                                @method('PUT')
-                                <button type="submit" name="quantity" value="{{ max($item['quantity']-1,1) }}" class="btn btn-sm">-</button>
+                            <div class="d-flex align-items-center bg-light border rounded-pill">
+                                <button class="btn btn-sm update-qty" data-key="{{ $key }}" data-qty="{{ max($item['quantity']-1,1) }}">-</button>
                                 <span class="mx-2">{{ $item['quantity'] }}</span>
-                                <button type="submit" name="quantity" value="{{ $item['quantity']+1 }}" class="btn btn-sm">+</button>
-                            </form>
+                                <button class="btn btn-sm update-qty" data-key="{{ $key }}" data-qty="{{ $item['quantity']+1 }}">+</button>
+                            </div>
                         </div>
                     </div>
                     <div class="my-2" style="height: 1px; background: #000;"></div>
@@ -63,28 +57,31 @@
 
             <!-- Order Summary -->
             <div class="col-12 col-md-5">
-                <div class="order-summary p-4 rounded-4 shadow-sm" style="border:1px solid #000;">
+                <div id="order-summary" class="order-summary p-4 rounded-4 shadow-sm" style="border:1px solid #000;">
                     <h4 class=" fount mb-4">Order Summary</h4>
                     <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span>${{ $subtotal }}</span></div>
-                    <div class="d-flex justify-content-between mb-2"><span>Discount (-20%)</span><span class="text-danger">-${{ $discount }}</span></div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Discount ({{ $coupon['discount'] ?? 0 }}%)</span>
+                        <span class="text-danger">-${{ $discount }}</span>
+                    </div>
                     <div class="d-flex justify-content-between mb-2"><span>Delivery Fee</span><span>${{ $deliveryFee }}</span></div>
                     <hr>
                     <div class="d-flex justify-content-between mb-3 fs-5"><span>Total</span><span>${{ $total }}</span></div>
                     <hr>
-                    <form action="{{ url('cart/apply-coupon') }}" method="POST" class="d-flex align-items-center mb-3">
-                      @csrf
-                      <div class="position-relative flex-grow-1 me-2">
-                          <input type="text" name="coupon_code"
-                                class="form-control bg-light rounded-pill ps-5 py-2"
-                                placeholder="Add promo code"
-                                style="width: 100%; height: 45px;">
-                          <i class="bi bi-tag-fill position-absolute"
-                            style="left: 16px; top: 50%; transform: translateY(-50%); color: #6c757d;"></i>
-                      </div>
-                      <button type="submit" class="apply-btn btn btn-dark rounded-pill px-4 py-2"
-                              style="width: 20%; height: 45px; white-space: nowrap;">
-                          Apply
-                      </button>
+                    <form id="coupon-form" action="{{ url('cart/apply-coupon') }}" method="POST" class="d-flex align-items-center mb-3">
+                        @csrf
+                        <div class="position-relative flex-grow-1 me-2">
+                            <input type="text" name="coupon_code"
+                                    class="form-control bg-light rounded-pill ps-5 py-2"
+                                    placeholder="Add promo code"
+                                    style="width: 100%; height: 45px;">
+                            <i class="bi bi-tag-fill position-absolute"
+                                style="left: 16px; top: 50%; transform: translateY(-50%); color: #6c757d;"></i>
+                        </div>
+                        <button type="submit" class="apply-btn btn btn-dark rounded-pill px-4 py-2"
+                                style="width: 20%; height: 45px; white-space: nowrap;">
+                            Apply
+                        </button>
                     </form>
 
                     @if(Session::has('coupon'))
@@ -149,9 +146,104 @@
     </section>
 
    
-@include('master.footer')
+    @include('master.footer')
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+    $(document).ready(function(){
+
+        // Update Quantity
+        $(document).on('click', '.update-qty', function(e){
+            e.preventDefault();
+            let key = $(this).data('key');
+            let qty = $(this).data('qty');
+
+            $.ajax({
+                url: '/cart/update/' + key,
+                type: 'PUT',
+                data: { quantity: qty, _token: '{{ csrf_token() }}' },
+                success: function(res){
+                    $('#cart-items').html(res.cartHtml);
+                    $('#order-summary').html(res.summaryHtml);
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Quantity updated!',
+                        toast: true,
+                        position: 'top-end',
+                        timer: 1200,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        });
+
+        // Remove Item
+        $(document).on('click', '.remove-item', function(e){
+            e.preventDefault();
+            let key = $(this).data('key');
+
+            $.ajax({
+                url: '/cart/remove/' + key,
+                type: 'DELETE',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function(res){
+                    $('#cart-items').html(res.cartHtml);
+                    $('#order-summary').html(res.summaryHtml);
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Item removed!',
+                        toast: true,
+                        position: 'top-end',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        });
+
+        // Apply Coupon
+        $(document).on('submit', '#coupon-form', function(e){
+            e.preventDefault();
+            let form = $(this);
+
+            $.ajax({
+                url: form.attr('action'),
+                type: 'POST',
+                data: form.serialize(),
+                success: function(res){
+                    $('#cart-items').html(res.cartHtml);
+                    $('#order-summary').html(res.summaryHtml);
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Coupon applied!',
+                        toast: true,
+                        position: 'top-end',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                },
+                error: function(xhr){
+                    let msg = xhr.responseJSON?.error || 'Something went wrong!';
+                    Swal.fire({
+                        icon: 'error',
+                        title: msg,
+                        toast: true,
+                        position: 'top-end',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        });
+
+    });
+    </script>
 
 </body>
 

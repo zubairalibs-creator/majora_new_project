@@ -39,6 +39,7 @@ Route::post('/place-order', [OrderController::class, 'placeOrder'])->name('place
 Route::post('/newsletter', [HomeController::class, 'subscribeNewsletter'])->name('newsletter.store');
 Route::get('/my-orders', [OrderController::class, 'myOrders'])->name('home.myOrders');
 Route::post('/cancel-order/{id}', [OrderController::class, 'cancel'])->name('home.order.cancel');
+Route::get('/search', [HomeController::class, 'search'])->name('search.products');
 // cart page
 Route::get('/cart', [CartController::class, 'index'])->name('home.cart');
 Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');

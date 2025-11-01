@@ -62,6 +62,7 @@ class HomeController extends Controller
     {
         $brands = Brand::orderBy('name')->get();
         $categories = Category::where('status', 1)->get();
+        $allCategories = Category::where('status', 1)->get(); // ✅ sidebar filter ke liye
 
         $query = Product::with('variants');
 
@@ -111,12 +112,20 @@ class HomeController extends Controller
 
         // ✅ Sorting
         if ($request->filled('sort')) {
-            match ($request->sort) {
-                'low_high' => $query->orderBy('price', 'asc'),
-                'high_low' => $query->orderBy('price', 'desc'),
-                'newest' => $query->orderBy('created_at', 'desc'),
-                default => null
-            };
+            switch ($request->sort) {
+                case 'low_high':
+                    $query->orderBy('price', 'asc');
+                    break;
+                case 'high_low':
+                    $query->orderBy('price', 'desc');
+                    break;
+                case 'newest':
+                    $query->orderBy('created_at', 'desc');
+                    break;
+                default:
+                    // default popular (optional future)
+                    break;
+            }
         }
 
         $products = $query->get()->map(function ($product) {
@@ -143,7 +152,7 @@ class HomeController extends Controller
 
         return view('home.category', compact(
             'brands', 'categories', 'products', 'brand', 'category',
-            'colors', 'sizes', 'dressStyles'
+            'colors', 'sizes', 'dressStyles', 'allCategories'
         ));
     }
 
@@ -192,6 +201,41 @@ class HomeController extends Controller
     public function contact()
     {
         return view('home.contact');
+    }
+
+    public function search(Request $request)
+    {
+        try {
+            $query = $request->get('query');
+
+            if (!$query) {
+                return response()->json([]);
+            }
+
+            // ✅ Search products + load variants safely
+            $products = Product::with('variants')
+                ->where('product_name', 'like', "%{$query}%")
+                ->orWhere('description', 'like', "%{$query}%")
+                ->take(10)
+                ->get();
+
+            // ✅ Format results safely
+            $results = $products->map(function ($product) {
+                $variantImage = optional($product->variants->first())->image;
+                return [
+                    'id' => $product->id,
+                    'product_name' => $product->product_name,
+                    'price' => $product->price ?? 'N/A',
+                    'image' => $variantImage ?? 'no-image.jpg',
+                ];
+            });
+
+            return response()->json($results);
+        } catch (\Exception $e) {
+            // Log the real issue
+            \Log::error('Search error: '.$e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
     }
 
 }

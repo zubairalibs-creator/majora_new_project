@@ -147,3 +147,45 @@
     </div>
   </div>
 </div>
+
+<script>
+document.getElementById('searchForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  let query = document.getElementById('searchInput').value.trim();
+  let resultsDiv = document.getElementById('searchResults');
+  
+  if (!query) {
+    resultsDiv.innerHTML = "<p class='text-muted'>Please enter a search term.</p>";
+    return;
+  }
+  
+  resultsDiv.innerHTML = "<p class='text-muted'>Searching...</p>";
+  
+  fetch(`{{ route('search.products') }}?query=${encodeURIComponent(query)}`)
+    .then(res => res.json())
+    .then(products => {
+      if (products.length === 0) {
+        resultsDiv.innerHTML = "<p class='text-danger'>No products found.</p>";
+        return;
+      }
+      
+      let html = '<ul class="list-group">';
+      products.forEach(p => {
+        html += `
+          <li class="list-group-item d-flex align-items-center">
+            <img src="/images/${p.image}" alt="${p.product_name}" width="50" height="50" class="me-3 rounded">
+            <div>
+              <a href="/product/${p.id}" class="text-dark fw-bold">${p.product_name}</a><br>
+              <small class="text-muted">$${p.price}</small>
+            </div>
+          </li>`;
+      });
+      html += '</ul>';
+      resultsDiv.innerHTML = html;
+    })
+    .catch(() => {
+      resultsDiv.innerHTML = "<p class='text-danger'>Error fetching results.</p>";
+    });
+});
+</script>

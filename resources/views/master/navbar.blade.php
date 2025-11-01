@@ -21,6 +21,16 @@
     outline: none !important;
   }
 
+  /* Dropdown hover fix */ 
+  .dropdown-menu .dropdown-item {
+    color: white !important; 
+    background-color: #212529 !important; /* same dark bg */ 
+  }
+  .dropdown-menu .dropdown-item:hover {
+    background-color: #ffc0cb !important; /* light pink hover */ 
+    color: black !important; /* readable text */ 
+  }
+
   /* Large screen font size */
   @media (min-width: 992px) {
     .nav-responsive {
@@ -60,6 +70,9 @@
   }
 </style>
 
+@php
+  $uniqueProductCount = $uniqueProductCount ?? 0;
+@endphp
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark position-relative py-3 px-4">
   <div class="container-fluid position-relative">
 
@@ -100,18 +113,20 @@
     <div class="mt-5 mt-lg-7 d-flex justify-content-center w-100">
       <ul class="navbar-nav d-flex flex-row flex-wrap gap-2 text-center">
         <li class="nav-item dropdown"> 
-          <a class="nav-link nav-responsive dropdown-toggle d-flex align-items-center" href="{{ route('home.category') }}" id="collectionDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-             COLLECTION
-              <i class="bi bi-chevron-down ms-1"></i> 
-               </a>
-                <ul class="dropdown-menu bg-dark" aria-labelledby="collectionDropdown">
-              <li><a class="dropdown-item text-white " href="{{ route('home.category', ['id' => 1]) }}">Men</a></li>
-              <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 2]) }}">Women</a></li>
-              <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 3]) }}">Kids</a></li> 
-              <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 4]) }}">Accessories</a></li>
-              <li><a class="dropdown-item text-white" href="{{ route('home.category', ['id' => 5]) }}">Sale</a></li>
-            </ul>
-        </li> 
+          <a class="nav-link nav-responsive d-flex align-items-center" href="#" id="collectionDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            COLLECTION 
+            <i class="bi bi-chevron-down ms-1"></i>
+          </a> 
+          <ul class="dropdown-menu bg-dark" aria-labelledby="collectionDropdown">
+            @foreach($categories as $category) 
+            <li> 
+              <a class="dropdown-item text-white" href="{{ route('home.category', ['id' => $category->id]) }}">
+                {{ strtoupper($category->category) }} 
+              </a> 
+            </li> 
+            @endforeach 
+          </ul> 
+        </li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.index') }}">HOME</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.about') }}">ABOUT</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.contact') }}">CONTACT</a></li>
@@ -159,3 +174,45 @@
     </div>
   </div>
 </div>
+
+<script>
+document.getElementById('searchForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  let query = document.getElementById('searchInput').value.trim();
+  let resultsDiv = document.getElementById('searchResults');
+  
+  if (!query) {
+    resultsDiv.innerHTML = "<p class='text-muted'>Please enter a search term.</p>";
+    return;
+  }
+  
+  resultsDiv.innerHTML = "<p class='text-muted'>Searching...</p>";
+  
+  fetch(`/search?query=${encodeURIComponent(query)}`)
+    .then(res => res.json())
+    .then(products => {
+      if (products.length === 0) {
+        resultsDiv.innerHTML = "<p class='text-danger'>No products found.</p>";
+        return;
+      }
+      
+      let html = '<ul class="list-group">';
+      products.forEach(p => {
+        html += `
+          <li class="list-group-item d-flex align-items-center">
+            <img src="/storage/${p.image}" alt="${p.product_name}" width="50" height="50" class="me-3 rounded">
+            <div>
+              <a href="/product/${p.id}" class="text-dark fw-bold">${p.product_name}</a><br>
+              <small class="text-muted">$${p.price}</small>
+            </div>
+          </li>`;
+      });
+      html += '</ul>';
+      resultsDiv.innerHTML = html;
+    })
+    .catch(() => {
+      resultsDiv.innerHTML = "<p class='text-danger'>Error fetching results.</p>";
+    });
+});
+</script>
