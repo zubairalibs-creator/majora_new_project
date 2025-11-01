@@ -17,18 +17,18 @@
     -------------------------------------------------------------- */
     .qty-btn,  {
         transition:none !important;
-        background: #F0F0F0 !important; color: #F0F0F0 !important; border-color:#000 !important; 
+        background: #F0F0F0 !important; color: #F0F0F0 !important; border-color:#000 !important;
     }
 
 .qty-btn {
     transition:none !important;
-    background: #F0F0F0 !important; 
-    color: #000 !important; 
+    background: #F0F0F0 !important;
+    color: #000 !important;
     border-color:#000 !important;
     margin-top:-10px !important;
 }
 
-  
+
     .quantity-selector {
         display:flex; align-items:center; border-radius:30px;
         border:1px solid #000; overflow:hidden; background:#F0F0F0 !important;
@@ -66,7 +66,7 @@
         font-size:1.1rem; min-width:70px; background:#F0F0F0;
         border:1px solid #000; color:#000; transition:none;
     }
-   
+
 
     .discount-badge {
         border-radius:30px; margin-left:50px; color:red; border:1px solid red;
@@ -128,7 +128,7 @@
         border:1px solid #3c2f2f; border-radius:30px; background:transparent;
         padding:10px 15px; font-size:.95rem;
     }
-   
+
 
     /* --------------------------------------------------------------
        RESPONSIVE
@@ -163,7 +163,7 @@
         </ul>
     </div>
 
-    @if(session('success'))<script>alert("{{ session('success') }}");</script>@endif
+    {{-- @if(session('success'))<script>alert("{{ session('success') }}");</script>@endif --}}
 
     <div class="container-fluid" style="padding:30px;padding-top:0;">
         <div class="row align-items-start justify-content-center g-4">
@@ -569,5 +569,32 @@ document.addEventListener('DOMContentLoaded', function () {
     }));
 });
 </script>
+
+
+<!-- SweetAlert CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    @if (session('success'))
+        Swal.fire({
+            title: "Success!",
+            text: @json(session('success')),
+            icon: "success",
+             timer: 2000,
+            showConfirmButton: 'ok'
+        });
+    @endif
+
+    @if (session('error'))
+        Swal.fire({
+            title: "Error!",
+            text: @json(session('error')),
+            icon: "error",
+            timer: 2000,
+            confirmButtonText: "OK"
+        });
+    @endif
+</script>
+
 </body>
 </html>
