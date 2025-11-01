@@ -28,379 +28,494 @@
 
 <body>
 
-<style>
-  .hero-section {
-    height: 130vh;
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(#B1402A, #B1402A, #161616, #161616, #161616, #161616, #B1402A);
-    overflow: hidden;
-    position: relative;
-  }
 
-  /* Decorative header line */
-  .header-line {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    z-index: 1;
-    opacity: 0.8;
-  }
 
-  /* Hero Image */
-  .hero-img {
-    position: relative;
-    z-index: 2;
-    height: 100vh;
-    width: 80%;
-    object-fit: cover;
-    margin-top: 57px;
-    transform: scaleX(-1);
-    border-top-left-radius: 60%;
-    left: -15%;
-  }
 
-  /* Content column */
-  .hero-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    height: 100%;
-    padding-left: 4rem;
-    position: relative;
-    z-index: 3;
-    left: -10%;
-    font-weight: 400;
-  }
 
-  .hero-content h1 {
-    font-size: 120px !important;
-    line-height: 1;
-  }
-
-  /* Elegant text */
-  .elegant-text {
-    letter-spacing: 4px;
-  }
-
-  /* Star beside ELEGANT */
-  .header-star {
-    width: 60px;
-    position: relative;
-    top: -45px;
-    z-index: 4;
-  }
-
-  /* Button */
-  .hero-btn {
-    margin-top: 10%;
-    background-color: #fff;
-    color: #000;
-    border-radius: 0 10px 0 10px !important;
-    border: 1px solid #fff;
-    position: relative;
-    left: 10%;
-  }
-
-  /* Indicators + Arrow */
-  .indicators-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 80%;
-    margin-top: 3rem;
-    position: relative;
-    left: 18%;
-  }
-
-  .indicator {
-    width: 14px;
-    height: 14px;
-    border: 1px solid #fff;
-    transition: 0.3s;
-    opacity: 0.6;
-  }
-
-  .indicator.active {
-    background-color: #fff;
-    opacity: 1;
-  }
-
-  .bi-arrow-down {
-    transition: transform 0.4s ease;
-    cursor: pointer;
-  }
-
-  .bi-arrow-down:hover {
-    transform: translateY(6px);
-  }
-
-  /* ========================================
-     RESPONSIVE DESIGN
-  ======================================== */
-
-  /* Large Tablets & Small Desktops */
-  @media (max-width: 992px) {
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  @include('master.header')
+  <style>
+    /* =============================================================
+       HERO SECTION BASE STYLING
+    ============================================================= */
     .hero-section {
-      height: auto;
-      padding: 60px 0 40px;
-    }
-
-    .hero-img {
-      height: 100vh;
-      margin-top: 0;
-      right: -40px;
-    }
-
-    .hero-content {
-      order: -1;
-      align-items: center;
-      text-align: center;
-      padding-left: 0;
-      margin-bottom: 2rem;
-    }
-
-    .header-star {
-      position: static;
-      margin: 10px auto;
-      display: block;
-    }
-
-    .hero-btn {
-      margin: 1.5rem auto 0;
-      display: inline-block;
-    }
-
-    .indicators-wrapper {
+      height: 130vh;
+      display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: auto;
-      margin-top: 1.5rem;
-      gap: 1rem;
+      background: linear-gradient(#B1402A, #B1402A, #161616, #161616, #161616, #161616, #B1402A);
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+    }
+
+    /* Decorative header line */
+    .header-line {
+      position: absolute;
+      top: 0;
       left: 0;
-    }
-
-    .indicator {
-      width: 12px;
-      height: 12px;
-    }
-  }
-
-  /* Medium Tablets */
-  @media (min-width: 665px) and (max-width: 990px) {
-    .hero-img {
-      right: 0;
-    }
-
-    .hero-content {
-      align-items: center;
-      text-align: center;
-      padding-left: 0;
-      margin-bottom: 2rem;
-    }
-  }
-
-  /* Small Tablets (580px - 650px) */
-  @media (min-width: 580px) and (max-width: 650px) {
-    .hero-section {
-      height: auto;
-      overflow: hidden;
-      margin-top: -60px;
-      padding-bottom: 0;
-    }
-
-    .hero-img {
-      height: 85vh;
-      margin-top: -5% !important;
-      right: 10px;
-    }
-
-    .hero-content {
-      order: -1;
-      align-items: center;
-      text-align: center;
-      padding-left: 0;
-    }
-
-    .hero-btn {
-      position: absolute;
-      top: 250%;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .indicators-wrapper {
-      position: absolute;
-      top: 290%;
-      left: 50%;
-      transform: translateX(-50%);
+      height: 100%;
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 1rem;
-      gap: 1rem;
+      z-index: 1;
+      opacity: 0.8;
     }
 
-    .indicators-wrapper .d-flex {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-
-    .indicator {
-      width: 12px;
-      height: 12px;
-      background: #fff;
-      opacity: 0.5;
-    }
-
-    .indicator.active {
-      opacity: 1;
-    }
-
-    .indicators-wrapper i {
-      margin-left: auto;
-      color: white;
-      font-size: 1.8rem;
-      margin-top: -25px;
-    }
-  }
-
-  /* Mobile Devices (≤576px) */
-  @media (max-width: 576px) {
-    .hero-section {
-      height: auto;
-      overflow: hidden;
-      margin-top: -60px;
-      padding-bottom: 0;
-    }
-
+    /* Model Image */
     .hero-img {
-      height: 85vh;
-      margin-top: -5% !important;
-      right: 10px;
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      width: 80%;
+      object-fit: cover;
+      margin-top: 57px;
+      transform: scaleX(-1);
+      border-top-left-radius: 60%;
+      left: -15%;
     }
 
+    /* Content */
     .hero-content {
-      order: -1;
+      display: flex;
+      flex-direction: column;
       align-items: flex-start;
-      text-align: left;
-      padding-left: 0;
-      margin-bottom: 1.5rem;
-      font-size: 10px !important;
-      left: 1%;
-      display: block;
+      justify-content: center;
+      height: 100%;
+      padding-left: 4rem;
+      position: relative;
+      z-index: 3;
+      left: -10%;
+      font-weight: 400;
+      margin-top: -5% !important;
     }
 
     .hero-content h1 {
-      font-size: 80px !important;
+      font-size: 120px !important;
       line-height: 1;
     }
 
-    .hero-btn {
-      position: absolute;
-      top: 190%;
-      left: 35%;
-      transform: translateX(-50%);
+    .elegant-text {
+      letter-spacing: 4px;
     }
 
+    .header-star {
+      width: 60px;
+      position: relative;
+      top: -45px;
+      z-index: 4;
+    }
+
+    /* Button */
+    .hero-btn {
+       position: relative;
+      margin-top: 5% !important;
+      background-color: #fff;
+      color: #000;
+      border-radius: 0 10px 0 10px !important;
+      border: 1px solid #fff;
+      transition: 0.3s ease;
+       left: 12% !important;
+
+    }
+
+    .hero-btn:hover {
+      background-color: #fff !important;
+      color: #000 !important;
+    }
+
+    /* Indicators + Arrow */
     .indicators-wrapper {
-      position: absolute;
-      top: 220%;
-      left: 35%;
-      transform: translateX(-50%);
-      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 0 1rem;
-      gap: 1rem;
-    }
-
-    .indicators-wrapper .d-flex {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
+      justify-content: space-between;
+      width: 80%;
+      margin-top: 2rem !important;
+      position: relative;
+      left: 18%;
     }
 
     .indicator {
-      width: 12px;
-      height: 12px;
-      background: #fff;
-      opacity: 0.5;
+      width: 14px;
+      height: 14px;
+      border: 1px solid #fff;
+      transition: 0.3s;
+      opacity: 0.6;
     }
 
     .indicator.active {
+      background-color: #fff;
       opacity: 1;
     }
 
-    .indicators-wrapper i {
-      margin-left: auto;
-      color: white;
-      font-size: 1.8rem;
-      margin-top: -25px;
+    .bi-arrow-down {
+      transition: transform 0.4s ease;
+      cursor: pointer;
     }
-  }
-</style>
 
-<div class="hero-section text-white position-relative">
-  @include('master.home_navbar')
-  <img src="{{ asset('images/header-line.png') }}" alt="Header Line" class="header-line w-100">
+    .bi-arrow-down:hover {
+      transform: translateY(6px);
+    }
 
-  <div class="container-fluid h-100">
-    <div class="row h-100 align-items-center">
+    /* =============================================================
+       RESPONSIVE STYLES
+    ============================================================= */
+/* ✅ Tablets (577px – 992px) — IMAGE LEFT, H1 RIGHT */
+@media (min-width: 577px) and (max-width: 992px) {
+
+   .hero-section {
+      height: 130vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+    }
+
+    .header-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      z-index: 1;
+      opacity: 0.8;
+    }
+
+    .hero-img {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      width: 40%;
+      object-fit: cover;
+      margin-top: 57px;
+      transform: scaleX(-1);
+      border-top-left-radius: 60%;
+      left: -35%;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      height: 50%;
+      padding-left: 4rem;
+      position: relative;
+      z-index: 3;
+      left: 28%;
+      font-weight: 400;
+      top:-65%;
+    }
+
+    .hero-content h1 {
+       font-size: 50px !important; 
+      line-height: 1;
+    }
+
+    .elegant-text {
+      letter-spacing: 4px;
+    }
+
+    .header-star {
+      width: 60px;
+      position: relative;
+      top: -45px;
+      z-index: 4;
+    }
+
+    .hero-btn {
+      margin-top: 10%;
+      background-color: #fff;
+      color: #000;
+      border-radius: 0 10px 0 10px !important;
+      border: 1px solid #fff;
+      transition: 0.3s ease;
+    }
+
+    .hero-btn:hover {
+      background-color: transparent;
+      color: #fff;
+    }
+
+    .indicators-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 80%;
+      margin-top: 3rem;
+      position: relative;
+      left: 18%;
+    }
+
+    .indicator {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #fff;
+      transition: 0.3s;
+      opacity: 0.6;
+    }
+
+    .indicator.active {
+      background-color: #fff;
+      opacity: 1;
+    }
+
+    .bi-arrow-down {
+      transition: transform 0.4s ease;
+      cursor: pointer;
+    }
+
+    .bi-arrow-down:hover {
+      transform: translateY(6px);
+    }
+}
+
+/* ✅ DESKTOP (≥993px) — SAME AS TABLET (Image Left, H1 Right with same coordinates) */
+@media (min-width: 993px) {
+
+   .hero-section {
+      height: 130vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+    }
+
+    .header-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      z-index: 1;
+      opacity: 0.8;
+    }
+
+    .hero-img {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      width: 80%;
+      object-fit: cover;
+      margin-top: 57px;
+      transform: scaleX(-1);
+      border-top-left-radius: 60%;
+      left: -15%;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      height: 100%;
+      padding-left: 4rem;
+      position: relative;
+      z-index: 3;
+      left: -10%;
+      font-weight: 400;
+    }
+
+    .hero-content h1 {
+      font-size: 120px !important;
+      line-height: 1;
+    }
+
+    .elegant-text {
+      letter-spacing: 4px;
+    }
+
+    .header-star {
+      width: 60px;
+      position: relative;
+      top: -45px;
+      z-index: 4;
+    }
+
+    .hero-btn {
+      margin-top: 10%;
+      background-color: #fff;
+      color: #000;
+      border-radius: 0 10px 0 10px !important;
+      border: 1px solid #fff;
+      transition: 0.3s ease;
+    }
+
+    .hero-btn:hover {
+      background-color: transparent;
+      color: #fff;
+    }
+
+    .indicators-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 80%;
+      margin-top: 3rem;
+      position: relative;
+      left: 18%;
+    }
+
+    .indicator {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #fff;
+      transition: 0.3s;
+      opacity: 0.6;
+    }
+
+    .indicator.active {
+      background-color: #fff;
+      opacity: 1;
+    }
+
+    .bi-arrow-down {
+      transition: transform 0.4s ease;
+      cursor: pointer;
+    }
+
+    .bi-arrow-down:hover {
+      transform: translateY(6px);
+    }
+}
+
+
+    /* ✅ Mobile Devices (≤576px) — STACK LAYOUT */
+    @media (max-width: 576px) {
+      .hero-section {
+        height: auto;
+        overflow: hidden;
+        margin-top: -10px !important;
+        padding-bottom: 0;
+      }
+
+      .hero-img {
+        height: 85vh;
+        margin-top: -2% !important;
+        right: 10px;
+      }
+
+      .hero-content {
+        order: -1;
+        align-items: flex-start;
+        text-align: left;
+        padding-left: 0;
+         margin-top: 20px !important;
+        margin-bottom: 1.0rem;
+        font-size: 10px !important;
+        left: 1%;
+      }
+
+      .hero-content h1 {
+        font-size: 70px !important;
+        line-height: 1;
+      }
+
+      .hero-btn {
+        position: absolute;
+        top: 210%;
+        left: 40% !important;
+        transform: translateX(-50%);
+      }
+
+      .indicators-wrapper {
+        position: absolute;
+        top: 240%;
+        left: 35%;
+        transform: translateX(-50%);
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
       
-      <!-- Left Column: Image -->
-      <div class="col-lg-5 text-center position-relative">
-        <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}" 
-             alt="Elegant Model" 
-             class="img-fluid hero-img"
-             loading="lazy">
-      </div>
+      }
 
-      <!-- Right Column: Text + Button + Indicators -->
-      <div class="col-lg-7 hero-content">
-        <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
-          <h1 class="display-3  mb-0 font">ELEGANT</h1>
-          
-          <!-- Circular background div -->
-          <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
-            <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star">
-          </div>
+      .indicator {
+        width: 12px;
+        height: 12px;
+        background: #fff;
+        opacity: 0.5;
+      }
+
+      .indicator.active {
+        opacity: 1;
+      }
+
+      .indicators-wrapper i {
+        color: white;
+        font-size: 1.8rem;
+        margin-top: -25px;
+         position: relative;
+      left: 40%;
+
+      }
+        .header-star {
+          width: 60px;
+          position: relative;
+          top: -35px;
+          left:-30%;
+          z-index: 4;
+        }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==================== HERO SECTION ==================== -->
+  <div class="hero-section text-white position-relative">
+    @include('master.home_navbar')
+    <img src="{{ asset('images/header-line.png') }}" alt="Header Line" class="header-line">
+
+    <div class="container-fluid h-100">
+      <div class="row h-100 align-items-center">
+        
+        <!-- Left Column: Model Image -->
+        <div class="col-lg-5 text-center position-relative">
+          <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}" 
+               alt="Elegant Model" 
+               class="img-fluid hero-img"
+               loading="lazy">
         </div>
 
-        <h1 class="display-3  elegant-text mt-0 font">&</h1>
-        <h1 class="display-3  elegant-text mt-0 font">LUXURY</h1>
-
-        <!-- Button -->
-        <a href="{{ route('home.categories') }}" 
-           class="btn btn-outline-light px-4 py-2 rounded-pill text-uppercase hero-btn">
-          Shop Collection
-        </a>
-
-        <!-- Indicators + Arrow -->
-        <div class="indicators-wrapper">
-          <div class="d-flex gap-2">
-            <div class="indicator active"></div>
-            <div class="indicator"></div>
-            <div class="indicator"></div>
-            <div class="indicator"></div>
+        <!-- Right Column: Content -->
+        <div class="col-lg-7 hero-content">
+          <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
+            <div class="d-flex flex-column align-items-start  p-3">
+              <div class="d-flex align-items-center">
+                <h1 class="display-3 elegant-text font mb-0">ELEGANT</h1>
+                <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
+                  <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star">
+                </div>
+              </div>
+              <h1 class="display-3 elegant-text font mt-2 mb-0">&</h1>
+              <h1 class="display-3 elegant-text font mt-0">LUXURY</h1>
+            </div>
           </div>
-          <i class="bi bi-arrow-down fs-2 text-white"></i>
+
+          <!-- Button -->
+          <a href="{{ route('home.categories') }}" 
+             class="btn btn-outline-light px-4 py-2 text-uppercase hero-btn">
+            Shop Collection
+          </a>
+
+          <!-- Indicators -->
+          <div class="indicators-wrapper">
+            <div class="d-flex gap-2">
+              <div class="indicator active"></div>
+              <div class="indicator"></div>
+              <div class="indicator"></div>
+              <div class="indicator"></div>
+            </div>
+            <i class="bi bi-arrow-down fs-2 text-white"></i>
+          </div>
         </div>
       </div>
-
     </div>
   </div>
-</div>
-
-
-
-
+</body>
+</html>
 
 
 
