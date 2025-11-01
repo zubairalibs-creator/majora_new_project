@@ -24,118 +24,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 </head>
 
-<style>
-.brand-navbar {
-  background-color: #000;
-  height: 60px;
-  overflow: hidden;
-  padding: 10px 0;
-}
 
-.brand-navbar ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.brand-navbar li {
-  padding: 10px;
-}
-
-.brand-navbar a {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 1.2rem;
-  text-align: center;
-  display: block;
-  transition: color 0.3s ease;
-}
-
-
-
-/* ✅ Mobile Responsive */
-@media (max-width: 768px) {
-  .brand-navbar {
-    height: auto;
-  }
-
-  .brand-navbar a {
-    font-size: 20px;
-  }
-}
-
-
-
-
-
-
-  .fount{
-    font-family: 'Cormorant SC', serif;
-  }
-    .font{
-      font-family: 'Cinzel Decorative', serif;
-    }
-/* .brand-navbar {
-  background-color: #000;
-  height: 60px;
-}
-
-.brand-navbar ul {
-  list-style: none;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap; 
-  justify-content: space-between; 
-  gap: 10px; 
-}
-
-.brand-navbar li {
-  flex: 0 auto;
-  padding: 25px;
-  padding-top: 0px;
-}
-
-
-.brand-navbar a {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 1.2rem;
-  padding: 0px 20px;
-  display: block;
-  text-align: center;
-}
-
-
-@media (max-width: 768px) {
-  .brand-navbar {
-    background-color: #000;
-    height: auto;
-  
-   
-  }
-
-  .brand-navbar ul {
-    justify-content: flex-start; 
-    width: 100%;
-    padding: 0 10px;
-  }
-
-  .brand-navbar li {
-   
-   
-    padding: 5px; 
-    text-align: center;
-  }
-
-  .brand-navbar a {
-    display: block;
-    width: 100%;
-    font-size: 20px;
-  }
-} */
-</style>
 
 <body>
 
@@ -144,7 +33,7 @@
     height: 130vh;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(  #B1402A, #B1402A, #161616, #161616,  #161616, #161616,  #B1402A);
+    background: linear-gradient(#B1402A, #B1402A, #161616, #161616, #161616, #161616, #B1402A);
     overflow: hidden;
     position: relative;
   }
@@ -152,9 +41,9 @@
   /* Decorative header line */
   .header-line {
     position: absolute;
-    height: 100%;
     top: 0;
     left: 0;
+    height: 100%;
     z-index: 1;
     opacity: 0.8;
   }
@@ -169,8 +58,7 @@
     margin-top: 57px;
     transform: scaleX(-1);
     border-top-left-radius: 60%;
-     left: -15%;
-   
+    left: -15%;
   }
 
   /* Content column */
@@ -180,19 +68,16 @@
     align-items: flex-start;
     justify-content: center;
     height: 100%;
-     
-   
     padding-left: 4rem;
     position: relative;
     z-index: 3;
-   
     left: -10%;
     font-weight: 400;
   }
-  .hero-content h1{
-    font-size:120px !important;
-     line-height: 1; /* increases line spacing */
 
+  .hero-content h1 {
+    font-size: 120px !important;
+    line-height: 1;
   }
 
   /* Elegant text */
@@ -210,24 +95,24 @@
 
   /* Button */
   .hero-btn {
-    position: relative;
     margin-top: 10%;
     background-color: #fff;
     color: #000;
-    border-radius: 0px 10px 0px 10px !important;
+    border-radius: 0 10px 0 10px !important;
     border: 1px solid #fff;
-    left:10%;
+    position: relative;
+    left: 10%;
   }
 
   /* Indicators + Arrow */
   .indicators-wrapper {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 80%;
     margin-top: 3rem;
-    left:18%;
+    position: relative;
+    left: 18%;
   }
 
   .indicator {
@@ -252,27 +137,25 @@
     transform: translateY(6px);
   }
 
-  /* ---------- Responsive Fixes ---------- */
+  /* ========================================
+     RESPONSIVE DESIGN
+  ======================================== */
+
+  /* Large Tablets & Small Desktops */
   @media (max-width: 992px) {
     .hero-section {
       height: auto;
       padding: 60px 0 40px;
     }
 
-   .hero-img {
-    position: relative;
-    z-index: 2;
-    height: 100vh;
-    object-fit: cover;
-    margin-top: 0px;
-    transform: scaleX(-1);
-    border-top-left-radius: 60%;
-    right: -40px;
-  }
+    .hero-img {
+      height: 100vh;
+      margin-top: 0;
+      right: -40px;
+    }
 
-    /* Text moves to top */
     .hero-content {
-      order: -1; /* Move text above image */
+      order: -1;
       align-items: center;
       text-align: center;
       padding-left: 0;
@@ -285,19 +168,19 @@
       display: block;
     }
 
-    /* Button, dots & arrow centered under image */
+    .hero-btn {
+      margin: 1.5rem auto 0;
+      display: inline-block;
+    }
+
     .indicators-wrapper {
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      width: auto;
       margin-top: 1.5rem;
       gap: 1rem;
-      width: auto;
-    }
-
-    .hero-btn {
-      margin: 1.5rem auto 0;
-      display: inline-block;
+      left: 0;
     }
 
     .indicator {
@@ -306,230 +189,162 @@
     }
   }
 
+  /* Medium Tablets */
   @media (min-width: 665px) and (max-width: 990px) {
-  .hero-section {
-      height: auto;
-      padding: 60px 0 40px;
+    .hero-img {
+      right: 0;
     }
 
-   .hero-img {
-    position: relative;
-    z-index: 2;
-    height: 100vh;
-    object-fit: cover;
-    margin-top: 0px;
-    transform: scaleX(-1);
-    border-top-left-radius: 60%;
-   
-   
-  }
-
-    /* Text moves to top */
     .hero-content {
-     
       align-items: center;
       text-align: center;
       padding-left: 0;
       margin-bottom: 2rem;
     }
+  }
 
-    .header-star {
-      position: static;
-      margin: 10px auto;
-      display: block;
+  /* Small Tablets (580px - 650px) */
+  @media (min-width: 580px) and (max-width: 650px) {
+    .hero-section {
+      height: auto;
+      overflow: hidden;
+      margin-top: -60px;
+      padding-bottom: 0;
     }
 
-    /* Button, dots & arrow centered under image */
-    .indicators-wrapper {
-      flex-direction: column;
+    .hero-img {
+      height: 85vh;
+      margin-top: -5% !important;
+      right: 10px;
+    }
+
+    .hero-content {
+      order: -1;
       align-items: center;
-      justify-content: center;
-      margin-top: 1.5rem;
-      gap: 1rem;
-      width: auto;
+      text-align: center;
+      padding-left: 0;
     }
 
     .hero-btn {
-      margin: 1.5rem auto 0;
-      display: inline-block;
+      position: absolute;
+      top: 250%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .indicators-wrapper {
+      position: absolute;
+      top: 290%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1rem;
+      gap: 1rem;
+    }
+
+    .indicators-wrapper .d-flex {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
     }
 
     .indicator {
       width: 12px;
       height: 12px;
+      background: #fff;
+      opacity: 0.5;
     }
-}
 
-@media (min-width: 580px) and (max-width: 650px) {
-  .hero-section {
-    height: auto;
-    overflow: hidden;
-    margin-top: -60px;
-    padding-bottom: 0px;
+    .indicator.active {
+      opacity: 1;
+    }
+
+    .indicators-wrapper i {
+      margin-left: auto;
+      color: white;
+      font-size: 1.8rem;
+      margin-top: -25px;
+    }
   }
 
-  .hero-img {
-    position: relative;
-    z-index: 2;
-    height: 85vh;
-    object-fit: cover;
-    margin-top: -5% !important;
-    transform: scaleX(-1);
-    border-top-left-radius: 60%;
-    right: 10px;
+  /* Mobile Devices (≤576px) */
+  @media (max-width: 576px) {
+    .hero-section {
+      height: auto;
+      overflow: hidden;
+      margin-top: -60px;
+      padding-bottom: 0;
+    }
+
+    .hero-img {
+      height: 85vh;
+      margin-top: -5% !important;
+      right: 10px;
+    }
+
+    .hero-content {
+      order: -1;
+      align-items: flex-start;
+      text-align: left;
+      padding-left: 0;
+      margin-bottom: 1.5rem;
+      font-size: 10px !important;
+      left: 1%;
+      display: block;
+    }
+
+    .hero-content h1 {
+      font-size: 80px !important;
+      line-height: 1;
+    }
+
+    .hero-btn {
+      position: absolute;
+      top: 190%;
+      left: 35%;
+      transform: translateX(-50%);
+    }
+
+    .indicators-wrapper {
+      position: absolute;
+      top: 220%;
+      left: 35%;
+      transform: translateX(-50%);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1rem;
+      gap: 1rem;
+    }
+
+    .indicators-wrapper .d-flex {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .indicator {
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      opacity: 0.5;
+    }
+
+    .indicator.active {
+      opacity: 1;
+    }
+
+    .indicators-wrapper i {
+      margin-left: auto;
+      color: white;
+      font-size: 1.8rem;
+      margin-top: -25px;
+    }
   }
-
-  .hero-content {
-    order: -1;
-    align-items: center;
-    text-align: center;
-    padding-left: 0;
-   
-  }
-
-  /* ✅ Button below text */
-  .hero-btn {
-    position: absolute;
-    top: 250%; /* Move button below text */
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  /* ✅ Indicators section */
-  .indicators-wrapper {
-    width: 100%;
-   
-    display: flex;
-    align-items: center;
-    justify-content: center;  /* ✅ Dots centered */
-    position: absolute;
-    top: 290%;                /* ✅ Below button */
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0 1rem;
-    gap: 1rem;
-  }
-
-  /* ✅ Dots container (center) */
-  .indicators-wrapper .d-flex {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  /* ✅ Dots design */
-  .indicator {
-    width: 12px;
-    height: 12px;
-   
-    background: #fff;
-    opacity: 0.5;
-  }
-
-  .indicator.active {
-    opacity: 1;
-  }
-
-  /* ✅ Arrow stays on right side */
-  .indicators-wrapper i {
-    margin-left: auto;
-    color: white;
-    font-size: 1.8rem;
-    margin-top: -25px;
-  }
-}
-
-@media (max-width: 576px) {
-  .hero-section {
-    height: auto;
-    overflow: hidden;
-    margin-top: -60px;
-    padding-bottom: 0px;
-  }
-
-  .hero-img {
-    position: relative;
-    z-index: 2;
-    height: 85vh;
-    object-fit: cover;
-    margin-top: -5% !important;
-    transform: scaleX(-1);
-    border-top-left-radius: 60%;
-    right: 10px;
-  }
-
-.hero-content {
-  order: -1;
-  align-items: flex-start;
-  text-align: left !important; /* or start */
-  padding-left: 0;
-  margin-bottom: 1.5rem;
-  position: relative;
-  font-size: 10px !important;
-  left: 1%;
-  display: block; /* ensure it's not flex or grid */
-}
-  .hero-content h1{
-    font-size:80px !important;
-     line-height: 1; /* increases line spacing */
-
-  }
-
-  /* ✅ Button below text */
-  .hero-btn {
-    position: absolute;
-    top: 190%; /* Move button below text */
-    left: 35%;
-    transform: translateX(-50%);
-  }
-
-  /* ✅ Indicators section */
-  .indicators-wrapper {
-    width: 100%;
-   
-    display: flex;
-    align-items: center;
-    justify-content: center;  /* ✅ Dots centered */
-    position: absolute;
-    top: 220%;                /* ✅ Below button */
-     left: 35%;
-    transform: translateX(-50%);
-    padding: 0 1rem;
-    gap: 1rem;
-  }
-
-  /* ✅ Dots container (center) */
-  .indicators-wrapper .d-flex {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  /* ✅ Dots design */
-  .indicator {
-    width: 12px;
-    height: 12px;
-   
-    background: #fff;
-    opacity: 0.5;
-  }
-
-  .indicator.active {
-    opacity: 1;
-  }
-
-  /* ✅ Arrow stays on right side */
-  .indicators-wrapper i {
-    margin-left: auto;
-    color: white;
-    font-size: 1.8rem;
-    margin-top: -25px;
-  }
-}
-
-
-
-
 </style>
 
 <div class="hero-section text-white position-relative">
@@ -647,18 +462,24 @@
       <i class="bi bi-chevron-right carousel-icon right"></i>
     </div>
   </div>
-
-  <!-- Banner Section -->
-  <section class="banner midil" style=" height: 550px;">
-    <img src="{{ asset('images/8239682a3ee23f2fae74500e9b2297e02b9f949f.jpg') }}" alt="Luxury Perfumes" loading="lazy">
-    <div class="banner-content">
-      <div>
-        <h1 class="font">LUXURY <br>PERFUMES</h1>
-      </div>
-      <p class="fount">FEEL THE LUXURY WITH OUR PERFUMES COLLECTION</p>
-      <a href="{{ route('home.categories') }}"><button>SHOP NOW</button></a>
+<!-- Banner Section -->
+<section class="banner midil">
+  <img src="{{ asset('images/8239682a3ee23f2fae74500e9b2297e02b9f949f.jpg') }}" 
+       alt="Luxury Perfumes" loading="lazy">
+  <div class="banner-content text-center text-white">
+    <div>
+      <h1 class="font text-start"><span class="line1">LUXURY</span> <span class="line2">PERFUMES</span></h1>
     </div>
-  </section>
+    <p class="fount text-start">FEEL THE LUXURY WITH OUR PERFUMES COLLECTION</p>
+    <a href="{{ route('home.categories') }}"><button class="shop-btn">SHOP NOW</button></a>
+  </div>
+</section>
+
+
+
+
+
+
 
 
   <!-- New Arrivals -->
@@ -792,13 +613,16 @@
        loading="lazy">
 
   <div class="second-last-content">
-    <h1 class="font">CUSTOMIZED <br>GIFT</h1>
+    <h1 class="font"><span class="line1">CUSTOMIZED</span> <br> <span class="line2">GIFT</span></h1>
     <p class="fount">GET A CUSTOMIZED PACKAGE FOR A PERFECT GIFT</p>
     <a href="{{ route('home.categories') }}">
-      <button>SHOP NOW</button>
+      <button class="shop-btn">SHOP NOW</button>
     </a>
   </div>
 </section>
+
+
+
 
 
 

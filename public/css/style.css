@@ -1,12 +1,5 @@
-  
 
 
-
-
-
-
-  
-  
     body {
       margin: 0;
      
@@ -508,102 +501,12 @@
 
 
 
-.second-last {
-  height: 550px;
-  position: relative;
-  overflow: hidden;
-}
-
-.second-last-img {
-   
-  width: 100%;
-  height: 550px;
- 
-
-}
 
 
-  .second-last-content {
-    position: absolute;
-    top: 50%;
-    left: 5%;
-    transform: translateY(-50%);
-    color: #FFFC5C;
-    padding: 20px;
-    border-radius: 10px;
-  }
 
-  .second-last-content h1 {
-    font-size: 90px;
-    margin-bottom: 15px;
-    font-weight: 400;
-  }
 
-  .second-last-content p {
-    font-size: 18px;
-    margin-bottom: 25px;
-    font-weight: 400;
-  }
 
-  .second-last-content button {
-    background: black;
-    color: #FFFC5C;
-    border: none;
-    padding: 12px 28px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s ease;
-     position: relative;
-      left: 10%;
-  }
 
- 
-
-  /* Responsive adjustments */
-  @media (max-width: 992px) {
-    .second-last {
-      height: 400px;
-    }
-
-    .second-last-content h1 {
-      font-size: 3rem;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .second-last {
-      height: auto;
-    }
-
-    .second-last-img {
-      height: 350px;
-    }
-
-    .second-last-content {
-     
-      transform: none;
-      text-align: center;
-      
-      margin-top: -60px;
-      color: #FFFC5C;
-      padding: 20px 15px;
-      border-radius: 0;
-    }
-
-    .second-last-content h1 {
-      font-size: 2rem;
-    }
-
-    .second-last-content p {
-      font-size: 14px;
-    }
-
-    .second-last-content button {
-      padding: 10px 20px;
-      font-size: 14px;
-    }
-  }
 
 
     .section-header h3 {
@@ -756,4 +659,397 @@
     }
 
 
+
+
+.brand-navbar {
+  background-color: #000;
+  height: 60px;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.brand-navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.brand-navbar li {
+  padding: 10px;
+}
+
+.brand-navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.2rem;
+  text-align: center;
+  display: block;
+  transition: color 0.3s ease;
+}
+
+
+
+/* ✅ Mobile Responsive */
+@media (max-width: 768px) {
+  .brand-navbar {
+    height: auto;
+  }
+
+  .brand-navbar a {
+    font-size: 20px;
+  }
+}
+
+
+
+
+
+
+  .fount{
+    font-family: 'Cormorant SC', serif;
+  }
+    .font{
+      font-family: 'Cinzel Decorative', serif;
+    }
+/* .brand-navbar {
+  background-color: #000;
+  height: 60px;
+}
+
+.brand-navbar ul {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap; 
+  justify-content: space-between; 
+  gap: 10px; 
+}
+
+.brand-navbar li {
+  flex: 0 auto;
+  padding: 25px;
+  padding-top: 0px;
+}
+
+
+.brand-navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.2rem;
+  padding: 0px 20px;
+  display: block;
+  text-align: center;
+}
+
+
+@media (max-width: 768px) {
+  .brand-navbar {
+    background-color: #000;
+    height: auto;
+  
+   
+  }
+
+  .brand-navbar ul {
+    justify-content: flex-start; 
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .brand-navbar li {
+   
+   
+    padding: 5px; 
+    text-align: center;
+  }
+
+  .brand-navbar a {
+    display: block;
+    width: 100%;
+    font-size: 20px;
+  }
+} */
+
+
+
+
+
+
+/* ------------------------------
+   BANNER BASE STYLING
+--------------------------------*/
+.banner {
+  position: relative;
+  height: 550px;
+  overflow: hidden;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ------- Desktop & Large Screens ------- */
+.banner-content {
+  position: absolute;
+  top: 50%;
+  left: 10%; /* 👈 Move content to left side */
+  transform: translateY(-50%); /* Center vertically */
+  text-align: left; /* 👈 Align text to left */
+  width: auto;
+  max-width: 600px;
+  padding: 0 20px;
+  z-index: 2;
+}
+
+.banner-content h1 {
+  font-size: 60px;
+  color: #fff;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin: 0 0 15px 0;
+  font-weight: 400;
+}
+
+
+
+.banner-content p {
+  font-size: 22px !important;
+  color: #fff;
+  margin: 0 0 30px 0;
+  font-weight: 300;
+}
+
+.banner-content .shop-btn {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+   position: relative;
+    text-align: left;
+     left:-15% !important;
+}
+
+
+
+/* ------------------------------
+   MOBILE RESPONSIVE STYLING
+--------------------------------*/
+@media (max-width: 767px) {
+  .banner {
+    height: 500px;
+  }
+
+  .banner-content {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 50px;
+    height: 100%;
+    text-align: center;
+  }
+
+  .banner-content h1 {
+   font-size: 45px !important;
+    margin-bottom: 12px;
+    white-space: nowrap;
+  }
+
+  .banner-content .line1,
+  .banner-content .line2 {
+    display: inline;
+  }
+
+  .banner-content p {
+    font-size: 15px !important;
+    margin-bottom: 20px;
+    flex-grow: 1;
+  }
+
+  /* SHOP NOW Button - Fixed at Bottom */
+  .banner-content .shop-btn {
+    position: absolute;
+    bottom: -5px !important;
+    left: 60% !important;
+    transform: translateX(-50%);
+    padding: 12px 35px;
+    font-size: 15px;
+    z-index: 10;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+  .banner-content h1 {
+    font-size: 40px !important;
+  }
+  .banner-content p {
+    font-size: 12px !important;
+  }
+  .banner-content .shop-btn {
+    padding: 11px 30px;
+    font-size: 14px;
+    bottom: 25px;
+  }
+}
+
+
+
+
+
+
+
+/* ------------------------------
+   SECOND-LAST SECTION BASE
+--------------------------------*/
+.second-last {
+  position: relative;
+  height: 500px !important;
+  overflow: hidden;
+}
+
+.second-last-img {
+  width: 100%;
+  height: 500px !important;
+
+
+
+
+ 
+}
+
+/* ------- Desktop & Large Screens ------- */
+.second-last-content {
+  position: absolute;
+  top: 50%;
+  left: 10%; /* 👈 Move content to left */
+  transform: translateY(-50%);
+  text-align: left;
+  width: auto;
+  max-width: 600px;
+  padding: 0 20px;
+  z-index: 2;
+}
+
+.second-last-content h1 {
+  font-size: 60px;
+  color: #FFFC5C;
+  line-height: 1.1;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  font-weight: 400;
+}
+
+.second-last-content .line1,
+.second-last-content .line2 {
+  display: block;
+}
+
+.second-last-content p {
+  font-size: 18px;
+  color: #FFFC5C;
+  margin-bottom: 30px;
+  font-weight: 300;
+}
+
+.second-last-content .shop-btn {
+  background-color: #000;
+  color: #FFFC5C;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.second-last-content .shop-btn:hover {
+  background-color: #444;
+}
+
+/* ------------------------------
+   MOBILE RESPONSIVE STYLING
+--------------------------------*/
+@media (max-width: 767px) {
+  .second-last {
+    height: 500px;
+  }
+
+  .second-last-content {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 50px;
+    height: 100%;
+    text-align: center;
+  }
+
+  .second-last-content h1 {
+    font-size: 50px !important;
+    margin-bottom: 12px;
+    white-space: nowrap;
+  }
+
+  .second-last-content .line1,
+  .second-last-content .line2 {
+    display: inline;
+  }
+
+  .second-last-content p {
+    font-size: 15px !important;
+    margin-bottom: 20px;
+    flex-grow: 1;
+  }
+
+  /* SHOP NOW Button - Fixed at Bottom */
+  .second-last-content .shop-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 35px;
+    font-size: 15px;
+    z-index: 10;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+  .second-last-content h1 {
+    font-size: 28px;
+  }
+  .second-last-content p {
+    font-size: 12px;
+  }
+  .second-last-content .shop-btn {
+    padding: 11px 30px;
+    font-size: 14px;
+    bottom: 25px;
+  }
+}
 
