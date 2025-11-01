@@ -58,11 +58,11 @@
           </li>
 
           <li class="nav-item">
-              <a class="nav-link {{ request()->routeIs('reviews.*') ? 'active bg-dark text-white' : 'text-dark' }}" 
-                href="{{ route('admin.product.reviews.index') }}">
-                  <i class="material-symbols-rounded opacity-5">reviews</i>
-                  <span class="nav-link-text ms-1">Reviews</span>
-              </a>
+            <a class="nav-link {{ request()->routeIs('admin.product.reviews.*') ? 'active bg-dark text-white' : 'text-dark' }}" 
+              href="{{ route('admin.product.reviews.index') }}">
+                <i class="material-symbols-rounded opacity-5">reviews</i>
+                <span class="nav-link-text ms-1">Reviews</span>
+            </a>
           </li>
           
          <li class="nav-item">
@@ -74,7 +74,7 @@
         </li>
 
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('admin.customers.top') ? 'active bg-dark text-white' : 'text-dark' }}"
+          <a class="nav-link {{ request()->routeIs('admin.reports.top-customers') ? 'active bg-dark text-white' : 'text-dark' }}"
             href="{{ route('admin.reports.top-customers') }}">
               <i class="material-symbols-rounded opacity-5">star</i>
               <span class="nav-link-text ms-1">Top Customers</span>
@@ -98,21 +98,24 @@
         </li>
 
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('admin.country.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.countries.index') }}">
+          <a class="nav-link {{ request()->routeIs('admin.countries.*') ? 'active bg-dark text-white' : 'text-dark' }}" 
+            href="{{ route('admin.countries.index') }}">
             <i class="material-symbols-rounded opacity-5">public</i>
             <span class="nav-link-text ms-1">Country</span>
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('admin.country.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.states.index') }}">
+          <a class="nav-link {{ request()->routeIs('admin.states.*') ? 'active bg-dark text-white' : 'text-dark' }}" 
+            href="{{ route('admin.states.index') }}">
             <i class="material-symbols-rounded opacity-5">map</i>
             <span class="nav-link-text ms-1">States</span>
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('admin.city.*') ? 'active bg-dark text-white' : 'text-dark' }}" href="{{ route('admin.cities.index') }}">
+          <a class="nav-link {{ request()->routeIs('admin.cities.*') ? 'active bg-dark text-white' : 'text-dark' }}" 
+            href="{{ route('admin.cities.index') }}">
             <i class="material-symbols-rounded opacity-5">location_city</i>
             <span class="nav-link-text ms-1">City</span>
           </a>

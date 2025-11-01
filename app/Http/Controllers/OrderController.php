@@ -123,7 +123,20 @@ class OrderController extends Controller
     }
     public function myOrders()
     {
-        $orders = Order::where('user_id', auth()->id())->latest()->get();
+        $orders = Order::with('items.product')
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->get();
+
         return view('home.MyOrders', compact('orders'));
+    }
+
+    public function cancel($id)
+    {
+        $order = Order::where('user_id', auth()->id())->findOrFail($id);
+        $order->status = 'Cancelled';
+        $order->save();
+
+        return back()->with('success', 'Order cancelled successfully.');
     }
 }
