@@ -391,9 +391,12 @@
       }
 
       .hero-img {
-        height: 85vh;
-        margin-top: -2% !important;
-        right: 10px;
+        
+        height: 70vh;
+        margin-top: -8% !important;
+        position: relative;
+      
+        width: 80% !important;
       }
 
       .hero-content {
@@ -408,20 +411,20 @@
       }
 
       .hero-content h1 {
-        font-size: 70px !important;
+        font-size: 50px !important;
         line-height: 1;
       }
 
       .hero-btn {
         position: absolute;
-        top: 210%;
+        top: 250%;
         left: 40% !important;
         transform: translateX(-50%);
       }
 
       .indicators-wrapper {
         position: absolute;
-        top: 240%;
+        top: 280%;
         left: 35%;
         transform: translateX(-50%);
         width: 100%;

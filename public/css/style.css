@@ -15,30 +15,70 @@
       font-family: 'Cinzel Decorative', serif;
     }
 
-    /* Navbar Base */
-    .navbar {
-      width: 97%;
-     
+   /* =========================================================
+   🔹 Navbar Base (Desktop)
+========================================================= */
+.navbar {
+  width: 97%;
+  background-color: #343a40;
+  border-radius: 0 0 20px 0px;
+  padding: 10px 20px;
+}
 
-      background-color: #343a40;
-      border-radius: 0 0 20px 0px;
-    }
+.nav-link {
+  color: #fff !important;
+  font-size: 16px;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
 
-    .nav-link {
-      color: #fff !important;
-    
-    }
+.nav-link:hover {
+  color: #ddd !important;
+}
 
-    .navbar-icons i {
-      font-size: 1.4rem;
-      color: #fff;
-      cursor: pointer;
-    }
+.navbar-icons i {
+  font-size: 1.4rem;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
 
-    /* CSS: hide the default dropdown caret added by .dropdown-toggle::after */
-    .navbar .dropdown-toggle::after {
-      display: none;
-    }
+.navbar-icons i:hover {
+  color: #ffb6c1;
+}
+
+/* Hide Bootstrap dropdown caret */
+.navbar .dropdown-toggle::after {
+  display: none;
+}
+
+/* =========================================================
+   🔹 Mobile Responsive Navbar
+========================================================= */
+@media screen and (max-width: 768px) {
+  .navbar {
+    width: 97%;
+    padding: 0px 0px;
+    border-radius: 0 0 20px 0px;
+  }
+
+  .nav-link {
+    margin-top: 10px !important;
+    font-size: 11px !important; /* smaller text */
+    font-weight: 300 !important;
+  }
+
+  .navbar-icons i {
+    font-size: 1rem !important; /* smaller icons */
+  }
+
+  /* Optional: tighter spacing in nav items */
+  .navbar-nav {
+    gap: 7px !important;
+  }
+}
+
 
 
 
@@ -77,25 +117,31 @@
       color: #ddd;
     }
 
-    @media (max-width: 768px) {
-      .brand-navbar ul {
-        padding: 0 20px;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-      }
+@media (max-width: 768px) {
+  .brand-navbar ul {
+    flex-wrap: nowrap !important; /* ❌ line break disable */
+    gap: 2px !important; /* 🔹 less spacing between items */
+    text-align: left !important;
+    overflow-x: auto; /* 🔹 allow horizontal scroll if overflow */
+    white-space: nowrap; /* 🔹 keep all items in one line */
+    padding: 0px !important;
+  }
 
-      .brand-navbar ul li {
-        font-size: 14px;
-      }
+  .brand-navbar ul li {
+    font-size: 10px !important; /* 🔹 smaller font */
+    display: inline-block; /* 🔹 keeps inline structure */
+    
+  }
 
-      .hero-text h1 {
-        font-size: 3.7rem;
-      }
-      .hero-image {
-        height: 100vh;
-      }
-    }
+  .hero-text h1 {
+    font-size: 0.9rem !important; /* 🔹 smaller heading */
+  }
+
+  .hero-image {
+    height: 90vh !important; /* 🔹 slightly smaller image height */
+  }
+}
+
 
 
 
