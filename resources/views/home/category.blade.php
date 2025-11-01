@@ -34,201 +34,6 @@
 
       <div class="row g-4 px-3" >
         <!-- Left Column: Filters / Small Images -->
-        {{-- <div class="col-12 col-md-3">
-          <div class="filter-column border bg-white p-3" style="border-radius: 20px; background-color: #ffe6f0 !important;">
-            <!-- Header: Title + Filter Button -->
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="mb-0 fount">Filters</h5>
-
-              <!-- Filter Button -->
-              <button class="btn d-flex align-items-center justify-content-center p-0"
-                style="width:40px; height:40px; border-radius:50%; border:none; background-color:#ffe6f0; color:black;">
-                <i class="bi bi-sliders2-vertical fs-5"></i>
-              </button>
-            </div>
-
-            <!-- Separator Line -->
-            <div class="mb-3" style="height: 1px; background-color: #000;"></div>
-
-            <!-- Filter List -->
-            @if(isset($allCategories))
-            <div class="mb-3">
-              <h6 class="fount">Category</h6>
-              <ul class="list-unstyled mb-0">
-                @foreach($allCategories as $cat)
-                  <li class="d-flex justify-content-between align-items-center py-2">
-                    <a href="{{ route('home.category', $cat->id) }}" class="text-decoration-none text-dark">{{ $cat->category }}</a>
-                    <i class="bi bi-chevron-right"></i>
-                  </li>
-                @endforeach
-                <!-- <li class="d-flex justify-content-between align-items-center py-2">
-                  Jeans
-                  <i class="bi bi-chevron-right"></i>
-                </li>
-                <li class="d-flex justify-content-between align-items-center py-2 ">
-                  Jackets
-                  <i class="bi bi-chevron-right"></i>
-                </li>
-
-                <li class="d-flex justify-content-between align-items-center py-2">
-                  Jeans
-                  <i class="bi bi-chevron-right"></i>
-                </li>
-                <li class="d-flex justify-content-between align-items-center py-2 ">
-                  Jackets
-                  <i class="bi bi-chevron-right"></i>
-                </li> -->
-                <!-- Add more filters as needed -->
-              </ul>
-            </div>
-            @endif
-
-            <div class="mb-3" style="height: 1px; background-color: #000;"></div>
-            
-            <div class="mb-4">
-              <form method="GET" action="{{ url('category') }}">
-                <!-- Keep brand and category in request -->
-                <input type="hidden" name="brand" value="{{ request('brand') }}">
-                @if(isset($category))
-                  <input type="hidden" name="category_id" value="{{ $category->id }}">
-                @endif
-
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <h6 class="fount mb-0">Price</h6>
-                  <i class="bi bi-chevron-up"></i>
-                </div>
-
-                <div class="price-slider-container position-relative mb-2" style="height: 40px;">
-                  <!-- Min Thumb -->
-                  <input type="range" min="0" max="1000" value="{{ request('min_price', 0) }}" id="minRange" class="dual-range">
-                  <!-- Max Thumb -->
-                  <input type="range" min="0" max="1000" value="{{ request('max_price', 1000) }}" id="maxRange" class="dual-range">
-                </div>
-
-                <div class="d-flex justify-content-between" style="width: 80%; margin: auto;">
-                  <span id="minPrice">${{ request('min_price', 8) }}</span>
-                  <span id="maxPrice">${{ request('max_price', 100) }}</span>
-                </div>
-
-                <!-- Hidden inputs to submit -->
-                <input type="hidden" id="minRangeInput" name="min_price" value="{{ request('min_price', 8) }}">
-                <input type="hidden" id="maxRangeInput" name="max_price" value="{{ request('max_price', 100) }}">
-
-                <button type="submit" class="btn btn-sm btn-primary mt-2 w-100">Apply Filter</button>
-              </form>
-            </div>
-
-            <div class="mb-3" style="height: 1px; background-color: #000;"></div>
-
-            <!-- Colors -->
-            @if(isset($colors) && count($colors))
-            <div class="mb-3">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <h6 class="mb-0">Colors</h6>
-                <i class="bi bi-chevron-up"></i>
-              </div>
-
-              <!-- Color Circles -->
-              <div class="d-flex justify-content-between">
-                @foreach($colors as $color)
-                  <span class="color-circle {{ request('color') == $color ? 'selected' : '' }}" 
-                    style="background-color: {{ $color }};">
-                    @if(request('color') == $color)
-                      <i class="bi bi-check text-white" style="font-size: 20px;"></i>
-                    @endif
-                  </span>
-                @endforeach
-                  <!-- <i class="bi bi-check text-white" style="font-size: 20px;"></i>
-                </span>
-                <span class="color-circle" style="background-color: #999999;"></span>
-                <span class="color-circle" style="background-color: #7A0E55;"></span>
-                <span class="color-circle" style="background-color: white;"></span>
-                <span class="color-circle" style="background-color: #000000;"></span> -->
-              </div>
-            </div>
-            @endif
-
-            <!-- Sizes -->
-            @if(isset($sizes) && count($sizes))
-            <div class="mb-3">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <h6 class="mb-0 fount">Size</h6>
-                <i class="bi bi-chevron-up"></i>
-              </div>
-
-              <div class="">
-                <div class="d-flex gap-3 mb-2">
-                  @foreach($sizes as $size)
-                    <button type="button" class="size-btn {{ request('size') == $size ? 'bg-dark text-white' : '' }}" style="background-color: #dddbdbff;">
-                      {{ $size }}
-                    </button>
-                  @endforeach
-                </div>
-                <!-- <div class="d-flex gap-3 mb-2">
-                  <button class="size-btn" style="background-color: #dddbdbff;">Small</button>
-                  <button class="size-btn" style="background-color: #dddbdbff;">Medium</button>
-                </div>
-                <div class="d-flex gap-3 mb-2">
-                  <button class="size-btn bg-dark text-white">Large</button>
-                  <button class="size-btn" style="background-color: #dddbdbff;">X-Large</button>
-                </div>
-                <div class="d-flex gap-3 mb-2">
-                  <button class="size-btn" style="background-color: #dddbdbff;">XX-Large</button>
-                  <button class="size-btn" style="background-color: #dddbdbff;">3X-Large</button>
-                </div>
-                <div class="d-flex gap-3 mb-2">
-                  <button class="size-btn" style="background-color: #dddbdbff;">4X-Large</button>
-                </div> -->
-              </div>
-            </div>
-            <div class="mb-3" style="height: 1px; background-color: #000;"></div>
-            @endif
-
-
-            <!-- Dress Styles -->
-            @if(isset($dressStyles) && count($dressStyles))
-            <div class="mb-3">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <h6 class="mb-0 fount">Dress Style</h6>
-                <i class="bi bi-chevron-up"></i>
-              </div>
-
-              <div>
-                <ul class="list-unstyled mb-0">
-                  @foreach($dressStyles as $style)
-                    <li class="d-flex justify-content-between align-items-center py-2">
-                      <a href="{{ url()->current() }}?style={{ $style }}" class="text-decoration-none text-dark">{{ $style }}</a>
-                      <i class="bi bi-chevron-right"></i>
-                    </li>
-                  @endforeach
-                  <!-- <li class="d-flex justify-content-between align-items-center py-2">
-                    Formal
-                    <i class="bi bi-chevron-right"></i>
-                  </li>
-                  <li class="d-flex justify-content-between align-items-center py-2">
-                    Party
-                    <i class="bi bi-chevron-right"></i>
-                  </li>
-                  <li class="d-flex justify-content-between align-items-center py-2">
-                    Gym
-                    <i class="bi bi-chevron-right"></i>
-                  </li> -->
-                  <!-- Add more filters as needed -->
-                </ul>
-              </div>
-            </div>
-            @endif
-
-
-            <!-- Apply Filter Button -->
-            <div class="text-center my-3">
-              <button class="apply-btn" type="submit">Apply Filter</button>
-            </div>
-
-
-          </div>
-        </div> --}}
-
         <!-- Filter Sidebar -->
         <div class="col-12 col-md-3">
           <div class="filter-column border bg-white p-3" style="border-radius: 20px; background-color: #ffe6f0 !important;">
@@ -318,19 +123,6 @@
                 <div class="mb-3" style="height: 1px; background-color: #000;"></div>
               @endif
 
-              {{-- <div class="d-flex justify-content-between">
-                @foreach($colors as $color)
-                  <label class="color-circle {{ request('color') == $color ? 'selected' : '' }}" 
-                        style="background-color: {{ $color }}; cursor:pointer;">
-                    <input type="radio" name="color" value="{{ $color }}" class="d-none" {{ request('color') == $color ? 'checked' : '' }}>
-                    @if(request('color') == $color)
-                      <i class="bi bi-check text-white" style="font-size: 20px;"></i>
-                    @endif
-                  </label>
-                @endforeach
-              </div> --}}
-
-
               <!-- ================== SIZE FILTER ================== -->
               @if(isset($sizes) && count($sizes))
                 <div class="mb-3">
@@ -352,18 +144,6 @@
                 </div>
                 <div class="mb-3" style="height: 1px; background-color: #000;"></div>
               @endif
-
-              {{-- <div class="d-flex justify-content-between">
-                @foreach($colors as $color)
-                  <label class="color-circle {{ request('color') == $color ? 'selected' : '' }}" 
-                        style="background-color: {{ $color }}; cursor:pointer;">
-                    <input type="radio" name="color" value="{{ $color }}" class="d-none" {{ request('color') == $color ? 'checked' : '' }}>
-                    @if(request('color') == $color)
-                      <i class="bi bi-check text-white" style="font-size: 20px;"></i>
-                    @endif
-                  </label>
-                @endforeach
-              </div> --}}
 
               <!-- ================== DRESS STYLE FILTER ================== -->
               @if(isset($dressStyles) && count($dressStyles))
@@ -387,17 +167,6 @@
                 </div>
                 <div class="mb-3" style="height: 1px; background-color: #000;"></div>
               @endif
-
-              {{-- <ul class="list-unstyled mb-0">
-                @foreach($dressStyles as $style)
-                  <li class="d-flex justify-content-between align-items-center py-2">
-                    <label class="w-100">
-                      <input type="checkbox" name="style[]" value="{{ $style }}" class="d-none" {{ (is_array(request('style')) && in_array($style, request('style'))) ? 'checked' : '' }}>
-                      <span class="text-dark">{{ $style }}</span>
-                    </label>
-                  </li>
-                @endforeach
-              </ul> --}}
 
               <!-- Submit Button -->
               <div class="text-center my-3">
@@ -436,14 +205,16 @@
 
               <!-- Sort Dropdown -->
               <div class="sort-dropdown my-2" style="max-width: 250px; position: relative;">
-                <form method="GET" action="{{ url('category') }}">
-                  <!-- Preserve current filters -->
-                  <input type="hidden" name="brand" value="{{ request('brand') }}">
-                  <input type="hidden" name="min_price" value="{{ request('min_price', 8) }}">
-                  <input type="hidden" name="max_price" value="{{ request('max_price', 100) }}">
-                  @if(isset($category))
-                    <input type="hidden" name="category_id" value="{{ $category->id }}">
-                  @endif
+                <form method="GET" action="{{ url()->current() }}">
+                  @foreach(request()->except('sort') as $key => $value)
+                      @if(is_array($value))
+                          @foreach($value as $v)
+                              <input type="hidden" name="{{ $key }}[]" value="{{ $v }}">
+                          @endforeach
+                      @else
+                          <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                      @endif
+                  @endforeach
 
                   <select class="form-select form-select-sm" name="sort" onchange="this.form.submit()">
                     <option value="" {{ request('sort') == '' ? 'selected' : '' }}>Sort by: Most Popular</option>
