@@ -92,10 +92,12 @@ class ProductVariant extends Model
             $value = $this->$field ?? null;
 
             // Skip if already stored as translation array
-            if (is_array($value) && isset($value['en'], $value['ar'])) continue;
+            if (is_array($value) && isset($value['en'], $value['ar']))
+                continue;
 
             // Skip if empty
-            if (empty($value)) continue;
+            if (empty($value))
+                continue;
 
             // Convert plain string into EN+AR array
             $this->$field = TranslationHelper::translateToArabic($value);
@@ -107,7 +109,8 @@ class ProductVariant extends Model
      */
     public function getTypeAttribute($value)
     {
-        if (is_null($value)) return null;
+        if (is_null($value))
+            return null;
         $decoded = is_array($value) ? $value : json_decode($value, true);
         $locale = App::getLocale();
         return $decoded[$locale] ?? $decoded['en'] ?? null;
@@ -115,7 +118,8 @@ class ProductVariant extends Model
 
     public function getNameAttribute($value)
     {
-        if (is_null($value)) return null;
+        if (is_null($value))
+            return null;
         $decoded = is_array($value) ? $value : json_decode($value, true);
         $locale = App::getLocale();
         return $decoded[$locale] ?? $decoded['en'] ?? null;

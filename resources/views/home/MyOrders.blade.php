@@ -149,79 +149,78 @@
     @forelse($orders as $order)
     <div class="row g-3">
       <!-- Left: Order List -->
-      <div class="col-md-8" >
+      <div class="col-md-8">
         <div class="order-box" style="border: #000 solid 1px; border-radius: 20px;">
-          <!-- Item 1 -->
           @foreach($order->items as $item)
           <div class="order-item mb-3">
-            {{-- <div class="remove-btn"><i class="bi bi-trash3-fill"></i></div> --}}
-            <img src="{{ asset('storage/' . ($item->product->image ?? 'no-image.png')) }}" class="order-img">
+            
+            @php
+              $product = $item->product;
+              $imageUrl = asset('uploads/products/no-image.png');
+
+              if ($product && $product->variants->isNotEmpty()) {
+                  $query = $product->variants();
+
+                  // Only filter if color/size is NOT 'default' or null
+                  $color = $item->color;
+                  $size  = $item->size;
+
+                  if ($color && $color !== 'default') {
+                      $query->where('color', $color);
+                  }
+                  if ($size && $size !== 'default') {
+                      $query->where('size', $size);
+                  }
+
+                  $variant = $query->first();
+
+                  if ($variant && $variant->image) {
+                      $imageUrl = asset('uploads/products/' . basename($variant->image));
+                  } elseif ($product->image) {
+                      $imageUrl = asset('uploads/products/' . basename($product->image));
+                  }
+              }
+            @endphp
+
+            <img src="{{ $imageUrl }}" 
+                alt="{{ $product->title ?? 'Product' }}" 
+                class="order-img">
+
             <div class="order-details">
-              <h6 class="fount">{{ $item->product->title ?? 'Unknown Product' }}t</h6>
-              <p> <b>Size:</b> {{ $item->size ?? 'N/A' }}</p>
-              <p> <b>Color:</b> {{ $item->color ?? 'N/A' }}</p>
+              <h6 class="fount">{{ $product->title ?? 'Unknown Product' }}</h6>
+              <p><b>Size:</b> {{ $item->size === 'default' ? 'Default' : ($item->size ?: 'N/A') }}</p>
+              <p><b>Color:</b> {{ $item->color === 'default' ? 'Default' : ($item->color ?: 'N/A') }}</p>
               <div class="price-quantity">
                 <div class="price">${{ number_format($item->price, 2) }}</div>
                 <div class="quantity">{{ $item->quantity }}</div>
               </div>
             </div>
           </div>
+
           @if(!$loop->last)
             <div class="mt-3 mb-3" style="height: 1px; background-color: #000;"></div>
           @endif
           @endforeach
-
-          {{-- <!-- Item 2 -->
-          <div class="order-item">
-            <div class="remove-btn"><i class="bi bi-trash3-fill"></i></div>
-            <img src="images/image.png" alt="Jeans" class="order-img">
-            <div class="order-details">
-              <h6 class="fount">Checkered Shirt</h6>
-              <p><b>Size:</b> Medium</p>
-              <p><b>Color:</b>  Red</p>
-              <div class="price-quantity">
-                <div class="price">$130</div>
-                <div class="quantity">1</div>
-              </div>
-            </div>
-          </div>
-           <div class="mt-3 mb-3" style="height: 1px; background-color: #000;"></div>
-
-          <!-- Item 3 -->
-          <div class="order-item">
-            <div class="remove-btn"><i class="bi bi-trash3-fill"></i></div>
-            <img src="images/769b9d60ff941dde9bc0e54431b8d8fe3182f5e9.png" alt="Jeans" class="order-img">
-            <div class="order-details">
-              <h6 class="fount">Skinny Fit Jeans</h6>
-              <p ><b>Size:</b> Free</p>
-              <p> <b>Color:</b> Blue</p>
-              <div class="price-quantity">
-                <div class="price">$280</div>
-                <div class="quantity">1</div>
-              </div>
-            </div>
-          </div>
-           <div class="mt-3 mb-3" style="height: 1px; background-color: #000;"></div> --}}
         </div>
       </div>
 
-      
-
       <!-- Right: Order Summary -->
-      <div class="col-md-4" >
+      <div class="col-md-4">
         <div class="summary-box" style="border: #000 solid 1px; border-radius: 20px;">
           <h5 class="fount">Order Summary</h5>
           <p class="fount"><span>Subtotal</span> <span>${{ number_format($order->subtotal, 2) }}</span></p>
-          <p class="fount"><span>Discount</span> <span>${{ number_format($order->discount, 2) }}</span></p>
+          <p class="fount"><span>Discount</span> <span class="text-danger">-${{ number_format($order->discount, 2) }}</span></p>
           <p class="fount"><span>Payment Method</span> <span>{{ $order->payment_method }}</span></p>
           <p class="fount total"><span>Total</span> <span>${{ number_format($order->total_amount, 2) }}</span></p>
-          <form action="{{ route('order.cancel', $order->id) }}" method="POST">
+          <form action="{{ route('order.cancel', $order->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel this order?')">
             @csrf
-            <button type="submit" class="cancel-btn">Cancel Order</button>
+            <button type="submit" class="cancel-btn w-100">Cancel Order</button>
           </form>
         </div>
       </div>
     </div>
+
+    <hr class="my-5">
     @empty
       <p class="text-center">You have no orders yet.</p>
     @endforelse

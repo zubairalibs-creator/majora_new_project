@@ -175,6 +175,7 @@
   </section>
 
   <!-- Feedback Display Section -->
+  @unless($feedbacks->isEmpty())
   <section class="py-5" style="background-color: #ffe6f0;">
     <div class="container text-center">
       <h3 class="mb-4 fount">What Our Customers Say</h3>
@@ -209,7 +210,7 @@
       </div>
     </div>
   </section>
-
+  @endunless
 
 
   <!-- Footer -->

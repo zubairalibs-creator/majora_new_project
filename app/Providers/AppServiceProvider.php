@@ -21,21 +21,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer('*', function ($view) {
-            // ✅ Cart item count
-            $cart = session('cart', []);
-            $uniqueProductCount = count($cart);
+        // View::composer(['master.home_navbar', 'master.navbar'], function ($view) {
+        //     $cart = session('cart', []);
+        //     $uniqueProductCount = count($cart);
 
-            // ✅ Categories for navbar (use 'category' column)
-            $categories = Category::where('status', 1)
-                ->orderBy('category', 'asc')
-                ->get();
+        //     $categories = Category::where('status', 1)
+        //         ->orderBy('category', 'asc')
+        //         ->get();
 
-            // ✅ Pass both to all views
-            $view->with([
-                'uniqueProductCount' => $uniqueProductCount,
-                'categories' => $categories,
-            ]);
-        });
+        //     $view->with([
+        //         'uniqueProductCount' => $uniqueProductCount,
+        //         'categories' => $categories,
+        //     ]);
+        // });
     }
 }

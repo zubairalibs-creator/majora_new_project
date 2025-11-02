@@ -147,8 +147,19 @@ class HomeController extends Controller
         $allVariants = $allVariants->get();
 
         $colors = $allVariants->where('type', 'Color')->pluck('name')->unique()->values();
-        $sizes = $allVariants->where('type', 'Size')->pluck('name')->unique()->values();
+        $sizes = $allVariants->where('type', 'Size')
+          ->pluck('name')
+          ->map(fn($s) => trim($s)) // remove extra spaces
+          ->unique()
+          ->values();
         $dressStyles = $allVariants->where('type', 'Style')->pluck('name')->unique()->values();
+
+        // AJAX REQUEST → Sirf products return karo
+        if ($request->ajax() || $request->wantsJson()) {
+            return view('home.category', compact(
+                'products', 'brand', 'category', 'colors', 'sizes', 'dressStyles', 'allCategories'
+            ))->fragment('products-container');
+        }
 
         return view('home.category', compact(
             'brands', 'categories', 'products', 'brand', 'category',
@@ -205,37 +216,41 @@ class HomeController extends Controller
 
     public function search(Request $request)
     {
-        try {
-            $query = $request->get('query');
+        $query = $request->input('query');
 
-            if (!$query) {
-                return response()->json([]);
+        if (!$query) {
+            return response()->json(['error' => 'No query provided.'], 400);
+        }
+
+        // Fetch matching products
+        $products = Product::with('variants')
+            ->where('title', 'LIKE', "%{$query}%")
+            ->orWhere('description', 'LIKE', "%{$query}%")
+            ->get();
+
+        // Map to include variant image if exists
+        $results = $products->map(function ($product) {
+            $variantImage = optional($product->variants->first())->image;
+
+            if ($variantImage) {
+                $image = asset('uploads/products/' . basename($variantImage));
+            } elseif ($product->image) {
+                $image = asset('uploads/products/' . basename($product->image));
+            } else {
+                $image = asset('uploads/products/no-image.png');
             }
 
-            // ✅ Search products + load variants safely
-            $products = Product::with('variants')
-                ->where('product_name', 'like', "%{$query}%")
-                ->orWhere('description', 'like', "%{$query}%")
-                ->take(10)
-                ->get();
+            return [
+                'id' => $product->id,
+                'title' => $product->title,
+                'price' => $product->price,
+                'image' => $image,
+                'slug' => $product->slug ?? '#'
+            ];
+        });
 
-            // ✅ Format results safely
-            $results = $products->map(function ($product) {
-                $variantImage = optional($product->variants->first())->image;
-                return [
-                    'id' => $product->id,
-                    'product_name' => $product->product_name,
-                    'price' => $product->price ?? 'N/A',
-                    'image' => $variantImage ?? 'no-image.jpg',
-                ];
-            });
-
-            return response()->json($results);
-        } catch (\Exception $e) {
-            // Log the real issue
-            \Log::error('Search error: '.$e->getMessage());
-            return response()->json(['error' => $e->getMessage()], 500);
-        }
+        return response()->json(['products' => $results]);
     }
+
 
 }

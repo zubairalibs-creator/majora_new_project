@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Coupon;
+use App\Models\ProductVariant; 
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Mail\OrderPlacedMail;
@@ -18,6 +19,7 @@ class OrderController extends Controller
 {
     public function placeOrder(Request $request)
     {
+        // dd(Session::get('cart'));
         $cart = Session::get('cart', []);
         if (empty($cart)) {
             return back()->with('error', 'Your cart is empty!');
@@ -98,7 +100,6 @@ class OrderController extends Controller
                 'size' => $item['size'] ?? null,
                 'quantity' => $item['quantity'],
                 'price' => $item['price'],
-                'variant_image' => $item['variant_image'] ?? null,
             ]);
         }
 
@@ -121,9 +122,10 @@ class OrderController extends Controller
 
         return redirect()->route('order.success');
     }
+
     public function myOrders()
     {
-        $orders = Order::with('items.product')
+        $orders = Order::with(['items.product.variants'])
             ->where('user_id', auth()->id())
             ->latest()
             ->get();

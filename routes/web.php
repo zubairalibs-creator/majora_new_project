@@ -52,6 +52,7 @@ Route::get('/checkout', [HomeController::class, 'checkout'])->name('home.checkou
 Route::get('/order-success', function () {
     return view('home.OrderCompletePage');
 })->name('order.success');
+Route::post('/order/cancel/{id}', [OrderController::class, 'cancel'])->name('order.cancel');
 // 🧑‍💻 Dashboard
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {

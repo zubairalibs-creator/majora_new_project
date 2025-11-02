@@ -163,8 +163,6 @@
         </ul>
     </div>
 
-    @if(session('success'))<script>alert("{{ session('success') }}");</script>@endif
-
     <div class="container-fluid" style="padding:30px;padding-top:0;">
         <div class="row align-items-start justify-content-center g-4">
 
@@ -568,6 +566,30 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById(`modalRating${val}`).checked = true;
     }));
 });
+</script>
+<!-- SweetAlert CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    @if (session('success'))
+        Swal.fire({
+            title: "Success!",
+            text: @json(session('success')),
+            icon: "success",
+             timer: 2000,
+            showConfirmButton: 'ok'
+        });
+    @endif
+
+    @if (session('error'))
+        Swal.fire({
+            title: "Error!",
+            text: @json(session('error')),
+            icon: "error",
+            timer: 2000,
+            confirmButtonText: "OK"
+        });
+    @endif
 </script>
 </body>
 </html>
