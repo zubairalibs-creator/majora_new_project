@@ -147,6 +147,7 @@
     <h4 class="mb-4 fount">My Orders</h4>
     
     @forelse($orders as $order)
+    @if($order->status !== 'Cancelled')
     <div class="row g-3">
       <!-- Left: Order List -->
       <div class="col-md-8">
@@ -212,21 +213,50 @@
           <p class="fount"><span>Discount</span> <span class="text-danger">-${{ number_format($order->discount, 2) }}</span></p>
           <p class="fount"><span>Payment Method</span> <span>{{ $order->payment_method }}</span></p>
           <p class="fount total"><span>Total</span> <span>${{ number_format($order->total_amount, 2) }}</span></p>
-          <form action="{{ route('order.cancel', $order->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel this order?')">
+          @if($order->status !== 'Cancelled')
+          <form action="{{ route('order.cancel', $order->id) }}" method="POST" class="cancel-order-form">
             @csrf
             <button type="submit" class="cancel-btn w-100">Cancel Order</button>
           </form>
+          @endif
         </div>
       </div>
     </div>
 
     <hr class="my-5">
+      @endif
     @empty
       <p class="text-center">You have no orders yet.</p>
     @endforelse
   </div>
 
    @include('master.footer')
+  <script>
+    document.querySelectorAll('.cancel-order-form').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!confirm('Are you sure you want to cancel this order?')) return;
 
+            const orderRow = this.closest('.order-row');
+            const hr = orderRow.nextElementSibling;
+
+            fetch(this.action, {
+                method: 'POST',
+                body: new FormData(this),
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    orderRow.remove();
+                    if (hr && hr.tagName === 'HR') hr.remove();
+                }
+            }).catch(() => {
+                alert('Failed to cancel order. Please try again.');
+            });
+        });
+    });
+  </script>
 </body>
 </html>

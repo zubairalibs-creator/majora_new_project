@@ -216,3 +216,23 @@ document.getElementById('searchForm').addEventListener('submit', function(e) {
     });
 });
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Listen for cart update events
+    window.addEventListener('cart-updated', function () {
+        fetch('{{ route("cart.count") }}')
+            .then(res => res.json())
+            .then(data => {
+                const badge = document.querySelectorAll('.cart-badge');
+                badge.forEach(b => {
+                    if (data.count > 0) {
+                        b.textContent = data.count;
+                        b.style.display = 'block';
+                    } else {
+                        b.style.display = 'none';
+                    }
+                });
+            });
+    });
+});
+</script>

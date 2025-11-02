@@ -46,7 +46,7 @@ Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
 Route::delete('/cart/remove/{key}', [CartController::class, 'remove'])->name('cart.remove');
 Route::put('/cart/update/{key}', [CartController::class, 'update'])->name('cart.update');
 Route::post('/cart/apply-coupon', [CartController::class, 'applyCoupon'])->name('cart.applyCoupon');
-
+Route::get('/cart/count', [CartController::class, 'getCount'])->name('cart.count');
 // Checkout page
 Route::get('/checkout', [HomeController::class, 'checkout'])->name('home.checkout');
 Route::get('/order-success', function () {

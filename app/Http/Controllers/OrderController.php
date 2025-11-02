@@ -127,6 +127,7 @@ class OrderController extends Controller
     {
         $orders = Order::with(['items.product.variants'])
             ->where('user_id', auth()->id())
+            ->where('status', '!=', 'Cancelled')  // YE ADD KARO
             ->latest()
             ->get();
 
@@ -136,7 +137,7 @@ class OrderController extends Controller
     public function cancel($id)
     {
         $order = Order::where('user_id', auth()->id())->findOrFail($id);
-        $order->status = 'Cancelled';
+        $order->status = 'Cancelled';  // YE HAI
         $order->save();
 
         return back()->with('success', 'Order cancelled successfully.');

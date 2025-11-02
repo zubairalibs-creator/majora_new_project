@@ -270,4 +270,10 @@ class CartController extends Controller
         return ['cartHtml' => $cartHtml, 'summaryHtml' => $summaryHtml];
     }
 
+    public function getCount()
+    {
+        $cart = Session::get('cart', []);
+        return response()->json(['count' => count($cart)]);
+    }
+
 }
