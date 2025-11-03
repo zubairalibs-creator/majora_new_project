@@ -54,9 +54,17 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        $user = Auth::user();
+        
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
+        // ✅ Redirect based on user type
+        if ($user && $user->email === 'admin@gmail.com') {
+            // Admin logout redirect
+            return redirect('/admin/login');
+        }
 
         return redirect('/login');
     }

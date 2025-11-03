@@ -111,8 +111,14 @@
 
   <div class="login-form-container">
     <h2><i class="bi bi-person-circle"></i><br>Admin Login</h2>
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            {{ $errors->first() }}
+        </div>
+    @endif
 
-    <form method="POST" action="#">
+    <form method="POST" action="{{ route('admin.login.submit') }}">
+      @csrf
       <div class="mb-3">
         <label for="email" class="form-label">Email address</label>
         <input type="email" class="form-control" id="email" name="email" placeholder="Enter email" required>
@@ -131,10 +137,6 @@
       <!-- Button is now perfectly centered with fixed width -->
       <button type="submit" class="btn btn-black">Log In</button>
     </form>
-
-    <div class="text-center mt-3">
-      <a href="#">Can't log in?</a>
-    </div>
 
     <div class="recaptcha-note">
       Secure Login with reCAPTCHA subject to Google <a href="#">Terms & Privacy</a>

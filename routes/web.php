@@ -14,7 +14,7 @@ use App\Http\Controllers\LocationController;
 use App\Http\Controllers\SocialLoginController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\ProductReviewController;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use App\Http\Controllers\Auth\AdminLoginController;
 
 // 🌐 Language Switcher
 Route::get('/lang/{lang}', function($lang){
@@ -22,6 +22,9 @@ Route::get('/lang/{lang}', function($lang){
     Session::put('locale', $lang);
     return redirect()->back();
 })->name('lang.switch');
+Route::get('/admin/login', [AdminLoginController::class, 'showLoginForm'])->name('admin.login');
+Route::post('/admin/login', [AdminLoginController::class, 'login'])->name('admin.login.submit');
+Route::post('/admin/logout', [AdminLoginController::class, 'logout'])->name('admin.logout');
 
 // 🏠 Home
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
