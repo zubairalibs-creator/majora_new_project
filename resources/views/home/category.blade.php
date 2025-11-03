@@ -179,10 +179,10 @@
                         <div class="d-flex align-items-center gap-2">
                             <p class="mb-0">{{ __('changed_lang.showing') }} {{ $products->count() }} {{ __('changed_lang.products') }}</p>
                             <select class="form-select form-select-sm" id="sortSelect" style="max-width: 200px;">
-                                <option value="">Most Popular</option>
-                                <option value="low_high" {{ request('sort')=='low_high'?'selected':'' }}>Low to High</option>
-                                <option value="high_low" {{ request('sort')=='high_low'?'selected':'' }}>High to Low</option>
-                                <option value="newest" {{ request('sort')=='newest'?'selected':'' }}>Newest</option>
+                                <option value="">{{ __('changed_lang.most_popular') }}</option>
+                                <option value="low_high" {{ request('sort')=='low_high'?'selected':'' }}> {{ __('changed_lang.low_high') }}</option>
+                                <option value="high_low" {{ request('sort')=='high_low'?'selected':'' }}>  {{ __('changed_lang.high_low') }}</option>
+                                <option value="newest" {{ request('sort')=='newest'?'selected':'' }}>{{ __('changed_lang.newest') }}</option>
                             </select>
                         </div>
                     </div>
@@ -226,7 +226,7 @@
                             </a>
                         </div>
                         @empty
-                        <p class="text-center col-12">No products found.</p>
+                        <p class="text-center col-12">{{ __('changed_lang.no_products_found') }}</p>
                         @endforelse
                     </div>
                 </div>

@@ -4,35 +4,35 @@
 @include('master.header')
 </head>
 <body style="background-color: #ffe6f0;">
-    
+
     @include('master.navbar')
-    
+
     <div class="container my-5">
         <div class="row g-4 d-flex">
             <ul class="d-flex align-items-center list-unstyled mb-3 flex-wrap px-3">
                 <li>
                     <a href="{{ route('home.index')}}" class="text-black text-decoration-none d-flex align-items-center">
-                        HOME <i class="bi bi-chevron-right mx-2"></i>
+                        {{ __('changed_lang.home') }} <i class="bi bi-chevron-right mx-2"></i>
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('home.cart')}}" class="text-black text-decoration-none d-flex align-items-center">
-                        Cart
+                        {{ __('changed_lang.cart') }}
                     </a>
                 </li>
             </ul>
             <!-- Cart Items -->
             <div class="col-12 col-md-7">
-                <h3 class=" fount mb-3">Your Cart</h3>
+                <h3 class=" fount mb-3">{{ __('changed_lang.your_cart') }}</h3>
                 <div id="cart-items" class="p-2" style="border-radius: 20px; border: solid 1px black;">
                     @forelse($cart as $key => $item)
                     <div class="cart-item d-flex p-3 mb-0 position-relative">
                         <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" width="100" height="100" style="border-radius: 10px; object-fit: cover;">
                         <div class="ms-3 flex-grow-1 d-flex flex-column justify-content-center">
                             <h6 class="mb-2">{{ $item['name'] }}</h6>
-                            <small><b>Size:</b> {{ $item['size'] }}</small>
-                            <small><b>Color:</b> {{ $item['color'] }}</small>
-                            <small><b>Quantity:</b> {{ $item['quantity'] }}</small>
+                            <small><b>{{ __('changed_lang.size') }}:</b> {{ $item['size'] }}</small>
+                            <small><b>{{ __('changed_lang.color') }}:</b> {{ $item['color'] }}</small>
+                            <small><b>{{ __('changed_lang.quantity') }}:</b> {{ $item['quantity'] }}</small>
                             <p class="mb-0 mt-3"><b>${{ number_format($item['price'], 2)  }}</b></p>
                         </div>
 
@@ -50,7 +50,7 @@
                     </div>
                     <div class="my-2" style="height: 1px; background: #000;"></div>
                     @empty
-                    <p class="text-center">Your cart is empty.</p>
+                    <p class="text-center">{{ __('changed_lang.your_cart_empty') }}</p>
                     @endforelse
                 </div>
             </div>
@@ -58,15 +58,15 @@
             <!-- Order Summary -->
             <div class="col-12 col-md-5">
                 <div id="order-summary" class="order-summary p-4 rounded-4 shadow-sm" style="border:1px solid #000;">
-                    <h4 class=" fount mb-4">Order Summary</h4>
-                    <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span>${{ $subtotal }}</span></div>
+                    <h4 class=" fount mb-4">{{ __('changed_lang.order_summary') }}</h4>
+                    <div class="d-flex justify-content-between mb-2"><span>{{ __('changed_lang.subtotal') }}</span><span>${{ $subtotal }}</span></div>
                     <div class="d-flex justify-content-between mb-2">
-                        <span>Discount ({{ $coupon['discount'] ?? 0 }}%)</span>
+                        <span>{{ __('changed_lang.discount') }} ({{ $coupon['discount'] ?? 0 }}%)</span>
                         <span class="text-danger">-${{ $discount }}</span>
                     </div>
-                    <div class="d-flex justify-content-between mb-2"><span>Delivery Fee</span><span>${{ $deliveryFee }}</span></div>
+                    <div class="d-flex justify-content-between mb-2"><span>{{ __('changed_lang.delivery_fee') }}</span><span>${{ $deliveryFee }}</span></div>
                     <hr>
-                    <div class="d-flex justify-content-between mb-3 fs-5"><span>Total</span><span>${{ $total }}</span></div>
+                    <div class="d-flex justify-content-between mb-3 fs-5"><span>{{ __('changed_lang.total') }}</span><span>${{ $total }}</span></div>
                     <hr>
                     <form id="coupon-form" action="{{ url('cart/apply-coupon') }}" method="POST" class="d-flex align-items-center mb-3">
                         @csrf
@@ -80,13 +80,13 @@
                         </div>
                         <button type="submit" class="apply-btn btn btn-dark rounded-pill px-4 py-2"
                                 style="width: 20%; height: 45px; white-space: nowrap;">
-                            Apply
+                            {{ __('changed_lang.apply') }}
                         </button>
                     </form>
 
                     @if(Session::has('coupon'))
                         <p class="text-success mb-2">
-                            Coupon Applied: <b>{{ Session::get('coupon')['code'] }}</b>
+                            {{ __('changed_lang.coupon_applied') }} <b>{{ Session::get('coupon')['code'] }}</b>
                             ({{ Session::get('coupon')['discount'] }}% OFF)
                         </p>
                     @endif
@@ -96,7 +96,7 @@
                             <button type="button" class="btn-close" style="top: -12%;" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     @endif
-                    <a href="{{ route('home.checkout') }}" class="btn btn-dark w-100 rounded-pill py-2">Go to Checkout →</a>
+                    <a href="{{ route('home.checkout') }}" class="btn btn-dark w-100 rounded-pill py-2">{{ __('changed_lang.go_to_checkout') }}</a>
                 </div>
             </div>
         </div>
@@ -116,7 +116,7 @@
           <!-- Left Column -->
           <div class="col-12 col-md-6 mb-3 mb-md-0">
             <h4 class=" fount fw-bold text-uppercase text-md-start text-center" style="color: gold;">
-              STAY UPTO DATE ABOUT <br> LATEST OFFERS
+              {{ __('changed_lang.stay_upto_date_about') }}<br> {{ __('changed_lang.latest_offers') }}
             </h4>
           </div>
 
@@ -136,7 +136,7 @@
               <!-- Subscribe Button -->
               <button type="submit" class="btn w-100"
                 style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 10px;">
-                Subscribe to Newsletter
+                {{ __('changed_lang.subscribe_to_newsletter') }}
               </button>
             </form>
           </div>
@@ -145,7 +145,7 @@
       </div>
     </section>
 
-   
+
     @include('master.footer')
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

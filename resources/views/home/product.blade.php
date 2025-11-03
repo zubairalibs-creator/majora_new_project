@@ -17,18 +17,18 @@
     -------------------------------------------------------------- */
     .qty-btn,  {
         transition:none !important;
-        background: #F0F0F0 !important; color: #F0F0F0 !important; border-color:#000 !important; 
+        background: #F0F0F0 !important; color: #F0F0F0 !important; border-color:#000 !important;
     }
 
 .qty-btn {
     transition:none !important;
-    background: #F0F0F0 !important; 
-    color: #000 !important; 
+    background: #F0F0F0 !important;
+    color: #000 !important;
     border-color:#000 !important;
     margin-top:-10px !important;
 }
 
-  
+
     .quantity-selector {
         display:flex; align-items:center; border-radius:30px;
         border:1px solid #000; overflow:hidden; background:#F0F0F0 !important;
@@ -66,7 +66,7 @@
         font-size:1.1rem; min-width:70px; background:#F0F0F0;
         border:1px solid #000; color:#000; transition:none;
     }
-   
+
 
     .discount-badge {
         border-radius:30px; margin-left:50px; color:red; border:1px solid red;
@@ -128,7 +128,7 @@
         border:1px solid #3c2f2f; border-radius:30px; background:transparent;
         padding:10px 15px; font-size:.95rem;
     }
-   
+
 
     /* --------------------------------------------------------------
        RESPONSIVE
@@ -288,7 +288,7 @@
                     @endfor
                 </div>
                 <hr>
-                <h6 class="fount">Sort By</h6>
+                <h6 class="fount">{{ __('changed_lang.sort_by') }}</h6>
                 <select class="form-select mt-2" id="sortSelect">
                     <option value="latest">{{ __('changed_lang.latest') }}</option>
                     <option value="oldest">{{ __('changed_lang.oldest') }}</option>
@@ -330,7 +330,7 @@
                         <button type="submit" class="btn btn-dark w-100 rounded-pill">{{ __('changed_lang.submit_review') }}</button>
                     </form>
                 @else
-                    <p class="text-center">{{ __('changed_lang.please') }} <a href="{{ route('login') }}" class="fw-bold">login</a> to write a review.</p>
+                    <p class="text-center">{{ __('changed_lang.please') }} <a href="{{ route('login') }}" class="fw-bold">{{ __('changed_lang.login') }}</a> {{ __('changed_lang.to_write_a_review') }}</p>
                 @endauth
             </div>
         </div>
@@ -388,7 +388,7 @@
                     </div>
                 </div>
             @empty
-                <div class="col-12 text-center"><p class="fount">No reviews yet. Be the first to write one!</p></div>
+                <div class="col-12 text-center"><p class="fount">{{ __('changed_lang.no_reviews_yet') }}</p></div>
             @endforelse
         </div>
         @if($product->reviews->count()>6)

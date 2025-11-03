@@ -5,7 +5,7 @@
   <style>
     body {
       background-color: #fde8de;
-      
+
       color: #1a1a1a;
     }
 
@@ -20,17 +20,17 @@
     }
 
     .order-box {
-    
+
       padding: 20px;
-      
+
     }
 
     .order-item {
       position: relative;
       display: flex;
       align-items: center;
-      
-     
+
+
     }
 
     .order-item:last-child {
@@ -92,7 +92,7 @@
       transition: 0.3s;
     }
 
- 
+
 
     .summary-box {
       background-color: #fde8de;
@@ -137,15 +137,15 @@
       transition: 0.3s;
     }
 
-  
+
   </style>
 </head>
 <body>
     @include('master.navbar')
 
   <div class="order-container">
-    <h4 class="mb-4 fount">My Orders</h4>
-    
+    <h4 class="mb-4 fount">{{ __('changed_lang.my_orders') }}</h4>
+
     @forelse($orders as $order)
     @if($order->status !== 'Cancelled')
     <div class="row g-3">
@@ -154,7 +154,7 @@
         <div class="order-box" style="border: #000 solid 1px; border-radius: 20px;">
           @foreach($order->items as $item)
           <div class="order-item mb-3">
-            
+
             @php
               $product = $item->product;
               $imageUrl = asset('uploads/products/no-image.png');
@@ -183,8 +183,8 @@
               }
             @endphp
 
-            <img src="{{ $imageUrl }}" 
-                alt="{{ $product->title ?? 'Product' }}" 
+            <img src="{{ $imageUrl }}"
+                alt="{{ $product->title ?? 'Product' }}"
                 class="order-img">
 
             <div class="order-details">
@@ -208,15 +208,15 @@
       <!-- Right: Order Summary -->
       <div class="col-md-4">
         <div class="summary-box" style="border: #000 solid 1px; border-radius: 20px;">
-          <h5 class="fount">Order Summary</h5>
-          <p class="fount"><span>Subtotal</span> <span>${{ number_format($order->subtotal, 2) }}</span></p>
-          <p class="fount"><span>Discount</span> <span class="text-danger">-${{ number_format($order->discount, 2) }}</span></p>
-          <p class="fount"><span>Payment Method</span> <span>{{ $order->payment_method }}</span></p>
-          <p class="fount total"><span>Total</span> <span>${{ number_format($order->total_amount, 2) }}</span></p>
+          <h5 class="fount">{{ __('changed_lang.order_summary') }}</h5>
+          <p class="fount"><span>{{ __('changed_lang.subtotal') }}</span> <span>${{ number_format($order->subtotal, 2) }}</span></p>
+          <p class="fount"><span>{{ __('changed_lang.discount') }}</span> <span class="text-danger">-${{ number_format($order->discount, 2) }}</span></p>
+          <p class="fount"><span>{{ __('changed_lang.payment_method') }}</span> <span>{{ $order->payment_method }}</span></p>
+          <p class="fount total"><span>{{ __('changed_lang.total') }}</span> <span>${{ number_format($order->total_amount, 2) }}</span></p>
           @if($order->status !== 'Cancelled')
           <form action="{{ route('order.cancel', $order->id) }}" method="POST" class="cancel-order-form">
             @csrf
-            <button type="submit" class="cancel-btn w-100">Cancel Order</button>
+            <button type="submit" class="cancel-btn w-100">{{ __('changed_lang.cancel_order') }}</button>
           </form>
           @endif
         </div>
@@ -226,7 +226,7 @@
     <hr class="my-5">
       @endif
     @empty
-      <p class="text-center">You have no orders yet.</p>
+      <p class="text-center">{{ __('changed_lang.no_orders_yet') }}</p>
     @endforelse
   </div>
 

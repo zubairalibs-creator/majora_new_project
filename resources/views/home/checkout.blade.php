@@ -57,7 +57,7 @@
 
       <!-- Shipping Form -->
       <div class="col-12">
-        <h3 class="fount mb-4 text-start fw-bold">SHIPPING DETAILS</h3>
+        <h3 class="fount mb-4 text-start fw-bold">{{ __('changed_lang.shipping_details') }}</h3>
         <div class="shadow-sm" style="border-radius: 20px; border: solid 1px black; width: 50%; margin: auto; padding: 30px; background-color: #ffe6f0;">
           <div class="p-2">
 
@@ -77,14 +77,14 @@
 
                 <!-- Contact Info -->
                 <div class="form-section">
-                  <h6 class="fount mb-3 fw-semibold">CONTACT INFO</h6>
+                  <h6 class="fount mb-3 fw-semibold">{{ __('changed_lang.contact_info') }}</h6>
                   <input type="email" name="email" class="form-control mb-3" placeholder="Email" required>
                   <input type="text" name="phone" class="form-control" placeholder="Phone" required>
                 </div>
 
                 <!-- Shipping Address -->
                 <div class="form-section mt-4">
-                  <h6 class=" fount mb-3 fw-semibold">SHIPPING ADDRESS</h6>
+                  <h6 class=" fount mb-3 fw-semibold">{{ __('changed_lang.shipping_address') }}</h6>
                   <div class="row g-3" >
                     <div class="col-md-6">
                       <input type="text" name="first_name" class="form-control" placeholder="First Name" required>
@@ -95,7 +95,7 @@
 
                     <div class="col-md-12">
                       <select name="country_id" class="form-select" required>
-                        <option value="" disabled selected>Select Country</option>
+                        <option value="" disabled selected>{{ __('changed_lang.select_country') }}</option>
                         @foreach($countries as $country)
                           <option value="{{ $country->id }}">{{ $country->name }}</option>
                         @endforeach
@@ -104,7 +104,7 @@
 
                     <div class="col-md-12">
                       <select name="state_id" class="form-select" required>
-                        <option value="" disabled selected>Select State</option>
+                        <option value="" disabled selected>{{ __('changed_lang.select_state') }}</option>
                         @foreach($states as $state)
                           <option value="{{ $state->id }}">{{ $state->name }}</option>
                         @endforeach
@@ -117,7 +117,7 @@
 
                     <div class="col-md-6">
                       <select name="city_id" class="form-select" required>
-                        <option value="" disabled selected>Select City</option>
+                        <option value="" disabled selected>{{ __('changed_lang.select_city') }}</option>
                         @foreach($cities as $city)
                           <option value="{{ $city->id }}">{{ $city->name }}</option>
                         @endforeach
@@ -132,17 +132,18 @@
 
                 <!-- Payment -->
                 <div class="form-section mt-4">
-                  <h6 class="fount mb-3 fw-semibold">PAYMENT METHOD</h6>
+                  <h6 class="fount mb-3 fw-semibold">{{ __('changed_lang.payment_method') }}</h6>
                   <select name="payment_method" class="form-select">
-                    <option value="COD" selected>Cash on Delivery</option>
-                    <option value="Stripe">Stripe</option>
+                    <option value="COD" selected>{{ __('changed_lang.cash_on_delivery') }}</option>
+                    <option value="Stripe">{{ __('changed_lang.stripe') }}</option>
                   </select>
                 </div>
 
                 <!-- Submit -->
                 <div class="mt-4">
                   <button type="submit" class="btn btn-dark w-100 py-3 fw-semibold">
-                    Place Order
+                   {{ __('changed_lang.place_order') }}
+
                   </button>
                 </div>
 
