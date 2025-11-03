@@ -24,13 +24,13 @@
                 {{-- Tabs --}}
                 <ul class="nav nav-tabs" id="settingsTab" role="tablist">
                     <li class="nav-item">
-                        <a class="nav-link active" data-bs-toggle="tab" href="#profileTab" role="tab">Profile Info</a>
+                        <a class="nav-link active" data-bs-toggle="tab" href="#profileTab" role="tab">{{ __('changed_lang.profile_info') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="tab" href="#passwordTab" role="tab">Change Password</a>
+                        <a class="nav-link" data-bs-toggle="tab" href="#passwordTab" role="tab">{{ __('changed_lang.change_password') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="tab" href="#businessTab" role="tab">Business Details</a>
+                        <a class="nav-link" data-bs-toggle="tab" href="#businessTab" role="tab">{{ __('changed_lang.business_details') }}</a>
                     </li>
                 </ul>
 

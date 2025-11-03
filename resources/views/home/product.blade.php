@@ -155,7 +155,7 @@
     <div class="container-fluid">
         <!-- Breadcrumb -->
         <ul class="d-flex align-items-center list-unstyled mb-3 flex-wrap" style="margin-left:30px;">
-            <li><a href="{{ route('home.index') }}" class="text-black text-decoration-none d-flex align-items-center">HOME <i class="bi bi-chevron-right mx-2"></i></a></li>
+            <li><a href="{{ route('home.index') }}" class="text-black text-decoration-none d-flex align-items-center">{{ __('changed_lang.home') }}<i class="bi bi-chevron-right mx-2"></i></a></li>
             @foreach($product->categories as $category)
                 <li><a href="{{ route('home.category',$category->id) }}" class="text-black text-decoration-none d-flex align-items-center">{{ $category->category }} <i class="bi bi-chevron-right mx-2"></i></a></li>
             @endforeach
@@ -211,7 +211,7 @@
                     </div>
 
                     <div class="mb-4 mt-4">
-                        <h5 class="fount">Select Size</h5>
+                        <h5 class="fount">{{ __('changed_lang.select_size') }}</h5>
                         <div class="d-flex flex-wrap gap-2 mt-2">
                             @foreach($product->variants->where('type', 'Size')->unique('name') as $v)
                                 <button type="button" class="btn btn-outline-dark btn-size" data-size="{{ $v->name }}">{{ $v->name }}</button>
@@ -232,7 +232,7 @@
                     <input type="hidden" name="quantity" class="form-qty" value="1">
                     <input type="hidden" name="color" id="selectedColor" value="{{ $product->variants->first()->color ?? '' }}">
                     <input type="hidden" name="size" id="selectedSize">
-                    <button type="submit" class="btn btn-dark add-cart-btn">Add to Cart</button>
+                    <button type="submit" class="btn btn-dark add-cart-btn">{{ __('changed_lang.add_to_cart') }}</button>
                   </form>
                 </div>
 
@@ -244,9 +244,9 @@
 <!-- Tabs -->
 <section class="mid py-3" style="background:#ffe6f0;">
     <div class="container d-flex justify-content-between">
-        <div class="tab-item text-center" data-tab="details"><h5 class="fw-bold mb-1 fount">Product Details</h5><div class="tab-line-div mt-3"></div></div>
-        <div class="tab-item text-center" data-tab="reviews"><h5 class="fw-bold mb-1 fount">Rating & Reviews</h5><div class="tab-line-div mt-3"></div></div>
-        <div class="tab-item text-center" data-tab="faqs"><h5 class="fw-bold mb-1 fount">FAQs</h5><div class="tab-line-div mt-3"></div></div>
+        <div class="tab-item text-center" data-tab="details"><h5 class="fw-bold mb-1 fount">{{ __('changed_lang.product_details') }}</h5><div class="tab-line-div mt-3"></div></div>
+        <div class="tab-item text-center" data-tab="reviews"><h5 class="fw-bold mb-1 fount">{{ __('changed_lang.rating_reviews') }}</h5><div class="tab-line-div mt-3"></div></div>
+        <div class="tab-item text-center" data-tab="faqs"><h5 class="fw-bold mb-1 fount">{{ __('changed_lang.faqs') }}</h5><div class="tab-line-div mt-3"></div></div>
     </div>
 </section>
 
@@ -255,7 +255,7 @@
     <div class="container py-3">
         <div class="row align-items-center" style="width:90%;margin:auto;">
             <div class="col-12 col-md-4 text-center text-md-start mb-3 mb-md-0">
-                <h5 id="sectionTitle" class="mb-0 fw-bold fount">All Reviews <span id="sectionCount" class="text-muted fw-normal">(451)</span></h5>
+                <h5 id="sectionTitle" class="mb-0 fw-bold fount">{{ __('changed_lang.all_reviews') }} <span id="sectionCount" class="text-muted fw-normal">(451)</span></h5>
             </div>
             <div class="col-12 col-md-8">
                 <div class="d-flex flex-wrap justify-content-center justify-content-md-end align-items-center gap-2">
@@ -263,9 +263,9 @@
                     <div class="dropdown">
                         <button class="btn d-flex align-items-center" style="border:none;background:#F0F0F0;font-weight:500;color:#000;" id="latestDropdown" data-bs-toggle="dropdown">LATEST <i class="bi bi-chevron-down ms-1"></i></button>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="#">Latest</a></li>
-                            <li><a class="dropdown-item" href="#">Oldest</a></li>
-                            <li><a class="dropdown-item" href="#">Top Rated</a></li>
+                            <li><a class="dropdown-item" href="#">{{ __('changed_lang.latest') }}</a></li>
+                            <li><a class="dropdown-item" href="#">{{ __('changed_lang.oldest') }}</a></li>
+                            <li><a class="dropdown-item" href="#">{{ __('changed_lang.top_rated') }}</a></li>
                         </ul>
                     </div>
                     <button class="btn review-btn" style="border-radius:30px;font-weight:bold;background:#000;color:#fff;" data-bs-toggle="modal" data-bs-target="#reviewModal">Write a Review</button>
@@ -279,7 +279,7 @@
 <div class="modal fade" id="filterModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content" style="border-radius:20px;">
-            <div class="modal-header"><h5 class="fount modal-title">Filter Reviews</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-header"><h5 class="fount modal-title">{{ __('changed_lang.filter_reviews') }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
             <div class="modal-body">
                 <h6>Filter by Rating</h6>
                 <div class="d-flex flex-wrap gap-2 mt-2">
@@ -290,14 +290,14 @@
                 <hr>
                 <h6 class="fount">Sort By</h6>
                 <select class="form-select mt-2" id="sortSelect">
-                    <option value="latest">Latest</option>
-                    <option value="oldest">Oldest</option>
-                    <option value="top">Top Rated</option>
+                    <option value="latest">{{ __('changed_lang.latest') }}</option>
+                    <option value="oldest">{{ __('changed_lang.oldest') }}</option>
+                    <option value="top">{{ __('changed_lang.top_rated') }}</option>
                 </select>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-dark apply-filter-btn">Apply Filter</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('changed_lang.cancel') }}</button>
+                <button type="button" class="btn btn-dark apply-filter-btn">{{ __('changed_lang.apply_filter') }}</button>
             </div>
         </div>
     </div>
@@ -307,13 +307,13 @@
 <div class="modal fade" id="reviewModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content" style="border-radius:20px;">
-            <div class="modal-header"><h5 class="modal-title fw-bold">Write a Review</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-header"><h5 class="modal-title fw-bold">{{ __('changed_lang.write_a_review') }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
             <div class="modal-body">
                 @auth
                     <form action="{{ route('review.store',$product->id) }}" method="POST">
                         @csrf
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Rating</label>
+                            <label class="form-label fw-bold">{{ __('changed_lang.rating') }}</label>
                             <div class="d-flex gap-1">
                                 @for($i=1;$i<=5;$i++)
                                     <input type="radio" name="rating" id="modalRating{{ $i }}" value="{{ $i }}" class="d-none">
@@ -324,13 +324,13 @@
                             </div>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Your Review</label>
+                            <label class="form-label fw-bold">{{ __('changed_lang.your_review') }}</label>
                             <textarea name="review" class="form-control" rows="3" placeholder="Write your review..." required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-dark w-100 rounded-pill">Submit Review</button>
+                        <button type="submit" class="btn btn-dark w-100 rounded-pill">{{ __('changed_lang.submit_review') }}</button>
                     </form>
                 @else
-                    <p class="text-center">Please <a href="{{ route('login') }}" class="fw-bold">login</a> to write a review.</p>
+                    <p class="text-center">{{ __('changed_lang.please') }} <a href="{{ route('login') }}" class="fw-bold">login</a> to write a review.</p>
                 @endauth
             </div>
         </div>
@@ -420,7 +420,7 @@
 <!-- Related Products -->
 <section class="last-section py-5" style="background:#ffe6f0;">
     <div class="container">
-        <div class="section-header text-center mb-4"><h2 class="m-0 fount">You might also like</h2></div>
+        <div class="section-header text-center mb-4"><h2 class="m-0 fount">{{ __('changed_lang.you_might_also_like') }}</h2></div>
         <div class="row g-3 justify-content-center">
             @forelse($relatedProducts as $related)
                 <div class="col-6 col-md-4 col-lg-3">
@@ -447,7 +447,7 @@
                     </div>
                 </div>
             @empty
-                <p class="text-center">No related products found.</p>
+                <p class="text-center">{{ __('changed_lang.no_related_products_found') }}.</p>
             @endforelse
         </div>
     </div>
@@ -459,7 +459,7 @@
         <div class="row justify-content-center align-items-center bg-black text-center text-md-start" style="border-radius:15px;padding:30px;">
             <div class="col-12 col-md-6 mb-3 mb-md-0">
                 <h4 class="fount fw-bold text-uppercase text-center text-md-start" style="color:gold;">
-                    STAY UPTO DATE ABOUT <br> LATEST OFFERS
+                    {{ __('changed_lang.stay_up_to_date') }} <br> {{ __('changed_lang.latest_offers') }}
                 </h4>
             </div>
             <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-end">
@@ -473,7 +473,7 @@
                     </div>
                     <button type="submit" class="btn w-100"
                             style="background:gold;color:#000;border-radius:30px;border:1px solid #000;padding:10px;">
-                        Subscribe to Newsletter
+                       {{ __('changed_lang.subscribe_to_newsletter') }}
                     </button>
                 </form>
             </div>

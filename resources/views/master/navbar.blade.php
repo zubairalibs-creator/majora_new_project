@@ -21,14 +21,14 @@
     outline: none !important;
   }
 
-  /* Dropdown hover fix */ 
+  /* Dropdown hover fix */
   .dropdown-menu .dropdown-item {
-    color: white !important; 
-    background-color: #212529 !important; /* same dark bg */ 
+    color: white !important;
+    background-color: #212529 !important; /* same dark bg */
   }
   .dropdown-menu .dropdown-item:hover {
-    background-color: #ffc0cb !important; /* light pink hover */ 
-    color: black !important; /* readable text */ 
+    background-color: #ffc0cb !important; /* light pink hover */
+    color: black !important; /* readable text */
   }
 
   /* Large screen font size */
@@ -79,8 +79,8 @@
     <!-- ✅ Centered Logo -->
     <div class="navbar-center-logo">
       <a class="navbar-brand" href="{{ route('home.index') }}">
-        <img src="{{ asset('images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png') }}" 
-             alt="Logo" 
+        <img src="{{ asset('images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png') }}"
+             alt="Logo"
              class="navbar-logo">
       </a>
     </div>
@@ -112,26 +112,26 @@
     <!-- ✅ Navigation Menu -->
     <div class="mt-5 mt-lg-7 d-flex justify-content-center w-100">
       <ul class="navbar-nav d-flex flex-row flex-wrap gap-2 text-center">
-        <li class="nav-item dropdown"> 
+        <li class="nav-item dropdown">
           <a class="nav-link nav-responsive d-flex align-items-center" href="#" id="collectionDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            COLLECTION 
+            {{ __('changed_lang.collection') }}
             <i class="bi bi-chevron-down ms-1"></i>
-          </a> 
+          </a>
           <ul class="dropdown-menu bg-dark" aria-labelledby="collectionDropdown">
-            @foreach($categories as $category) 
-            <li> 
+            @foreach($categories as $category)
+            <li>
               <a class="dropdown-item text-white" href="{{ route('home.category', ['id' => $category->id]) }}">
-                {{ strtoupper($category->category) }} 
-              </a> 
-            </li> 
-            @endforeach 
-          </ul> 
+                {{ strtoupper($category->category) }}
+              </a>
+            </li>
+            @endforeach
+          </ul>
         </li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.index') }}">HOME</a></li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.about') }}">ABOUT</a></li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.contact') }}">CONTACT</a></li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="#">STORES</a></li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('feedback.index') }}">FEEDBACK</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.index') }}">{{ __('changed_lang.home') }}</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.about') }}">{{ __('changed_lang.about') }}</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.contact') }}">{{ __('changed_lang.contact') }}</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="#">{{ __('changed_lang.stores') }}</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('feedback.index') }}">{{ __('changed_lang.feedback') }}</a></li>
       </ul>
     </div>
 
@@ -159,7 +159,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content p-3 rounded-4">
       <div class="modal-header border-0">
-        <h5 class="modal-title" id="searchModalLabel">Search Products</h5>
+        <h5 class="modal-title" id="searchModalLabel">{{ __('changed_lang.search_products') }}</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
@@ -178,17 +178,17 @@
 <script>
 document.getElementById('searchForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  
+
   let query = document.getElementById('searchInput').value.trim();
   let resultsDiv = document.getElementById('searchResults');
-  
+
   if (!query) {
     resultsDiv.innerHTML = "<p class='text-muted'>Please enter a search term.</p>";
     return;
   }
-  
+
   resultsDiv.innerHTML = "<p class='text-muted'>Searching...</p>";
-  
+
   fetch(`/search?query=${encodeURIComponent(query)}`)
     .then(res => res.json())
     .then(products => {
@@ -196,7 +196,7 @@ document.getElementById('searchForm').addEventListener('submit', function(e) {
         resultsDiv.innerHTML = "<p class='text-danger'>No products found.</p>";
         return;
       }
-      
+
       let html = '<ul class="list-group">';
       products.forEach(p => {
         html += `

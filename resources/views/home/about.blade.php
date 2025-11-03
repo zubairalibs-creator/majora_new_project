@@ -10,7 +10,7 @@
         display: flex;
         align-items: center;
         padding: 60px 0;
-    } 
+    }
     .fount{
     font-family: 'Cormorant SC', serif;
   }
@@ -37,7 +37,7 @@
         padding: 15px;
         position: relative;
         top: -100px;
-       
+
         font-size: 14px;
         text-align: center;
         transition: all 0.3s ease;
@@ -59,7 +59,7 @@
     }
 /* ✅ Responsive fix for mobile (below 768px) */
 @media (max-width: 660px) {
-  
+
   /* Highlight box smaller and nicely placed */
   .highlight-box {
     width: 70%;
@@ -70,11 +70,11 @@
     height: auto;
     border: 1px solid #000;
     border-radius: 10px;
-        
+
   }
   h2{
     text-align: center;
-    
+
   }
 
   /* Button smaller and centered */
@@ -111,7 +111,7 @@
 }
 }
 
-    
+
 </style>
 </head>
 <body>
@@ -122,16 +122,15 @@
   <!-- About Us Section -->
  <section class="men-section mt-0" style="margin-bottom:-160px;">
   <div class="container">
-      <h2 class="mb-5 text-center fount about-heading">ABOUT US</h2>
+      <h2 class="mb-5 text-center fount about-heading">{{ __('changed_lang.about_us') }}</h2>
 
 
       <div class="row align-items-center">
           <!-- Left Column -->
           <div class="col-7 col-md-7 text-start mb-4 mb-lg-0">
-              <h2 class="fw-bold fs-2 mb-3 fount">We Help To Get Solutions  </h2>
+              <h2 class="fw-bold fs-2 mb-3 fount">{{ __('changed_lang.we_help_to_get_solutions') }}</h2>
               <p class="fount" style="font-size: 16px; line-height: 1.8;">
-                  Welcome to our platform! We are passionate about delivering quality, reliability, and a seamless shopping experience. 
-                  Our mission is to bring you the best products at competitive prices while maintaining the highest level of customer satisfaction.
+                 {{ __('changed_lang.welcome_text') }}
               </p>
 
              <div class="row gy-4 mt-4">
@@ -172,17 +171,17 @@
                   <!-- Button -->
                 <div class="text-start mt-3 mt-lg-5 text-center text-lg-start">
                     <a href="/team" class="btn btn-dark our-team-btn" aria-label="Meet Our Team">
-                        Our Team
+                        {{ __('changed_lang.our_team') }}
                     </a>
                 </div>
 
-              
+
           </div>
 
           <!-- Right Column -->
           <div class="col-5 col-md-5 text-center">
-              <img src="{{ asset('images/07cd30a5fbc750fab49f45fde83645f53cdbfdca.jpg') }}" 
-                   alt="Our team collaborating to deliver quality products" 
+              <img src="{{ asset('images/07cd30a5fbc750fab49f45fde83645f53cdbfdca.jpg') }}"
+                   alt="Our team collaborating to deliver quality products"
                    class="img-fluid shadow about-img">
           </div>
       </div>
@@ -190,7 +189,7 @@
       <!-- Highlight Box -->
 <div class="highlight-box py-2 py-md-4">
     <p class="fount text-dark mb-1">Lorem Ipsum is simply dummy</p>
-    <h5 class="text-dark mb-1 fount">Looking for help?</h5>
+    <h5 class="text-dark mb-1 fount">{{ __('changed_lang.looking_for_help') }}</h5>
     <p class="fount text-dark mb-0">
         Lorem Ipsum is simply dummy text of the printing and typesetting industry.
     </p>

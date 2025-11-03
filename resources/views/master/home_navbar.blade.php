@@ -66,8 +66,8 @@
     <!-- ✅ Centered Logo -->
     <div class="navbar-center-logo">
       <a class="navbar-brand" href="{{ route('home.index') }}">
-        <img src="{{ asset('images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png') }}" 
-             alt="Logo" 
+        <img src="{{ asset('images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png') }}"
+             alt="Logo"
              class="navbar-logo">
       </a>
     </div>
@@ -92,12 +92,12 @@
     <!-- ✅ Navigation Menu -->
     <div class="mt-5 mt-lg-7 d-flex justify-content-center w-100">
       <ul class="navbar-nav d-flex flex-row flex-wrap gap-2 text-center">
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.categories') }}">COLLECTION</a></li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.index') }}">HOME</a></li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.about') }}">ABOUT</a></li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.contact') }}">CONTACT</a></li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="#">STORES</a></li>
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('feedback.index') }}">FEEDBACK</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.categories') }}">{{ __('changed_lang.collection') }}</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.index') }}">{{ __('changed_lang.home') }}</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.about') }}">{{ __('changed_lang.about') }}</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.contact') }}">{{ __('changed_lang.contact') }}</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="#">{{ __('changed_lang.stores') }}</a></li>
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('feedback.index') }}">{{ __('changed_lang.feedback') }}</a></li>
       </ul>
     </div>
 
@@ -132,7 +132,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content p-3 rounded-4">
       <div class="modal-header border-0">
-        <h5 class="modal-title" id="searchModalLabel">Search Products</h5>
+        <h5 class="modal-title" id="searchModalLabel">{{ __('changed_lang.search_products') }}</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">

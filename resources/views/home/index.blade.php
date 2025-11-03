@@ -208,7 +208,7 @@
     }
 
     .hero-content h1 {
-       font-size: 50px !important; 
+       font-size: 50px !important;
       line-height: 1;
     }
 
@@ -391,11 +391,11 @@
       }
 
       .hero-img {
-        
+
         height: 70vh;
         margin-top: -8% !important;
         position: relative;
-      
+
         width: 80% !important;
       }
 
@@ -432,7 +432,7 @@
         align-items: center;
         justify-content: center;
         gap: 1rem;
-      
+
       }
 
       .indicator {
@@ -473,11 +473,11 @@
 
     <div class="container-fluid h-100">
       <div class="row h-100 align-items-center">
-        
+
         <!-- Left Column: Model Image -->
         <div class="col-lg-5 text-center position-relative">
-          <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}" 
-               alt="Elegant Model" 
+          <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}"
+               alt="Elegant Model"
                class="img-fluid hero-img"
                loading="lazy">
         </div>
@@ -487,20 +487,20 @@
           <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
             <div class="d-flex flex-column align-items-start  p-3">
               <div class="d-flex align-items-center">
-                <h1 class="display-3 elegant-text font mb-0">ELEGANT</h1>
+                <h1 class="display-3 elegant-text font mb-0">{{ __('changed_lang.elegant') }}</h1>
                 <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
                   <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star">
                 </div>
               </div>
-              <h1 class="display-3 elegant-text font mt-2 mb-0">&</h1>
-              <h1 class="display-3 elegant-text font mt-0">LUXURY</h1>
+              <h1 class="display-3 elegant-text font mt-2 mb-0">{{ __('changed_lang.and') }}</h1>
+              <h1 class="display-3 elegant-text font mt-0">{{ __('changed_lang.luxury') }}</h1>
             </div>
           </div>
 
           <!-- Button -->
-          <a href="{{ route('home.categories') }}" 
+          <a href="{{ route('home.categories') }}"
              class="btn btn-outline-light px-4 py-2 text-uppercase hero-btn">
-            Shop Collection
+            {{ __('changed_lang.shop_collection') }}
           </a>
 
           <!-- Indicators -->
@@ -557,9 +557,9 @@
   <!-- Collections -->
   <div class="collections container-fluid">
     <div class="d-flex align-items-center justify-content-center">
-     
-      <h2 class="text-center fount">Collections</h2>
-    
+
+      <h2 class="text-center fount">{{ __('changed_lang.collections') }}</h2>
+
     </div>
     <div class="collection-carousel position-relative">
       <i class="bi bi-chevron-left carousel-icon left"></i>
@@ -582,14 +582,14 @@
   </div>
 <!-- Banner Section -->
 <section class="banner midil">
-  <img src="{{ asset('images/8239682a3ee23f2fae74500e9b2297e02b9f949f.jpg') }}" 
+  <img src="{{ asset('images/8239682a3ee23f2fae74500e9b2297e02b9f949f.jpg') }}"
        alt="Luxury Perfumes" loading="lazy">
   <div class="banner-content text-center text-white">
     <div>
-      <h1 class="font text-start"><span class="line1">LUXURY</span> <span class="line2">PERFUMES</span></h1>
+      <h1 class="font text-start"><span class="line1">{{ __('changed_lang.luxury') }}</span> <span class="line2">{{ __('changed_lang.perfumes') }}</span></h1>
     </div>
-    <p class="fount text-start">FEEL THE LUXURY WITH OUR PERFUMES COLLECTION</p>
-    <a href="{{ route('home.categories') }}"><button class="shop-btn">SHOP NOW</button></a>
+    <p class="fount text-start">{{ __('changed_lang.feel_the_luxury_with_our_perfumes_collection') }}</p>
+    <a href="{{ route('home.categories') }}"><button class="shop-btn">{{ __('changed_lang.shop_now') }}</button></a>
   </div>
 </section>
 
@@ -605,7 +605,7 @@
     <div class="collections container-fluid">
       <div class="d-flex align-items-center justify-content-center p-3">
         {{-- <i class="bi bi-chevron-left"></i> --}}
-        <h2 class="m-0 text-center fount">NEW ARRIVALS</h2>
+        <h2 class="m-0 text-center fount">{{ __('changed_lang.new_arrivals') }}</h2>
         {{-- <i class="bi bi-chevron-right"></i> --}}
       </div>
       <div class="collection-carousel position-relative">
@@ -627,7 +627,7 @@
         <i class="bi bi-chevron-right carousel-icon right"></i>
       </div>
       <div class="text-center mt-3">
-        <a href="{{ route('home.categories')}}"><button class="view-all-btn">VIEW ALL</button></a>
+        <a href="{{ route('home.categories')}}"><button class="view-all-btn">{{ __('changed_lang.view_all') }}</button></a>
       </div>
     </div>
   </section>
@@ -636,7 +636,7 @@
   <!-- Customer Reviews -->
   <section class="customer-reviews">
     <div class="container">
-      <h2 class="fount">Customer Reviews</h2>
+      <h2 class="fount">{{ __('changed_lang.customer_reviews') }}</h2>
       <div class="row">
         @forelse($customerReviews as $review)
           @php
@@ -646,7 +646,7 @@
                   : $review->user_name;
 
               // Profile Image Path
-              $imagePath = $review->profile_image 
+              $imagePath = $review->profile_image
                   && file_exists(public_path('uploads/user_profile/' . $review->profile_image))
                   ? asset('uploads/user_profile/' . $review->profile_image)
                   : asset('images/default-avatar.png'); // fallback avatar
@@ -667,7 +667,7 @@
           </div>
           @empty
             <div class="col-12 text-center">
-                <p>No reviews yet.</p>
+                <p>{{ __('changed_lang.no_reviews_yet') }}</p>
             </div>
         @endforelse
       </div>
@@ -680,18 +680,18 @@
       <div class="row text-center align-items-center">
         <div class="col-12 col-md-4 mb-2">
           <i class="bi bi-arrow-counterclockwise icon" aria-label="Return"></i>
-          <h2 class="small-heading fount">RETURN & EXCHANGE</h2>
-          <p class="small-text">Committed to return the money in 30 days</p>
+          <h2 class="small-heading fount">{{ __('changed_lang.return_exchange') }}</h2>
+          <p class="small-text">{{ __('changed_lang.return_policy_text') }}</p>
         </div>
         <div class="col-12 col-md-4 mb-2">
           <i class="bi bi-gift icon" aria-label="Gift Cards"></i>
-          <h2 class="small-heading fount">RECEIVE GIFT CARDS</h2>
-          <p class="small-text">Receive gifts on all orders over $50</p>
+          <h2 class="small-heading fount">{{ __('changed_lang.receive_gift_cards') }}</h2>
+          <p class="small-text">{{ __('changed_lang.receive_gift_cards_text') }}</p>
         </div>
         <div class="col-12 col-md-4 mb-2">
           <i class="bi bi-headset icon" aria-label="Support"></i>
-          <h2 class="small-heading fount">ONLINE SUPPORT</h2>
-          <p class="small-text">24/7 online support is always ready</p>
+          <h2 class="small-heading fount">{{ __('changed_lang.online_support') }}</h2>
+          <p class="small-text">{{ __('changed_lang.online_support_text') }}</p>
         </div>
       </div>
     </div>
@@ -707,9 +707,9 @@
             loading="lazy">
         </div>
         <div class="col-md-6 col-12 testimonial-content">
-          <h2 class="mb-5 fount">Customer Experiences</h2>
+          <h2 class="mb-5 fount">{{ __('changed_lang.customer_experiences') }}</h2>
           <div style="width: 60%;">
-            <p id="testimonial-text">"Loading testimonials..."</p>
+            <p id="testimonial-text">"{{ __('changed_lang.loading_testimonials') }}"</p>
           </div>
           <div class="indicators d-flex gap-2 mt-3" id="testimonial-dots">
             @for ($i = 0; $i < $testimonials->count(); $i++)
@@ -725,16 +725,16 @@
 
 <!-- Second Last Section -->
 <section class="second-last mt-4">
-  <img src="{{ asset('images/edaffe0073e94d66e2af85b425e1d6b4fb06c9bd.jpg') }}" 
+  <img src="{{ asset('images/edaffe0073e94d66e2af85b425e1d6b4fb06c9bd.jpg') }}"
        alt="Shop Banner"
-       class="second-last-img" 
+       class="second-last-img"
        loading="lazy">
 
   <div class="second-last-content">
-    <h1 class="font"><span class="line1">CUSTOMIZED</span> <br> <span class="line2">GIFT</span></h1>
-    <p class="fount">GET A CUSTOMIZED PACKAGE FOR A PERFECT GIFT</p>
+    <h1 class="font"><span class="line1">{{ __('changed_lang.customized') }}</span> <br> <span class="line2">{{ __('changed_lang.gift') }}</span></h1>
+    <p class="fount">{{ __('changed_lang.customized_gift_text') }}</p>
     <a href="{{ route('home.categories') }}">
-      <button class="shop-btn">SHOP NOW</button>
+      <button class="shop-btn">{{ __('changed_lang.shop_now') }}</button>
     </a>
   </div>
 </section>
@@ -749,7 +749,7 @@
       <section class="new-arrival">
         <div class="collections container-fluid">
           <div class="section-header text-center p-3">
-            <h3 class="m-0 fount">FEATURED FASHION DRESS</h3>
+            <h3 class="m-0 fount">{{ __('changed_lang.featured_fashion_dress') }}</h3>
           </div>
           <div class="collection-carousel position-relative">
             <i class="bi bi-chevron-left carousel-icon left"></i>
@@ -770,12 +770,12 @@
             <i class="bi bi-chevron-right carousel-icon right"></i>
           </div>
           <div class="text-center mt-3">
-            <a href="{{ route('home.categories')}}"><button class="view-all-btn">VIEW ALL</button></a>
+            <a href="{{ route('home.categories')}}"><button class="view-all-btn">{{ __('changed_lang.view_all') }}</button></a>
           </div>
         </div>
       </section>
     </section>
-   
+
 
     <!-- Newsletter Section -->
     <section class="litel py-4" style="background-color: #ffe6f0;">
@@ -786,7 +786,7 @@
           <!-- Left Column -->
           <div class="col-12 col-md-6 mb-3 mb-md-0">
             <h4 class=" fount fw-bold text-uppercase text-md-start text-center" style="color: gold;">
-              STAY UPTO DATE ABOUT <br> LATEST OFFERS
+              {{ __('changed_lang.stay_upto_date_about') }} <br> {{ __('changed_lang.latest_offers') }}
             </h4>
           </div>
 
@@ -798,7 +798,7 @@
               <div class="position-relative mb-2">
                 <i class="bi bi-envelope-fill position-absolute"
                   style="left: 20px; top: 50%;  transform: translatey(-50%); color: black;"></i>
-                <input type="email" name="email" placeholder="Enter your email address" required
+                <input type="email" name="email" placeholder="{{ __('changed_lang.enter_your_email_address') }}" required
                   class="form-control text-center"
                   style="border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 10px;">
               </div>
@@ -806,7 +806,8 @@
               <!-- Subscribe Button -->
               <button type="submit" class="btn w-100"
                 style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 10px; ">
-                Subscribe to Newsletter
+               {{ __('changed_lang.subscribe_to_newsletter') }}
+
               </button>
             </form>
           </div>

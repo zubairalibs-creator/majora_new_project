@@ -33,12 +33,12 @@
             <!-- Breadcrumb -->
             <ul class="d-flex align-items-center list-unstyled mb-3 flex-wrap px-3">
                 <li><a href="{{ route('home.index')}}" class="text-black text-decoration-none d-flex align-items-center">
-                    HOME <i class="bi bi-chevron-right mx-2"></i>
+                    {{ __('changed_lang.home') }} <i class="bi bi-chevron-right mx-2"></i>
                 </a></li>
                 <li><a href="#" class="text-black text-decoration-none">
                     @if(isset($brand)) {{ $brand->name }}
                     @elseif(isset($category)) {{ $category->category }}
-                    @else COLLECTION @endif
+                    @else {{ __('changed_lang.collection') }} @endif
                 </a></li>
             </ul>
 
@@ -47,7 +47,7 @@
                 <div class="col-12 col-md-3">
                     <div class="filter-column border bg-white p-3" style="border-radius: 20px; background-color: #ffe6f0 !important;">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="mb-0 fount">Filters</h5>
+                            <h5 class="mb-0 fount">{{ __('changed_lang.filter') }}</h5>
                             <button class="btn p-0" style="width:40px; height:40px; border-radius:50%; border:none; background:#ffe6f0;">
                                 <i class="bi bi-sliders2-vertical fs-5"></i>
                             </button>
@@ -64,7 +64,7 @@
                             <!-- Category List -->
                             @if(isset($allCategories))
                                 <div class="mb-3">
-                                    <h6>Category</h6>
+                                    <h6>{{ __('changed_lang.category') }}</h6>
                                     <ul class="list-unstyled mb-0">
                                         @foreach($allCategories as $cat)
                                             <li class="d-flex justify-content-between align-items-center py-2">
@@ -172,12 +172,12 @@
                 <div class="col-12 col-md-9">
                     <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-3 px-3">
                         <h5 class="mb-2 mb-md-0 fount">
-                            @if(isset($brand)) {{ $brand->name }} Collection
+                            @if(isset($brand)) {{ $brand->name }} {{ __('changed_lang.collection') }}
                             @elseif(isset($category)) {{ $category->category }}
-                            @else All Categories @endif
+                            @else {{ __('changed_lang.all_categories') }} @endif
                         </h5>
                         <div class="d-flex align-items-center gap-2">
-                            <p class="mb-0">Showing {{ $products->count() }} Products</p>
+                            <p class="mb-0">{{ __('changed_lang.showing') }} {{ $products->count() }} {{ __('changed_lang.products') }}</p>
                             <select class="form-select form-select-sm" id="sortSelect" style="max-width: 200px;">
                                 <option value="">Most Popular</option>
                                 <option value="low_high" {{ request('sort')=='low_high'?'selected':'' }}>Low to High</option>
@@ -196,12 +196,12 @@
                                     @php
                                         $imagePath = $product->variant_image ? public_path($product->variant_image) : null;
                                     @endphp
-                                    <img 
-                                        src="{{ $product->variant_image && file_exists($imagePath) 
-                                            ? asset($product->variant_image) 
-                                            : asset('images/no-image.png') }}" 
-                                        alt="{{ $product->title }}" 
-                                        class="img-fluid mb-2 category-img" 
+                                    <img
+                                        src="{{ $product->variant_image && file_exists($imagePath)
+                                            ? asset($product->variant_image)
+                                            : asset('images/no-image.png') }}"
+                                        alt="{{ $product->title }}"
+                                        class="img-fluid mb-2 category-img"
                                         style="border-radius: 10px;"
                                     >
                                     <p>{{ $product->title }}</p>

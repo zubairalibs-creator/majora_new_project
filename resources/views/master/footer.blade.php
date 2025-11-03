@@ -7,10 +7,10 @@
         </div>
         <div class="row text-center text-md-start">
           <div class="col-12 col-md-6">
-            <h5 class="text-warning fount">CONTACT US</h5>
-            <p class="mt-4">Need Help?</p>
-            <p>For any queries, Please feel free to contact us</p>
-            <p>on <a href="mailto:support@majora.com" class="text-white">support@majora.com</a> or call us at <a
+            <h5 class="text-warning fount">{{ __('changed_lang.contact_us') }}</h5>
+            <p class="mt-4">{{ __('changed_lang.need_help') }}</p>
+            <p>{{ __('changed_lang.contact_query_text') }}</p>
+            <p>on <a href="mailto:support@majora.com" class="text-white">{{ __('changed_lang.support_email') }}</a>{{ __('changed_lang.or_call_us_at') }}<<a
                 href="tel:+012345678945" class="text-white">+01 2345678945</a></p>
             <div class="d-flex justify-content-left align-items-start gap-3">
               <a href="#" class="text-white fs-5 text-start"><i class="bi bi-twitter" aria-label="Twitter"></i></a>
@@ -21,33 +21,33 @@
             </div>
           </div>
           <div class="col-12 col-md-2 mb-3">
-            <h5 class="text-warning fount">ABOUT</h5>
+            <h5 class="text-warning fount">{{ __('changed_lang.about') }}</h5>
             <ul class="list-unstyled mt-4">
-              <li><a href="#" class="text-white text-decoration-none">About Us</a></li>
-              <li><a href="#" class="text-white text-decoration-none">Our Story</a></li>
-              <li><a href="#" class="text-white text-decoration-none">Careers</a></li>
+              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.about_us') }}</a></li>
+              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.our_story') }}</a></li>
+              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.careers') }}</a></li>
             </ul>
           </div>
           <div class="col-12 col-md-2 mb-2">
-            <h5 class="text-warning fount">SHOP</h5>
+            <h5 class="text-warning fount">{{ __('changed_lang.shop') }}</h5>
             <ul class="list-unstyled mt-4">
-              <li><a href="#" class="text-white text-decoration-none">Dresses</a></li>
-              <li><a href="#" class="text-white text-decoration-none">Accessories</a></li>
-              <li><a href="#" class="text-white text-decoration-none">Perfumes</a></li>
+              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.dresses') }}</a></li>
+              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.accessories') }}</a></li>
+              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.perfumes') }}</a></li>
             </ul>
           </div>
           <div class="col-12 col-md-2 mb-2">
-            <h5 class="text-warning fount">POLICY</h5>
+            <h5 class="text-warning fount">{{ __('changed_lang.policy') }}</h5>
             <ul class="list-unstyled mt-4">
-              <li><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
-              <li><a href="#" class="text-white text-decoration-none">Terms of Service</a></li>
-              <li><a href="#" class="text-white text-decoration-none">Returns</a></li>
+              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.privacy_policy') }}</a></li>
+              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.terms_of_service') }}</a></li>
+              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.returns') }}</a></li>
             </ul>
           </div>
         </div>
         <div class="d-flex justify-content-between align-items-center flex-wrap py-3 border-top mt-5">
           <div>
-            <p class="m-0 small text-white">© 2025 Your Company Name. All rights reserved.</p>
+            <p class="m-0 small text-white">{{ __('changed_lang.copyright') }}</p>
           </div>
           <div class="d-flex gap-2 align-items-center">
             <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183916.png') }}" alt="Visa"
