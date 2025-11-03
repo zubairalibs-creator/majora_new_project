@@ -5,6 +5,10 @@
     color: white;
   }
 
+   .navbar{
+    background: #010101;
+  }
+
   /* Remove hover effect on navbar links */
   .navbar-nav .nav-link:hover,
   .navbar-nav .nav-item:hover {

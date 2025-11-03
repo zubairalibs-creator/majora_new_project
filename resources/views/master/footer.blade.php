@@ -1,5 +1,5 @@
  <!-- Footer -->
-    <section class="footer bg-dark text-white py-5">
+    <section class="footer text-white py-5" style=" background-color: #0D0D0D;">
       <div class="container">
         <div class="text-center mb-4">
           <img src="{{ asset('images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png') }}" alt="Logo"

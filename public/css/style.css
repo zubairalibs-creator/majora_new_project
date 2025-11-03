@@ -81,66 +81,78 @@
 
 
 
+/* --- Brand Navbar base --- */
+.brand-navbar {
+  background-color: #000;
+  padding: 10px 0;
+}
+
+/* Desktop base */
+.brand-slider {
+ 
+  display: flex;
+  gap: 0px !important;
+  align-items: center;
+  margin: 0;
+  padding: 0 40px !important;
+  list-style: none;
+  overflow: hidden;
+}
+
+.brand-slider .brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.25s, transform 0.15s;
+}
 
 
-    
 
-
-
-
-
-    .brand-navbar {
-      background-color: #000;
-      padding: 10px 0;
-    }
-
-    .brand-navbar ul {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      list-style: none;
-      margin: 0;
-      padding: 0 80px;
-    }
-
-    .brand-navbar ul li {
-      color: #fff;
-      font-weight: bold;
-      white-space: nowrap;
-      text-transform: uppercase;
-      font-size: 15px;
-      cursor: pointer;
-      transition: color 0.3s;
-    }
-
-    .brand-navbar ul li:hover {
-      color: #ddd;
-    }
-
+/* Mobile (≤768px): grid layout + smaller font */
 @media (max-width: 768px) {
-  .brand-navbar ul {
-    flex-wrap: nowrap !important; /* ❌ line break disable */
-    gap: 0px !important; /* 🔹 less spacing between items */
-    text-align: left !important;
-    overflow-x: auto; /* 🔹 allow horizontal scroll if overflow */
-    white-space: nowrap; /* 🔹 keep all items in one line */
+  .brand-slider {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px !important;
     padding: 0px !important;
+    overflow: visible !important;
   }
 
-  .brand-navbar ul li {
-    font-size: 10px !important; /* 🔹 smaller font */
-    display: inline-block; /* 🔹 keeps inline structure */
-    
-  }
-
-  .hero-text h1 {
-    font-size: 0.9rem !important; /* 🔹 smaller heading */
-  }
-
-  .hero-image {
-    height: 90vh !important; /* 🔹 slightly smaller image height */
+  /* ↓ apply small font to both li and a */
+  .brand-slider .brand,
+  .brand-slider .brand a {
+    font-size: 15px !important;
+    padding: 0px !important;
+    letter-spacing: 0.5px;
+    line-height: 1.6 !important;
   }
 }
+
+
+/* Extra small phones (≤480px): even smaller text */
+@media (max-width: 480px) {
+  .brand-slider .brand {
+    font-size: 9px !important;    /* ↓ smaller again for very small phones */
+   
+  }
+}
+
+/* Optional large screens adjustment */
+@media (min-width: 1200px) {
+  .brand-slider {
+    gap: 7px !important;
+    padding: 0 30px;
+  }
+}
+
+
+
 
 
 
@@ -231,46 +243,58 @@
         /* slightly taller */
       }
     }
+@media (max-width: 768px) {
+  .collection-item {
+    width: 200px;
+    height: auto;
+    align-items: center;
+  }
 
-    @media (max-width: 768px) {
-      .collection-item {
-        width: 200px;
-        height: auto;
-      }
+  .collection-item img {
+    height: 160px;
+    width: 100%;
+    object-fit: cover; /* shows full image without cropping */
+  }
 
-      .collection-item img {
-        height: 160px;
-        width: 100%;
-        object-fit: cover;
-        /* shows full image without cropping */
-      }
-    }
+  .collections h3 {
+    font-size: 16px ;   /* smaller for tablets */
+    white-space: nowrap; /* keeps text in one line */
+  }
+}
 
-    @media (max-width: 480px) {
-      .collection-item {
-        width: 120px;
-        height: auto;
-      }
+@media (max-width: 480px) {
+  .collection-item {
+    width: 120px;
+    height: auto;
+    align-items: center;
+  }
 
-      .collection-item img {
-        height: 150px;
-        width: 100%;
-        object-fit: cover;
-        /* prevent side cropping */
-      }
-    }
+  .collection-item img {
+    height: 150px;
+    width: 100%;
+    object-fit: cover; /* prevent side cropping */
+  }
+
+  .collections h3 {
+    font-size: 25px !important;   /* smaller for phones */
+    white-space: nowrap; /* forces single line */
+    text-overflow: ellipsis; /* optional: add "..." if text is too long */
+    overflow: hidden;
+  }
+}
+
 
 
     .banner.midil {
       position: relative;
       width: 100%;
-      height: 500px;
+      height: 600px !important;
       overflow: hidden;
     }
-
+ 
     .banner.midil img {
       width: 100%;
-      height: 100%;
+      height: 100% !important;
       object-fit: cover;
     }
 
@@ -639,7 +663,7 @@
 
     @media (max-width: 768px) {
       .collection-item1 {
-        width: 170px;
+        width: 252px;
         height: 180px;
       }
 
@@ -893,7 +917,7 @@
 --------------------------------*/
 @media (max-width: 767px) {
   .banner {
-    height: 500px;
+    height: 510px;
   }
 
   .banner-content {
@@ -912,7 +936,7 @@
   }
 
   .banner-content h1 {
-   font-size: 45px !important;
+   font-size: 30px !important;
     margin-bottom: 12px;
     white-space: nowrap;
   }
@@ -943,10 +967,10 @@
 /* Extra small phones */
 @media (max-width: 480px) {
   .banner-content h1 {
-    font-size: 40px !important;
+    font-size: 35px !important;
   }
   .banner-content p {
-    font-size: 12px !important;
+    font-size: 14px !important;
   }
   .banner-content .shop-btn {
     padding: 11px 30px;
@@ -956,8 +980,17 @@
 }
 
 
+@media (max-width: 480px) {
+  .newsletter-input {
+    padding-left: 45px !important;
+    font-size: 14px !important;
+  }
 
-
+  .newsletter-icon {
+    left: 25px !important;
+    font-size: 1rem !important;
+  }
+}
 
 
 
@@ -966,28 +999,23 @@
 --------------------------------*/
 .second-last {
   position: relative;
-  height: 500px !important;
+  height: 500px;
   overflow: hidden;
 }
 
 .second-last-img {
   width: 100%;
-  height: 500px !important;
-
-
-
-
- 
+  height: 500px;
+  object-fit: cover;
 }
 
 /* ------- Desktop & Large Screens ------- */
 .second-last-content {
   position: absolute;
   top: 50%;
-  left: 10%; /* 👈 Move content to left */
+  left: 10%;
   transform: translateY(-50%);
   text-align: left;
-  width: auto;
   max-width: 600px;
   padding: 0 20px;
   z-index: 2;
@@ -995,7 +1023,7 @@
 
 .second-last-content h1 {
   font-size: 60px;
-  color: #FFFC5C;
+  color: #fffc5c;
   line-height: 1.1;
   margin-bottom: 15px;
   letter-spacing: 2px;
@@ -1009,14 +1037,14 @@
 
 .second-last-content p {
   font-size: 18px;
-  color: #FFFC5C;
+  color: #fffc5c;
   margin-bottom: 30px;
   font-weight: 300;
 }
 
 .second-last-content .shop-btn {
   background-color: #000;
-  color: #FFFC5C;
+  color: #fffc5c;
   border: none;
   padding: 14px 40px;
   border-radius: 30px;
@@ -1037,45 +1065,43 @@
 --------------------------------*/
 @media (max-width: 767px) {
   .second-last {
-    height: 500px;
+    height: 400px;
+  }
+
+  .second-last-img {
+    height: 400px !important;
   }
 
   .second-last-content {
     position: absolute;
-    top: 10%;
+    top: 0;
     left: 50%;
     transform: translateX(-50%);
     width: 90%;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     align-items: center;
+    justify-content: flex-start;
     padding-top: 50px;
     height: 100%;
     text-align: center;
   }
 
   .second-last-content h1 {
-    font-size: 50px !important;
+    font-size: 50px;
     margin-bottom: 12px;
     white-space: nowrap;
-  }
-
-  .second-last-content .line1,
-  .second-last-content .line2 {
-    display: inline;
+    line-height: 20px;
   }
 
   .second-last-content p {
-    font-size: 15px !important;
+    font-size: 25px;
     margin-bottom: 20px;
-    flex-grow: 1;
   }
 
-  /* SHOP NOW Button - Fixed at Bottom */
   .second-last-content .shop-btn {
     position: absolute;
-    bottom: 30px;
+    top: 70%;
     left: 50%;
     transform: translateX(-50%);
     padding: 12px 35px;
@@ -1084,18 +1110,21 @@
   }
 }
 
-/* Extra small phones */
+/* ------- Extra Small Phones ------- */
 @media (max-width: 480px) {
   .second-last-content h1 {
-    font-size: 28px;
+    font-size: 40px;
   }
+
   .second-last-content p {
-    font-size: 12px;
+    font-size: 20px;
   }
+
   .second-last-content .shop-btn {
-    padding: 11px 30px;
-    font-size: 14px;
-    bottom: 25px;
+    top: 75%;
+    padding: 10px 28px;
+    font-size: 13px;
   }
 }
+
 

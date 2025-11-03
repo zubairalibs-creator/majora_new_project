@@ -4,6 +4,9 @@
     font-size: 0.85rem;
     color: white;
   }
+  .navbar{
+    background: #010101;
+  }
 
   /* Remove hover effect on navbar links */
   .navbar-nav .nav-link:hover,
@@ -73,7 +76,7 @@
     $cart = session('cart', []);
     $uniqueProductCount = is_array($cart) ? count($cart) : 0;
 @endphp
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark position-relative py-3 px-4">
+<nav class="navbar navbar-expand-lg navbar- position-relative py-3 px-4">
   <div class="container-fluid position-relative">
 
     <!-- ✅ Centered Logo -->

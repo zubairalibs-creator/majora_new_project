@@ -391,43 +391,58 @@
       }
 
       .hero-img {
-
         height: 70vh;
         margin-top: -8% !important;
         position: relative;
-
         width: 80% !important;
+          border-top-left-radius: 70% !important;
       }
 
-      .hero-content {
-        order: -1;
-        align-items: flex-start;
-        text-align: left;
-        padding-left: 0;
-         margin-top: 20px !important;
-        margin-bottom: 1.0rem;
-        font-size: 10px !important;
-        left: 1%;
-      }
 
-      .hero-content h1 {
-        font-size: 50px !important;
-        line-height: 1;
-      }
+        .header-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      z-index: 1;
+      opacity: 0.8;
+    }
+  .hero-content {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* center horizontally */
+    text-align: center;
+    padding-left: 0;
+    margin-top: 40px !important;
+    margin-bottom: 1rem;
+    font-size: 10px !important;
+    left: auto; /* remove left shift */
+    position: relative; /* make sure it's relative */
+    left: 5% !important;
+  }
+
+  .hero-content h1 {
+    font-size: 65px !important;
+    line-height: 1;
+    text-align: center;
+    margin: 0 auto; /* ensure horizontal centering */
+  }
 
       .hero-btn {
         position: absolute;
-        top: 250%;
-        left: 40% !important;
+        top: 260%;
+        left: 45% !important;
         transform: translateX(-50%);
       }
 
       .indicators-wrapper {
         position: absolute;
-        top: 280%;
-        left: 35%;
+        top: 285%;
+        left: 50%;
         transform: translateX(-50%);
-        width: 100%;
+        width: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -455,10 +470,10 @@
 
       }
         .header-star {
-          width: 60px;
+          width: 50px;
           position: relative;
-          top: -35px;
-          left:-30%;
+          top: -40px;
+          left:-55%;
           z-index: 4;
         }
     }
@@ -539,19 +554,29 @@
 
 
 
+<!-- Include jQuery and Slick Carousel (ensure these are loaded) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
 
-  <!-- Brand Navbar -->
-  <nav class="brand-navbar pt-1">
-    <ul class="brand-slider">
-      @foreach ($brands as $brand)
-        <li class="brand">
-          <a href="{{ url('category?brand=' . $brand->slug) }}" class="text-decoration-none text-light">
-            {{ $brand->name }}
-          </a>
-        </li>
-      @endforeach
-    </ul>
-  </nav>
+<!-- Brand Navbar -->
+<nav class="brand-navbar pt-1">
+  <ul class="brand-slider">
+    @foreach ($brands as $brand)
+      <li class="brand">
+        <a href="{{ url('category?brand=' . $brand->slug) }}" class="text-decoration-none text-light">
+          {{ $brand->name }}
+        </a>
+      </li>
+    @endforeach
+  </ul>
+</nav>
+
+
+
+
+
+
 
 
   <!-- Collections -->
@@ -725,19 +750,27 @@
 
 <!-- Second Last Section -->
 <section class="second-last mt-4">
-  <img src="{{ asset('images/edaffe0073e94d66e2af85b425e1d6b4fb06c9bd.jpg') }}"
-       alt="Shop Banner"
-       class="second-last-img"
-       loading="lazy">
+  <img 
+    src="{{ asset('images/edaffe0073e94d66e2af85b425e1d6b4fb06c9bd.jpg') }}" 
+    alt="Shop Banner" 
+    class="second-last-img"
+    loading="lazy"
+  >
 
   <div class="second-last-content">
-    <h1 class="font"><span class="line1">{{ __('changed_lang.customized') }}</span> <br> <span class="line2">{{ __('changed_lang.gift') }}</span></h1>
+    <h1 class="font">
+      <span class="line1">{{ __('changed_lang.customized') }}</span><br>
+      <span class="line2">{{ __('changed_lang.gift') }}</span>
+    </h1>
     <p class="fount">{{ __('changed_lang.customized_gift_text') }}</p>
     <a href="{{ route('home.categories') }}">
       <button class="shop-btn">{{ __('changed_lang.shop_now') }}</button>
     </a>
   </div>
 </section>
+
+
+
 
 
 
@@ -776,45 +809,48 @@
       </section>
     </section>
 
+<!-- Newsletter Section -->
+<section class="litel py-4" style="background-color: #ffe6f0;">
+  <div class="container">
+    <div class="row justify-content-center align-items-center  text-center text-md-start"
+      style="border-radius: 15px; padding: 30px; background-color: #1C1E21">
 
-    <!-- Newsletter Section -->
-    <section class="litel py-4" style="background-color: #ffe6f0;">
-      <div class="container">
-        <div class="row justify-content-center align-items-center bg-black text-center text-md-start"
-          style="border-radius: 15px; padding: 30px;">
-
-          <!-- Left Column -->
-          <div class="col-12 col-md-6 mb-3 mb-md-0">
-            <h4 class=" fount fw-bold text-uppercase text-md-start text-center" style="color: gold;">
-              {{ __('changed_lang.stay_upto_date_about') }} <br> {{ __('changed_lang.latest_offers') }}
-            </h4>
-          </div>
-
-          <!-- Right Column -->
-          <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-end">
-            <form method="POST" action="{{ route('newsletter.store') }}" class="w-75">
-              @csrf
-              <!-- Email Input -->
-              <div class="position-relative mb-2">
-                <i class="bi bi-envelope-fill position-absolute"
-                  style="left: 20px; top: 50%;  transform: translatey(-50%); color: black;"></i>
-                <input type="email" name="email" placeholder="{{ __('changed_lang.enter_your_email_address') }}" required
-                  class="form-control text-center"
-                  style="border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 10px;">
-              </div>
-
-              <!-- Subscribe Button -->
-              <button type="submit" class="btn w-100"
-                style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 10px; ">
-               {{ __('changed_lang.subscribe_to_newsletter') }}
-
-              </button>
-            </form>
-          </div>
-
-        </div>
+      <!-- Left Column -->
+      <div class="col-12 col-md-6 mb-3 mb-md-0">
+        <h4 class="fount fw-bold text-uppercase text-md-start text-center" style="color: gold;">
+          {{ __('changed_lang.stay_upto_date_about') }} <br> {{ __('changed_lang.latest_offers') }}
+        </h4>
       </div>
-    </section>
+
+      <!-- Right Column -->
+      <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-end">
+        <form method="POST" action="{{ route('newsletter.store') }}" class="w-75">
+          @csrf
+
+          <!-- Email Input -->
+          <div class="position-relative mb-2">
+            <i class="bi bi-envelope-fill newsletter-icon position-absolute"
+              style="left: 20px; top: 50%; transform: translateY(-50%); color: black;"></i>
+            <input type="email" name="email" 
+              placeholder="{{ __('changed_lang.enter_your_email_address') }}" required
+              class="form-control text-center newsletter-input"
+              style="border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 40px;">
+          </div>
+
+          <!-- Subscribe Button -->
+          <button type="submit" class="btn w-100"
+            style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000; padding: 10px 10px;">
+            {{ __('changed_lang.subscribe_to_newsletter') }}
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
 
 
    @include('master.footer')
@@ -914,7 +950,7 @@
 
         $(document).ready(function () {
     $(".brand-slider").slick({
-      slidesToShow: 4,          // Desktop: 4 brands at a time
+      slidesToShow: 5,          // Desktop: 4 brands at a time
       slidesToScroll: 1,
       autoplay: true,
       autoplaySpeed: 1500,      // Slide speed
@@ -938,6 +974,49 @@
       ],
     });
   });
+
+
+  $(document).ready(function () {
+  var $slider = $('.brand-slider');
+
+  function initSlick() {
+    $slider.slick({
+      slidesToShow: 5,
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 1500,
+      arrows: false,
+      dots: false,
+      infinite: true,
+      pauseOnHover: false,
+      responsive: [
+        { breakpoint: 1200, settings: { slidesToShow: 4 } },
+        { breakpoint: 992, settings: { slidesToShow: 3 } },
+        { breakpoint: 768, settings: 'unslick' } // Destroy slick at ≤768px
+      ]
+    });
+  }
+
+  // Initialize slick if desktop
+  if ($(window).width() > 768) {
+    initSlick();
+  }
+
+  // Re-check on window resize
+  $(window).on('resize', function () {
+    var windowWidth = $(window).width();
+
+    if (windowWidth > 768) {
+      if (!$slider.hasClass('slick-initialized')) {
+        initSlick();
+      }
+    } else {
+      if ($slider.hasClass('slick-initialized')) {
+        $slider.slick('unslick');
+      }
+    }
+  });
+});
     </script>
 </body>
 
