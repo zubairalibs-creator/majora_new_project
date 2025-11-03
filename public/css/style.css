@@ -108,7 +108,7 @@
       font-weight: bold;
       white-space: nowrap;
       text-transform: uppercase;
-      font-size: 18px;
+      font-size: 15px;
       cursor: pointer;
       transition: color 0.3s;
     }
@@ -120,7 +120,7 @@
 @media (max-width: 768px) {
   .brand-navbar ul {
     flex-wrap: nowrap !important; /* ❌ line break disable */
-    gap: 2px !important; /* 🔹 less spacing between items */
+    gap: 0px !important; /* 🔹 less spacing between items */
     text-align: left !important;
     overflow-x: auto; /* 🔹 allow horizontal scroll if overflow */
     white-space: nowrap; /* 🔹 keep all items in one line */
