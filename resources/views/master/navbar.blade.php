@@ -82,12 +82,12 @@
     <div class="d-none d-sm-flex d-lg-none align-items-center navbar-icons position-absolute end-0 p-3" style="top: -20%;">
       <i class="bi bi-search fs-5 text-white" style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#searchModal"></i>
       <a href="{{ route('home.cart') }}" class="text-white position-relative">
-          <i class="bi bi-cart fs-5"></i>
-          @if($uniqueProductCount > 0)
-              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                  {{ $uniqueProductCount }}
-              </span>
-          @endif
+        <i class="bi bi-cart fs-5"></i>
+        @if(isset($uniqueProductCount) && $uniqueProductCount > 0)
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge">
+            {{ $uniqueProductCount }}
+          </span>
+        @endif
       </a>
       <a href="{{ route('dashboard') }}" class="text-white"><i class="bi bi-person fs-5"></i></a>
 
@@ -131,7 +131,14 @@
     <!-- 💻 Desktop Icons -->
     <div class="d-none d-lg-flex align-items-center gap-3 ms-auto" style="position: absolute; right: 0; top: 40%; padding:20px;">
       <i class="bi bi-search fs-5 text-white" data-bs-toggle="modal" data-bs-target="#searchModal" style="cursor:pointer;"></i>
-      <a href="{{ route('home.cart') }}" class="text-white"><i class="bi bi-cart fs-5"></i></a>
+      <a href="{{ route('home.cart') }}" class="text-white position-relative">
+        <i class="bi bi-cart fs-5"></i>
+        @if(isset($uniqueProductCount) && $uniqueProductCount > 0)
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge">
+            {{ $uniqueProductCount }}
+          </span>
+        @endif
+      </a>
       <a href="{{ route('dashboard') }}" class="text-white"><i class="bi bi-person fs-5"></i></a>
 
       <div class="dropdown">
@@ -219,13 +226,12 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    // Listen for cart update events
-    window.addEventListener('cart-updated', function () {
+    function updateCartCount() {
         fetch('{{ route("cart.count") }}')
             .then(res => res.json())
             .then(data => {
-                const badge = document.querySelectorAll('.cart-badge');
-                badge.forEach(b => {
+                const badges = document.querySelectorAll('.cart-badge');
+                badges.forEach(b => {
                     if (data.count > 0) {
                         b.textContent = data.count;
                         b.style.display = 'block';
@@ -234,6 +240,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 });
             });
-    });
+    }
+
+    // Run immediately once on page load
+    updateCartCount();
+
+    // Also listen for manual event
+    window.addEventListener('cart-updated', updateCartCount);
 });
 </script>
