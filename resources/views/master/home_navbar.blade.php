@@ -153,43 +153,50 @@
 </div>
 
 <script>
-document.getElementById('searchForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  
-  let query = document.getElementById('searchInput').value.trim();
-  let resultsDiv = document.getElementById('searchResults');
-  
-  if (!query) {
-    resultsDiv.innerHTML = "<p class='text-muted'>Please enter a search term.</p>";
-    return;
-  }
-  
-  resultsDiv.innerHTML = "<p class='text-muted'>Searching...</p>";
-  
-  fetch(`{{ route('search.products') }}?query=${encodeURIComponent(query)}`)
-    .then(res => res.json())
-    .then(products => {
-      if (products.length === 0) {
-        resultsDiv.innerHTML = "<p class='text-danger'>No products found.</p>";
+document.addEventListener('DOMContentLoaded', () => {
+  const searchForms = document.querySelectorAll('#searchForm');
+
+  searchForms.forEach(form => {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let query = this.querySelector('#searchInput').value.trim();
+      let resultsDiv = this.closest('.modal-body').querySelector('#searchResults');
+
+      if (!query) {
+        resultsDiv.innerHTML = "<p class='text-muted'>Please enter a search term.</p>";
         return;
       }
-      
-      let html = '<ul class="list-group">';
-      products.forEach(p => {
-        html += `
-          <li class="list-group-item d-flex align-items-center">
-            <img src="/uploads/products/${p.image}" alt="${p.product_name}" width="50" height="50" class="me-3 rounded">
-            <div>
-              <a href="/product/${p.id}" class="text-dark fw-bold">${p.product_name}</a><br>
-              <small class="text-muted">$${p.price}</small>
-            </div>
-          </li>`;
-      });
-      html += '</ul>';
-      resultsDiv.innerHTML = html;
-    })
-    .catch(() => {
-      resultsDiv.innerHTML = "<p class='text-danger'>Error fetching results.</p>";
+
+      resultsDiv.innerHTML = "<p class='text-muted'>Searching...</p>";
+
+      fetch(`{{ route('search.products') }}?query=${encodeURIComponent(query)}`)
+        .then(res => res.json())
+        .then(data => {
+          if (!data.products || data.products.length === 0) {
+            resultsDiv.innerHTML = "<p class='text-danger'>No products found.</p>";
+            return;
+          }
+
+          let html = '<ul class="list-group">';
+          data.products.forEach(p => {
+            html += `
+              <li class="list-group-item d-flex align-items-center">
+                <img src="${p.image}" alt="${p.title}" width="50" height="50" class="me-3 rounded">
+                <div>
+                  <a href="/product/${p.id}" class="text-dark fw-bold">${p.title}</a><br>
+                  <small class="text-muted">AED ${p.price}</small>
+                </div>
+              </li>`;
+          });
+          html += '</ul>';
+          resultsDiv.innerHTML = html;
+        })
+        .catch(err => {
+          console.error(err);
+          resultsDiv.innerHTML = "<p class='text-danger'>Error fetching results.</p>";
+        });
     });
+  });
 });
 </script>
