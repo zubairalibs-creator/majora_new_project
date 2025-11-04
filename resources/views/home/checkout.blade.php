@@ -72,7 +72,7 @@
                 $cities = City::all();
             @endphp
 
-            <form action="{{ route('place.order') }}" method="POST">
+            <form action="{{ route('payment.create') }}" method="POST">
               @csrf
               <div class="checkout-form">
 
@@ -136,7 +136,7 @@
                   <h6 class="fount mb-3 fw-semibold">{{ __('changed_lang.payment_method') }}</h6>
                   <select name="payment_method" class="form-select">
                     <option value="COD" selected>{{ __('changed_lang.cash_on_delivery') }}</option>
-                    <option value="Stripe">{{ __('changed_lang.stripe') }}</option>
+                    <option value="Nomod">Nomod (Card / Google Pay / Apple Pay)</option>
                   </select>
                 </div>
 

@@ -4,9 +4,9 @@
 @include('master.header')
   <style>
     body {
-      margin: 0;
-      padding: 40px;
-      font-family: "Cormorant SC", serif;
+      /* margin: 0; */
+      /* padding: 40px; */
+      /* font-family: "Cormorant SC", serif; */
       background-color: #fcece3;
       color: #000;
     }
@@ -223,14 +223,15 @@
 </head>
 
 <body>
-
   @include('master.navbar')
+
 
   <h2 class="mt-3">{{ __('changed_lang.payment_form') }}</h2>
 
   <div class="container-fluid">
     <div class="payment-box">
-      <form action="">
+      <form id="nomodRedirectForm" action="{{ route('payment.create') }}" method="POST">
+        @csrf
         <div class="field mt-3">
           <label for="name">{{ __('changed_lang.name_on_card') }}</label>
           <input type="text" id="name" placeholder="John Smith">
@@ -253,8 +254,9 @@
             <input type="text" id="cvv" class="text-center" placeholder="123">
           </div>
         </div>
-
-        <button class="pay-btn mt-5" type="submit">{{ __('changed_lang.pay_now') }}</button>
+        <div id="payment-request-button" class="mt-4">
+          <button class="pay-btn mt-5" type="submit">{{ __('changed_lang.pay_now') }}</button>
+        </div>
       </form>
     </div>
 
@@ -305,5 +307,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="{{ asset('js/script.js') }}"></script>
+
 </body>
 </html>

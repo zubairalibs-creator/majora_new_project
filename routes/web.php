@@ -55,6 +55,9 @@ Route::get('/checkout', [HomeController::class, 'checkout'])->name('home.checkou
 Route::get('/order-success', function () {
     return view('home.OrderCompletePage');
 })->name('order.success');
+Route::get('/payment-page', function () {
+    return view('home.payment');
+})->name('payment-page');
 Route::post('/order/cancel/{id}', [OrderController::class, 'cancel'])->name('order.cancel');
 // 🧑‍💻 Dashboard
 Route::middleware(['auth'])->group(function () {
@@ -89,11 +92,11 @@ Route::middleware(['role:User'])->prefix('user')->as('user.')->group(function ()
     })->name('dashboard');
 });
 
-// Nomod Payment method 
-Route::get('/pay', [PaymentController::class, 'showForm'])->name('nomod.form');
-Route::post('/nomod/create', [PaymentController::class, 'createPayment'])->name('nomod.create');
-Route::get('/nomod/return', [PaymentController::class, 'return'])->name('nomod.return');
-Route::post('/nomod/webhook', [PaymentController::class, 'webhook'])->name('nomod.webhook');
+// Nomod Routes
+Route::get('/payment', [PaymentController::class, 'showForm'])->name('payment.form');
+Route::post('/payment/create', [PaymentController::class, 'createPayment'])->name('payment.create');
+Route::get('/payment/return', [PaymentController::class, 'return'])->name('payment.return');
+Route::post('/payment/webhook', [PaymentController::class, 'webhook'])->name('payment.webhook');
 
 Route::get('auth/google', [SocialLoginController::class, 'redirectToGoogle'])->name('google.login');
 Route::get('auth/google/callback', [SocialLoginController::class, 'handleGoogleCallback']);

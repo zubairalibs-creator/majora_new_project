@@ -24,16 +24,6 @@
     outline: none !important;
   }
 
-  /* Dropdown hover fix */
-  .dropdown-menu .dropdown-item {
-    color: white !important;
-    background-color: #212529 !important; /* same dark bg */
-  }
-  .dropdown-menu .dropdown-item:hover {
-    background-color: #ffc0cb !important; /* light pink hover */
-    color: black !important; /* readable text */
-  }
-
   /* Large screen font size */
   @media (min-width: 992px) {
     .nav-responsive {

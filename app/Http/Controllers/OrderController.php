@@ -120,6 +120,24 @@ class OrderController extends Controller
             \Log::error('Mail send failed: ' . $e->getMessage());
         }
 
+        // ✅ Redirect based on payment method
+        if ($order->payment_method === 'Nomod') {
+            // Store order data for payment controller
+            session([
+                'current_order_id' => $order->id,
+                'order_total' => $order->total_amount,
+                'order_email' => $order->email,
+                'order_number' => $order->order_number,
+            ]);
+
+            // Redirect to Nomod payment page
+            return redirect()->route('payment.page', [
+                'amount' => $order->total_amount,
+                'email' => $order->email,
+                'order_id' => $order->order_number,
+            ]);
+        }
+
         return redirect()->route('order.success');
     }
 

@@ -4,8 +4,8 @@
     @include('master.header')
     <style>
         .dual-range {
-            -webkit-appearance: none; width: 100%; height: 5px; border-radius: 5px;
-            background: #ddd; outline: none; position: absolute;
+            -webkit-appearance: none; width: 80%; height: 5px; border-radius: 5px;
+             outline: none; position: absolute;
         }
         .dual-range::-webkit-slider-thumb {
             -webkit-appearance: none; width: 18px; height: 18px;
