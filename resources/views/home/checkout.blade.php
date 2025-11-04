@@ -45,12 +45,13 @@
       <ul class="d-flex align-items-center list-unstyled mb-4 flex-wrap justify-content-start">
         <li>
           <a href="{{ route('home.cart') }}" class="text-black text-decoration-none d-flex align-items-center">
-            Cart <i class="bi bi-chevron-right mx-2"></i>
+            {{ __('changed_lang.cart') }} <i class="bi bi-chevron-right mx-2"></i>
           </a>
         </li>
         <li>
           <a href="{{ route('home.checkout') }}" class="text-black text-decoration-none d-flex align-items-center fw-bold">
-            Checkout
+           {{ __('changed_lang.checkout') }}
+
           </a>
         </li>
       </ul>

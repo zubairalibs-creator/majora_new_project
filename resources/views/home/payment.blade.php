@@ -223,38 +223,38 @@
 </head>
 
 <body>
-  
+
   @include('master.navbar')
 
-  <h2 class="mt-3">Payment Form</h2>
+  <h2 class="mt-3">{{ __('changed_lang.payment_form') }}</h2>
 
   <div class="container-fluid">
     <div class="payment-box">
       <form action="">
         <div class="field mt-3">
-          <label for="name">Name on Card</label>
+          <label for="name">{{ __('changed_lang.name_on_card') }}</label>
           <input type="text" id="name" placeholder="John Smith">
           <img src="{{ asset('images/190411.png') }}" class="icon" alt="check">
         </div>
 
         <div class="field mt-5">
-          <label for="card">Card Number</label>
+          <label for="card">{{ __('changed_lang.card_number') }}</label>
           <input type="text" id="card" placeholder="4242 XXXX XXXX XXXX">
           <img src="{{ asset('images/fd6359ab94c51f17d7a1f7937d6eb524dd53eed0.png') }}" class="icon" alt="Visa" style="width: 60px; border-radius: 5px !important; padding: 0px 3px;">
         </div>
 
         <div class="input-row mt-5">
           <div class="field">
-            <label for="expiry">Expiry Date</label>
+            <label for="expiry">{{ __('changed_lang.expiry_date') }}</label>
             <input type="text" id="expiry" class="text-center" placeholder="MM/YY">
           </div>
           <div class="field">
-            <label for="cvv">CVV</label>
+            <label for="cvv">{{ __('changed_lang.cvv') }}</label>
             <input type="text" id="cvv" class="text-center" placeholder="123">
           </div>
         </div>
 
-        <button class="pay-btn mt-5" type="submit">Pay Now</button>
+        <button class="pay-btn mt-5" type="submit">{{ __('changed_lang.pay_now') }}</button>
       </form>
     </div>
 
@@ -263,9 +263,9 @@
         <div class="product">
           <img src="{{ asset('images/769b9d60ff941dde9bc0e54431b8d8fe3182f5e9.png') }}" alt="">
           <div class="product-info">
-            <h4>Goodness Graphic T-shirt</h4>
-            <p><b>Size:</b> Large</p>
-            <p><b>Color:</b> White</p>
+            <h4>{{ __('changed_lang.goodness_graphic_tshirt') }}</h4>
+            <p><b>{{ __('changed_lang.size') }}</b> {{ __('changed_lang.large') }}</p>
+            <p><b>{{ __('changed_lang.color') }}</b> {{ __('changed_lang.white') }}</p>
             <span>$145</span>
           </div>
         </div>
@@ -274,8 +274,8 @@
           <img src="{{ asset('images/f04a017db094f9a20c2328f54a31b153619784f3.png') }}" alt="">
           <div class="product-info">
             <h4>Checkered Shirt</h4>
-            <p><b>Size:</b> Large</p>
-            <p><b>Color:</b> White</p>
+            <p><b>{{ __('changed_lang.size') }}</b> {{ __('changed_lang.large') }}</p>
+            <p><b>{{ __('changed_lang.color') }}</b> {{ __('changed_lang.white') }}</p>
             <span>$180</span>
           </div>
         </div>
@@ -283,20 +283,20 @@
         <div class="product">
           <img src="{{ asset('images/image.png') }}" alt="">
           <div class="product-info">
-            <h4>Skinny Fit Jeans</h4>
-            <p><b>Size:</b> Large</p>
-            <p><b>Color:</b> White</p>
+            <h4>{{ __('changed_lang.skinny_fit_jeans') }}</h4>
+            <p><b>{{ __('changed_lang.size') }}</b> Large</p>
+            <p><b>{{ __('changed_lang.color') }}</b> White</p>
             <span>$240</span>
           </div>
         </div>
       </div>
 
       <div class="order-summary">
-        <h4>Order Summary</h4>
-        <div class="summary-row"><span>Subtotal</span><span>$565</span></div>
-        <div class="summary-row discount"><span>Discount (-20%)</span><span>-$113</span></div>
-        <div class="summary-row"><span>Delivery Fee</span><span>$15</span></div>
-        <div class="summary-row total"><span>Total</span><span>$467</span></div>
+        <h4>{{ __('changed_lang.order_summary') }}</h4>
+        <div class="summary-row"><span>{{ __('changed_lang.subtotal') }}</span><span>$565</span></div>
+        <div class="summary-row discount"><span>{{ __('changed_lang.discount') }} (-20%)</span><span>-$113</span></div>
+        <div class="summary-row"><span>{{ __('changed_lang.delivery_fee') }}</span><span>$15</span></div>
+        <div class="summary-row total"><span>{{ __('changed_lang.total') }}</span><span>$467</span></div>
       </div>
     </div>
   </div>

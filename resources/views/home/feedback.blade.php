@@ -19,7 +19,7 @@
     form input {
       background-color: #ffe6f0 !important;
        border-radius: 10px;
-      
+
 
     }
 
@@ -124,14 +124,14 @@
   <!-- Feedback Section -->
   <section class="men-section" style="background-color: #ffe6f0; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
     <div class="container text-center">
-      <h2 class="mb-4 fount">FEEDBACK FORM</h2>
+      <h2 class="mb-4 fount">{{ __('changed_lang.feedback_form') }}</h2>
 
       <div class="card mx-auto p-4 shadow-sm" style="max-width: 400px; border-radius: 15px; border: 1px solid black; background-color: #ffe6f0;">
         <form action="{{ route('feedback.store') }}" method="POST">
           @csrf
           <!-- Name -->
           <div class="mb-3 text-start">
-            <label class="form-label fw-semibold">Name:</label>
+            <label class="form-label fw-semibold">{{ __('changed_lang.name') }}</label>
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
               <input type="text" class="form-control" name="name" placeholder="Enter your name" required>
@@ -140,7 +140,7 @@
 
           <!-- Email -->
           <div class="mb-3 text-start">
-            <label class="form-label fw-semibold">Email Address:</label>
+            <label class="form-label fw-semibold">{{ __('changed_lang.email_address') }}</label>
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
               <input type="email" class="form-control" name="email" placeholder="Enter your email" required>
@@ -149,7 +149,7 @@
 
           <!-- Rating -->
           <div class="mb-3 text-start">
-            <label class="form-label fw-semibold">Rate your experience:</label>
+            <label class="form-label fw-semibold">{{ __('changed_lang.rate_experience') }}</label>
             <div class="rating d-flex gap-3" id="ratingStars">
               @for($i = 1; $i <= 5; $i++)
                 <i class="bi bi-star text-dark" data-value="{{ $i }}"></i>
@@ -160,14 +160,14 @@
 
           <!-- Comments -->
           <div class="mb-3 text-start">
-            <label class="form-label fw-semibold">Additional comments:</label>
+            <label class="form-label fw-semibold">{{ __('changed_lang.additional_comments') }}</label>
             <textarea class="form-control border border-dark rounded-3" name="message" rows="3" placeholder="Write your feedback..." required></textarea>
           </div>
 
           <!-- Buttons -->
           <div class="d-flex justify-content-between">
-            <button type="reset" class="btn btn-outline px-4 rounded-pill" style="transition: none !important; border: solid 1px black;">Cancel</button>
-            <button type="submit" class="btn btn-dark px-4 rounded-pill" style="transition: none !important;">Submit</button>
+            <button type="reset" class="btn btn-outline px-4 rounded-pill" style="transition: none !important; border: solid 1px black;">{{ __('changed_lang.cancel') }}</button>
+            <button type="submit" class="btn btn-dark px-4 rounded-pill" style="transition: none !important;">{{ __('changed_lang.submit') }}</button>
           </div>
         </form>
       </div>
@@ -178,7 +178,7 @@
   @unless($feedbacks->isEmpty())
   <section class="py-5" style="background-color: #ffe6f0;">
     <div class="container text-center">
-      <h3 class="mb-4 fount">What Our Customers Say</h3>
+      <h3 class="mb-4 fount">{{ __('changed_lang.what_customers_say') }}</h3>
 
       <div id="feedbackCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
         <div class="carousel-inner">

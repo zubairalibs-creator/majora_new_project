@@ -7,7 +7,7 @@
         body {
             background-color: #fde8de;
             margin: 0;
-           
+
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -29,14 +29,14 @@
             width: 80%;
             max-width: 600px;
             padding: 30px;
-           
+
             border-radius: 15px;
-           
+
             text-align: center;
         }
 
         h1 {
-           
+
             font-size: 2.5em;
             margin-bottom: 5px;
             font-weight: normal;
@@ -52,7 +52,7 @@
             padding: 30px;
             border-radius: 15px;
             text-align: left !important;
-           
+
         }
 
         .field-row {
@@ -132,42 +132,42 @@
 
     <section class="men-section">
         <div class="contact-container">
-            <h1 class="fount">CONTACT Us</h1>
-            <p>Any question or remark? Just write a message!</p>
+            <h1 class="fount">{{ __('changed_lang.contact_us') }}</h1>
+            <p>{{ __('changed_lang.any_question_remark') }}</p>
 
             <!-- FORM -->
             <form id="contactForm" action="{{ route('home.contact.store') }}" method="POST">
                 @csrf
                 <div class="field-row">
                     <div class="form-group">
-                        <label for="first-name">First Name</label>
+                        <label for="first-name">{{ __('changed_lang.first_name') }}</label>
                         <input type="text" id="first-name" name="first_name" required>
                     </div>
                     <div class="form-group">
-                        <label for="last-name">Last Name</label>
+                        <label for="last-name">{{ __('changed_lang.last_name') }}</label>
                         <input type="text" id="last-name" name="last_name" required>
                     </div>
                 </div>
 
                 <div class="field-row">
                     <div class="form-group">
-                        <label for="email">Email</label>
+                        <label for="email">{{ __('changed_lang.email') }}</label>
                         <input type="email" id="email" name="email" required>
                     </div>
                     <div class="form-group">
-                        <label for="phone">Phone Number</label>
+                        <label for="phone">{{ __('changed_lang.phone_number') }}</label>
                         <input type="tel" id="phone" name="phone">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="message">Message</label>
+                    <label for="message">{{ __('changed_lang.message') }}</label>
                     <textarea id="message" name="message" placeholder="Write your message" required></textarea>
                 </div>
             </form>
 
             <!-- BUTTON OUTSIDE FORM -->
-            <button type="submit" class="submit-button" form="contactForm">SUBMIT</button>
+            <button type="submit" class="submit-button" form="contactForm">{{ __('changed_lang.submit') }}</button>
         </div>
     </section>
 

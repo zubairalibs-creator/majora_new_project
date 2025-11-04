@@ -25,13 +25,13 @@
       margin:auto;
       text-align: center;
       min-height: 60vh;
- 
+
     }
 
     .brand-logo img {
       width: 300px;
       max-width: 100%;
-      
+
     }
 
     .order-complete-heading {
@@ -121,13 +121,13 @@
     </header>
 
     <main class="message-section">
-      <h1 class="order-complete-heading font">ORDER COMPLETE</h1>
-      <p class="thank-you-text">Thank You For The Purchase</p>
+      <h1 class="order-complete-heading font">{{ __('changed_lang.order_complete') }}</h1>
+      <p class="thank-you-text">{{ __('changed_lang.thank_you_purchase') }}</p>
     </main>
 
     <div class="button-group">
-      <a href="{{ route('home.categories') }}" class="btn shop-more">SHOP MORE</a>
-      <a href="{{ route('home.myOrders') }}" class="btn view-order">VIEW ORDER</a>
+      <a href="{{ route('home.categories') }}" class="btn shop-more">{{ __('changed_lang.shop_more') }}</a>
+      <a href="{{ route('home.myOrders') }}" class="btn view-order">{{ __('changed_lang.view_order') }}</a>
     </div>
   </div>
 
