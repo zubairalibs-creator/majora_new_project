@@ -62,7 +62,7 @@
 
 
     .btn-size {
-        border-radius:30px; padding:20px; font-weight:500;
+        border-radius:30px; font-weight:500;
         font-size:1.1rem; min-width:70px; background:#F0F0F0;
         border:1px solid #000; color:#000; transition:none;
     }
