@@ -4,9 +4,9 @@
 @include('master.header')
   <style>
     body {
-      /* margin: 0; */
-      /* padding: 40px; */
-      /* font-family: "Cormorant SC", serif; */
+      margin: 0;
+      padding: 40px;
+      font-family: "Cormorant SC", serif;
       background-color: #fcece3;
       color: #000;
     }
