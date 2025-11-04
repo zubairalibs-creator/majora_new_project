@@ -209,7 +209,7 @@
                             @endforeach
                         </div>
                     </div>
-
+                    <div style="height:1px;background:#000;"></div>
                     <div class="mb-4 mt-4">
                         <h5 class="fount">{{ __('changed_lang.select_size') }}</h5>
                         <div class="d-flex flex-wrap gap-2 mt-2">
@@ -218,6 +218,7 @@
                             @endforeach
                         </div>
                     </div>
+                    <div class="mb-4" style="height:1px;background:#000;"></div>
                 @endif
 
                <div class="d-flex flex-row flex-wrap align-items-center justify-content-center justify-content-md-start gap-3">
