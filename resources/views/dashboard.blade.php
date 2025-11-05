@@ -45,7 +45,7 @@
               <p class="text-muted mb-1">{{ __('changed_lang.total_orders') }}</p>
               <h3 class="fw-bold">{{ $totalOrders }}</h3>
               <small class="text-success fw-semibold">
-                <i class="fa fa-arrow-up"></i> {{ number_format($weeklyGrowth, 2) }}% this week
+                <i class="fa fa-arrow-up"></i> {{ number_format($weeklyGrowth, 2) }}% {{ __('changed_lang.this_week') }}
               </small>
             </div>
           </div>
@@ -57,7 +57,7 @@
               <p class="text-muted mb-1">{{ __('changed_lang.total_revenue') }}</p>
               <h3 class="fw-bold">${{ number_format($totalRevenue, 2) }}</h3>
               <small class="text-success fw-semibold">
-                <i class="fa fa-arrow-up"></i> {{ number_format($dailyGrowth, 2) }}% daily growth
+                <i class="fa fa-arrow-up"></i> {{ number_format($dailyGrowth, 2) }}% {{ __('changed_lang.daily_growth') }}
               </small>
             </div>
           </div>

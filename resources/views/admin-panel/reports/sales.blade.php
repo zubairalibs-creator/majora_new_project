@@ -8,20 +8,20 @@
     {{-- Filter Form --}}
     <form method="GET" action="{{ route('admin.reports.sales') }}" class="row g-3 mb-4">
       <div class="col-md-3">
-        <label class="form-label">From Date</label>
+        <label class="form-label">{{ __('changed_lang.from_date') }}</label>
         <input type="date" name="from" value="{{ request('from') }}" class="form-control">
       </div>
       <div class="col-md-3">
-        <label class="form-label">To Date</label>
+        <label class="form-label">{{ __('changed_lang.to_date') }}</label>
         <input type="date" name="to" value="{{ request('to') }}" class="form-control">
       </div>
       <div class="col-md-3">
         <label class="form-label">{{ __('changed_lang.order_status') }}</label>
         <select name="status" class="form-select">
-          <option value="">All</option>
-          <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
-          <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Completed</option>
-          <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+          <option value="">{{ __('changed_lang.all') }}</option>
+          <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>{{ __('changed_lang.pending') }}</option>
+          <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>{{ __('changed_lang.completed') }}</option>
+          <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>{{ __('changed_lang.cancelled') }}</option>
         </select>
       </div>
       <div class="col-md-3 align-self-end">

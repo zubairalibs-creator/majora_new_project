@@ -46,9 +46,9 @@
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label>Parent Category</label>
+                                <label>{{ __('changed_lang.parent_category') }}</label>
                                 <select name="parent_id" class="form-control">
-                                    <option value="">-- None (Main Category) --</option>
+                                    <option value="">{{ __('changed_lang.none_main_category') }}</option>
                                     @foreach($categories as $cat)
                                         <option value="{{ $cat->id }}" {{ old('parent_id') == $cat->id ? 'selected' : '' }}>
                                             {{ $cat->category }}
@@ -59,7 +59,7 @@
 
 
                             <div class="col-md-6 mb-3">
-                                <label>Category<span class="text-danger">*</span></label>
+                                <label>{{ __('changed_lang.category') }}<span class="text-danger">*</span></label>
                                 <input type="text" name="category"
                                     value="{{ old('category') }}"
                                     class="form-control @error('category') is-invalid @enderror">
@@ -70,7 +70,7 @@
                         <!-- Image Upload Field -->
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label>Category Image</label>
+                                <label>{{ __('changed_lang.category_image') }}</label>
                                 <input type="file" name="image" class="form-control @error('image') is-invalid @enderror"
                                     accept="image/*" onchange="previewImage(event)">
                                 @error('image')<span class="invalid-feedback">{{ $message }}</span>@enderror
@@ -78,7 +78,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <button type="submit" class="btn btn-primary">{{ __('changed_lang.submit') }}</button>
                     </form>
 
                 </div>

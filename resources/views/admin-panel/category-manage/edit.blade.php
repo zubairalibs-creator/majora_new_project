@@ -51,7 +51,7 @@
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>Category <span class="text-danger">*</span></label>
+                                <label>{{ __('changed_lang.category') }} <span class="text-danger">*</span></label>
                                 <input type="text"
                                        name="category"
                                        value="{{ old('category', $category->category) }}"
