@@ -2,6 +2,35 @@
 <html lang="en">
 <head>
 @include('master.header')
+
+
+<style>
+@media (max-width: 768px) {
+    #coupon-form {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        
+        flex-wrap: nowrap !important; 
+    }
+
+    #coupon-form .position-relative input {
+        width: 100% !important;
+        margin-top:5px;
+       
+    }
+    
+  
+
+    #coupon-form .apply-btn {
+        width: 27% !important;
+        text-align: center !important;
+    }
+}
+
+
+</style>
 </head>
 <body style="background-color: #ffe6f0;">
 
@@ -27,7 +56,7 @@
                 <div id="cart-items" class="p-2" style="border-radius: 20px; border: solid 1px black;">
                     @forelse($cart as $key => $item)
                     <div class="cart-item d-flex p-3 mb-0 position-relative">
-                        <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" width="100" height="100" style="border-radius: 10px; object-fit: cover;">
+                        <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" width="100"  style="border-radius: 10px; object-fit: cover; height: 130px; ">
                         <div class="ms-3 flex-grow-1 d-flex flex-column justify-content-center">
                             <h6 class="mb-2">{{ $item['name'] }}</h6>
                             <small><b>{{ __('changed_lang.size') }}:</b> {{ $item['size'] }}</small>
@@ -38,7 +67,7 @@
 
                         <div class="d-flex flex-column justify-content-between align-items-end">
                             <!-- Delete -->
-                            <button class="btn btn-sm btn-danger remove-item" data-key="{{ $key }}"><i class="bi bi-trash"></i></button>
+                            <button class="btn btn-sm btn-danger remove-item"  style="background:none !important; border:none; color:red;"data-key="{{ $key }}"><i class="bi bi-trash fs-3"></i></button>
 
                             <!-- Quantity -->
                             <div class="d-flex align-items-center bg-light border rounded-pill">
@@ -57,8 +86,8 @@
 
             <!-- Order Summary -->
             <div class="col-12 col-md-5">
-                <div id="order-summary" class="order-summary p-4 rounded-4 shadow-sm" style="border:1px solid #000;">
-                    <h4 class=" fount mb-4">{{ __('changed_lang.order_summary') }}</h4>
+                <div id="order-summary" class="order-summary p-4 rounded-4 shadow-sm mt-5" style="border:1px solid #000;">
+                    <h4 class=" fount mb-3">{{ __('changed_lang.order_summary') }}</h4>
                     <div class="d-flex justify-content-between mb-2"><span>{{ __('changed_lang.subtotal') }}</span><span>${{ $subtotal }}</span></div>
                     <div class="d-flex justify-content-between mb-2">
                         <span>{{ __('changed_lang.discount') }} ({{ $coupon['discount'] ?? 0 }}%)</span>
@@ -68,21 +97,26 @@
                     <hr>
                     <div class="d-flex justify-content-between mb-3 fs-5"><span>{{ __('changed_lang.total') }}</span><span>${{ $total }}</span></div>
                     <hr>
-                    <form id="coupon-form" action="{{ url('cart/apply-coupon') }}" method="POST" class="d-flex align-items-center mb-3">
-                        @csrf
-                        <div class="position-relative flex-grow-1 me-2">
-                            <input type="text" name="coupon_code"
-                                    class="form-control bg-light rounded-pill ps-5 py-2"
-                                    placeholder="Add promo code"
-                                    style="width: 100%; height: 45px;">
-                            <i class="bi bi-tag-fill position-absolute"
-                                style="left: 16px; top: 50%; transform: translateY(-50%); color: #6c757d;"></i>
-                        </div>
-                        <button type="submit" class="apply-btn btn btn-dark rounded-pill px-4 py-2"
-                                style="width: 20%; height: 45px; white-space: nowrap;">
-                            {{ __('changed_lang.apply') }}
-                        </button>
-                    </form>
+                  <form class="d-flex justify-content-between"  id="coupon-form" action="{{ url('cart/apply-coupon') }}" method="POST"
+                    class="d-flex align-items-center mb-3 flex-wrap">
+                    @csrf
+                    <div class="position-relative flex-grow-1 me-2 mb-2 mb-md-0" style="flex-basis: 70%;">
+                        <input type="text" name="coupon_code"
+                            class="form-control bg-light rounded-pill ps-5 py-2"
+                            placeholder="Add promo code"
+                            style="width: 100%; height: 45px;">
+                        <i class="bi bi-tag-fill position-absolute"
+                        style="left: 16px; top: 50%; transform: translateY(-50%); color: #6c757d;"></i>
+                    </div>
+
+                    <button type="submit"
+                            class="apply-btn btn btn-dark rounded-pill px-4 py-2 text-center"
+                            style="height: 45px; white-space: nowrap; width:30%;">
+                        {{ __('changed_lang.apply') }}
+                    </button>
+                </form>
+
+
 
                     @if(Session::has('coupon'))
                         <p class="text-success mb-2">
@@ -96,7 +130,9 @@
                             <button type="button" class="btn-close" style="top: -12%;" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     @endif
-                    <a href="{{ route('home.checkout') }}" class="btn btn-dark w-100 rounded-pill py-2">{{ __('changed_lang.go_to_checkout') }}</a>
+                    <a href="{{ route('home.checkout') }}" class="btn btn w-100 rounded-pill py-2 mt-3 bg-black text-white gap-2">{{ __('changed_lang.go_to_checkout') }}
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
                 </div>
             </div>
         </div>
@@ -107,43 +143,45 @@
 
 
 
-    <!-- Newsletter Section -->
-    <section class="litel py-4" style="background-color: #ffe6f0;">
-      <div class="container">
-        <div class="row justify-content-center align-items-center bg-black text-center text-md-start"
-          style="border-radius: 15px; padding: 30px;">
+ <!-- Newsletter Section -->
+<section class="litel py-4" style="background-color: #ffe6f0;">
+  <div class="container">
+    <div class="row justify-content-center align-items-center  text-center text-md-start"
+      style="border-radius: 15px; padding: 30px; background-color: #1C1E21">
 
-          <!-- Left Column -->
-          <div class="col-12 col-md-6 mb-3 mb-md-0">
-            <h4 class=" fount fw-bold text-uppercase text-md-start text-center" style="color: gold;">
-              {{ __('changed_lang.stay_upto_date_about') }}<br> {{ __('changed_lang.latest_offers') }}
-            </h4>
-          </div>
-
-          <!-- Right Column -->
-          <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-end">
-            <form method="POST" action="{{ route('newsletter.store') }}" class="w-75">
-              @csrf
-              <!-- Email Input -->
-              <div class="position-relative mb-2">
-                <i class="bi bi-envelope-fill position-absolute"
-                  style="left: 20px; top: 50%; transform: translatey(-50%); color: black;"></i>
-                <input type="email" name="email" placeholder="Enter your email address" required
-                  class="form-control text-center bg-light"
-                  style="border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 15px;">
-              </div>
-
-              <!-- Subscribe Button -->
-              <button type="submit" class="btn w-100"
-                style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 10px;">
-                {{ __('changed_lang.subscribe_to_newsletter') }}
-              </button>
-            </form>
-          </div>
-
-        </div>
+      <!-- Left Column -->
+      <div class="col-12 col-md-6 mb-3 mb-md-0">
+        <h4 class="fount fw-bold text-uppercase text-md-start text-center" style="color: gold;">
+          {{ __('changed_lang.stay_upto_date_about') }} <br> {{ __('changed_lang.latest_offers') }}
+        </h4>
       </div>
-    </section>
+
+      <!-- Right Column -->
+      <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-end">
+        <form method="POST" action="{{ route('newsletter.store') }}" class="w-75">
+          @csrf
+
+          <!-- Email Input -->
+          <div class="position-relative mb-2">
+            <i class="bi bi-envelope-fill newsletter-icon position-absolute"
+              style="left: 18px; top: 50%; transform: translateY(-50%); color: black;"></i>
+            <input type="email" name="email" 
+              placeholder="{{ __('changed_lang.enter_your_email_address') }}" required
+              class="form-control text-center newsletter-input"
+              style="border-radius: 30px; border: 1px solid #000; padding: 10px 10px 10px 40px;">
+          </div>
+
+          <!-- Subscribe Button -->
+          <button type="submit" class="btn w-100"
+            style="background-color: gold; color: black; border-radius: 30px; border: 1px solid #000; padding: 10px 10px;">
+            {{ __('changed_lang.subscribe_to_newsletter') }}
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 
     @include('master.footer')

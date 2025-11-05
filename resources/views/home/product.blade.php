@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     @include('master.header')
+    
    <style>
     /* --------------------------------------------------------------
        GLOBAL & LAYOUT
@@ -20,6 +21,19 @@
         background: #F0F0F0 !important; color: #F0F0F0 !important; border-color:#000 !important;
     }
 
+    /* Remove number input arrows (spinner) - Chrome, Safari, Edge, Opera */
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Remove number input arrows (spinner) - Firefox */
+.qty-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+
 .qty-btn {
     transition:none !important;
     background: #F0F0F0 !important;
@@ -29,35 +43,79 @@
 }
 
 
-    .quantity-selector {
-        display:flex; align-items:center; border-radius:30px;
-        border:1px solid #000; overflow:hidden; background:#F0F0F0 !important;
-    }
-    .qty-btn { width:53px; height:50px; border:none; font-size:40px; line-height:1; }
-    .qty-input { width:63px; height:50px; border:none; text-align:center; font-size:16px;  background:#F0F0F0 !important;}
+ .quantity-selector {
+  display: flex;
+  align-items: center;
+  border-radius: 30px;
+  border: 1px solid #000;
+  overflow: hidden;
+  background: #F0F0F0 !important;
+}
+
+.qty-btn {
+  width: 53px;
+  height: 50px;
+  border: none;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.qty-input {
+  width: 63px;
+  height: 50px;
+  border: none;
+  text-align: center;
+  font-size: 16px;
+  background: #F0F0F0 !important;
+}
 
 /* ---------- ADD TO CART BUTTON (FULL-WIDTH ON LARGE, WIDER ON MOBILE) ---------- */
-          .add-cart-btn {
-            border-radius: 30px;
-            padding: 12px;
-            font-size: 16px;
-            width: 100%;              /* Full width on desktop */
-            max-width: 400px;
-            flex: 1 1 auto;
-            background: #000 !important;
-            color: #fff !important;
-          }
+.add-cart-btn {
+  border-radius: 30px;
+  padding: 12px;
+  font-size: 16px;
+  width: 100%;
+  max-width: 400px;
+  flex: 1 1 auto;
+  background: #000 !important;
+  color: #fff !important;
+}
 
-          /* ---------- Mobile: slightly wider button ---------- */
-          @media (max-width: 576px) {
-            .add-cart-btn {
-              width: auto !important;
-              max-width: 210px !important;   /* Increased from 200px → 260px */
-              font-size: 15px;               /* Slightly larger text */
-              padding: 12px 18px !important; /* Balanced padding */
-              flex: 1 1 auto;
-            }
-          }
+/* ---------- Mobile Adjustments ---------- */
+@media (max-width: 576px) {
+  .quantity-selector {
+     width: 100px;
+    border-radius: 25px;
+    background: #F0F0F0 !important;
+    border: none !important;
+    overflow: hidden;
+  }
+
+  .qty-btn {
+    width: 10px;           /* Smaller buttons */
+    height: 40px;
+    padding: 0px;
+   
+    font-size: 28px;
+  }
+
+  .qty-input {
+    width: 20px;           /* Reduced width for input */
+    height: 40px;
+    font-size: 14px;
+     padding: 0px;
+     font-size: 20px;
+
+  }
+
+  .add-cart-btn {
+    width: auto !important;
+    max-width: 210px !important;
+    font-size: 15px;
+    padding: 12px 18px !important;
+    flex: 1 1 auto;
+  }
+}
 
 
 
@@ -66,6 +124,8 @@
         font-size:1.1rem; min-width:70px; background:#F0F0F0;
         border:1px solid #000; color:#000; transition:none;
     }
+
+   
 
 
     .discount-badge {
@@ -80,12 +140,7 @@
     .custom-img-large { height:550px; width:100%; object-fit:cover; border-radius:12px; }
     .shadow-box { box-shadow:0 6px 18px rgba(0,0,0,.25); transition:transform .2s; }
 
-    .large-img { border-radius:10px; width:100%; max-height:500px; object-fit:cover; }
-    .small-images img {
-        border-radius:10px; cursor:pointer; transition:transform .3s;
-        height:155px !important; width:100% !important; object-fit:cover;
-    }
-    .small-images img:hover { transform:scale(1.05); }
+   
 
     .collection-card:hover { transform:translateY(-5px); }
     .collection-card .product-image {
@@ -130,17 +185,64 @@
     }
 
 
+
+     .large-img { border-radius:10px; width:100%; max-height:500px; object-fit:cover; }
+    .small-images img {
+        border-radius:10px; cursor:pointer; transition:transform .3s;
+        height:155px !important; width:100% !important; object-fit:cover;
+    }
+    .small-images img:hover { transform:scale(1.05); }
     /* --------------------------------------------------------------
        RESPONSIVE
     -------------------------------------------------------------- */
-    @media (max-width:767px){
-        .men-section .row{ text-align:center; }
-        .small-images{ flex-direction:row !important; }
-        .small-images img{ width:30%; height:auto; }
-        .quantity-selector{ justify-content:center; }
-        .large-img{ max-height:400px; }
-        .collection-card .product-image{ height:200px; }
-    }
+  @media (max-width: 767px) {
+     .large-img { 
+        border-radius:10px !important; 
+        width:100%;
+         max-height:400px !important ;
+          object-fit:cover;
+         }
+  .men-section .row {
+    text-align: center;
+  }
+
+  /* Small images container */
+  .small-images {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -10px;
+    flex-wrap: nowrap; /* prevent wrapping unless needed */
+    gap: 4px;
+    width: 100% !important;
+    overflow-x: auto; /* allow horizontal scroll if images overflow */
+    padding: 5px 0;
+  }
+
+  /* Small individual images */
+  .small-images img {
+    width: 100px !important; /* adjust this value for your desired size */
+    height: 100px !important;
+    object-fit: cover !important;
+    border-radius: 10px;
+    flex-shrink: 0; /* prevent shrinking */
+  }
+
+  .quantity-selector {
+    justify-content: center;
+  }
+
+  .large-img {
+    max-height: 310px !important;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .collection-card .product-image {
+    height: 180px;
+  }
+}
+
     @media (max-width:576px){
         .review-btn{ width:100%; }
         .col-12.col-md-8 > .d-flex{ flex-direction:column; gap:10px; }
@@ -251,35 +353,189 @@
     </div>
 </section>
 
+<style>
+/* Default (Desktop) styles */
+.tab-item h5 {
+  font-size: 18px;
+}
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+  .tab-item h5 {
+    font-size: 13px !important; /* smaller font */
+  }
+
+  .mid .container {
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+  }
+
+  .tab-item {
+    flex: 1;
+  }
+
+  .tab-line-div {
+    margin-top: 4px !important;
+  }
+}
+</style>
+
+
 <!-- Reviews header -->
 <section style="background:#ffe6f0;">
-    <div class="container py-3">
-        <div class="row align-items-center" style="width:90%;margin:auto;">
-            <div class="col-12 col-md-4 text-center text-md-start mb-3 mb-md-0">
-                <h5 id="sectionTitle" class="mb-0 fw-bold fount">{{ __('changed_lang.all_reviews') }} <span id="sectionCount" class="text-muted fw-normal">(451)</span></h5>
-            </div>
-            <div class="col-12 col-md-8">
-                <div class="d-flex flex-wrap justify-content-center justify-content-md-end align-items-center gap-2">
-                    <button class="btn" style="width:40px;height:40px;border-radius:50%;border:none;background: #F0F0F0;color:#000;" data-bs-toggle="modal" data-bs-target="#filterModal"><i class="bi bi-sliders2-vertical"></i></button>
-                    <div class="dropdown">
-                        <button class="btn d-flex align-items-center" style="border:none;background:#F0F0F0;font-weight:500;color:#000;" id="latestDropdown" data-bs-toggle="dropdown">LATEST <i class="bi bi-chevron-down ms-1"></i></button>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="#">{{ __('changed_lang.latest') }}</a></li>
-                            <li><a class="dropdown-item" href="#">{{ __('changed_lang.oldest') }}</a></li>
-                            <li><a class="dropdown-item" href="#">{{ __('changed_lang.top_rated') }}</a></li>
-                        </ul>
-                    </div>
-                    <button class="btn review-btn" style="border-radius:30px;font-weight:bold;background:#000;color:#fff;" data-bs-toggle="modal" data-bs-target="#reviewModal">Write a Review</button>
-                </div>
-            </div>
+  <div class="container">
+    <div class="row align-items-center reviews-row" style="width:90%;margin:auto;flex-wrap:nowrap;">
+      
+      <!-- Title -->
+      <div class="col-12 col-md-4 review-title-col">
+        <h5 id="sectionTitle" class="mb-0 fw-bold fount">
+          {{ __('changed_lang.all_reviews') }}
+          <span id="sectionCount" class="text-muted fw-normal">(451)</span>
+        </h5>
+      </div>
+
+      <!-- Actions -->
+      <div class="col-12 col-md-8 review-actions-col">
+        <div class="d-flex justify-content-md-end align-items-center gap-2 review-actions">
+            <div class="div-dog">
+        <div class=" ">
+          <button class="btn filter-btn" data-bs-toggle="modal" data-bs-target="#filterModal">
+            <i class="bi bi-sliders2-vertical"></i>
+          </button>
+          </div>
+          <div class="dropdown review-dropdown">
+            <button class="btn d-flex align-items-center" id="latestDropdown" data-bs-toggle="dropdown">
+              LATEST <i class="bi bi-chevron-down ms-1"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">{{ __('changed_lang.latest') }}</a></li>
+              <li><a class="dropdown-item" href="#">{{ __('changed_lang.oldest') }}</a></li>
+              <li><a class="dropdown-item" href="#">{{ __('changed_lang.top_rated') }}</a></li>
+            </ul>
+          </div>
+          <div class="">
+          <button class="btn review-btn" data-bs-toggle="modal" data-bs-target="#reviewModal">
+            Write a Review
+          </button>
+          </div>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </section>
 
+<style>
+    .div-dog{
+        display:flex;
+        gap: 20px;
+    }
+/* ===== Desktop Default ===== */
+.filter-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #F0F0F0 !important;
+  color: #000;
+}
+
+.review-dropdown button {
+  border: none;
+  background: #F0F0F0;
+  font-weight: 500;
+  color: #000;
+}
+
+.review-btn {
+  border-radius: 30px;
+  font-weight: bold;
+  background: #000;
+  color: #fff;
+  padding: 10px 20px;
+}
+
+/* ===== Remove Hover Effects ===== */
+.filter-btn:hover,
+.review-dropdown button:hover {
+  background: #F0F0F0 !important;
+  color: #000 !important;
+  box-shadow: none !important;
+}
+.review-btn:hover {
+  background: #000 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+/* ===== Mobile View ===== */
+@media (max-width: 768px) {
+      .div-dog{
+        display:flex;
+        gap: 20px;
+    }
+  .reviews-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .review-title-col,
+  .review-actions-col {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #sectionTitle {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+
+  .review-actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+  }
+
+  .review-dropdown {
+    display: none !important; /* hide dropdown on mobile */
+  }
+
+
+  .filter-btn {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 13px !important;
+    padding: 0 !important;
+   
+   
+  }
+
+  .review-btn {
+    font-size: 10px !important;
+    padding: 5px 8px !important;
+    border-radius: 20px !important;
+    white-space: nowrap !important;
+  }
+}
+</style>
+
+
+
+
+
+ <div class="" style="height:50px;  background-color: #ffe6f0;"></div>
+
 <!-- Filter Modal -->
-<div class="modal fade" id="filterModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="border-radius:20px;">
+<div class="modal fade" id="filterModal" tabindex="-1" style="margin: 20px !important;" >
+    <div class="modal-dialog modal-dialog-centered bg-dark">
+        <div class="modal-content" style=" border: 1px solid black !important; border-radius: 15px !important;" >
             <div class="modal-header"><h5 class="fount modal-title">{{ __('changed_lang.filter_reviews') }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
             <div class="modal-body">
                 <h6>Filter by Rating</h6>
@@ -303,11 +559,10 @@
         </div>
     </div>
 </div>
-
 <!-- Write Review Modal -->
 <div class="modal fade" id="reviewModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="border-radius:20px;">
+        <div class="modal-content"style="border-radius:15px !important; border: solid 1px black !important;">
             <div class="modal-header"><h5 class="modal-title fw-bold">{{ __('changed_lang.write_a_review') }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
             <div class="modal-body">
                 @auth
@@ -419,10 +674,10 @@
 @endif
 
 <!-- Related Products -->
-<section class="last-section py-5" style="background:#ffe6f0;">
+<section class="last-section py-5" style="background: #ffe6f0;">
     <div class="container">
         <div class="section-header text-center mb-4"><h2 class="m-0 fount">{{ __('changed_lang.you_might_also_like') }}</h2></div>
-        <div class="row g-3 justify-content-center">
+        <div class="row g-3 mt-5 justify-content-center">
             @forelse($relatedProducts as $related)
                 <div class="col-6 col-md-4 col-lg-3">
                     <div class="collection-card text-dark p-3 border rounded shadow-sm h-100 d-flex flex-column align-items-center text-center">
@@ -454,33 +709,162 @@
     </div>
 </section>
 
-<!-- Newsletter -->
-<section class="litel py-4" style="background:#ffe6f0;">
-    <div class="container">
-        <div class="row justify-content-center align-items-center bg-black text-center text-md-start" style="border-radius:15px;padding:30px;">
-            <div class="col-12 col-md-6 mb-3 mb-md-0">
-                <h4 class="fount fw-bold text-uppercase text-center text-md-start" style="color:gold;">
-                    {{ __('changed_lang.stay_up_to_date') }} <br> {{ __('changed_lang.latest_offers') }}
-                </h4>
-            </div>
-            <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-end">
-                <form method="POST" action="{{ route('newsletter.store') }}" class="w-75">
-                    @csrf
-                    <div class="position-relative mb-2">
-                        <i class="bi bi-envelope-fill position-absolute" style="left:20px;top:50%;transform:translateY(-50%);color:#000;"></i>
-                        <input type="email" name="email" placeholder="Enter your email address" required
-                               class="form-control text-center bg-light"
-                               style="border-radius:30px;border:1px solid #000;padding:10px 10px 10px 45px;">
-                    </div>
-                    <button type="submit" class="btn w-100"
-                            style="background:gold;color:#000;border-radius:30px;border:1px solid #000;padding:10px;">
-                       {{ __('changed_lang.subscribe_to_newsletter') }}
-                    </button>
-                </form>
-            </div>
-        </div>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-wrapper">
+
+      <!-- Left Column -->
+      <div class="newsletter-left">
+        <h4 class="newsletter-title">
+          {{ __('changed_lang.stay_upto_date_about') }} <br> {{ __('changed_lang.latest_offers') }}
+        </h4>
+      </div>
+
+      <!-- Right Column -->
+      <div class="newsletter-right">
+        <form method="POST" action="{{ route('newsletter.store') }}" class="newsletter-form">
+          @csrf
+
+          <!-- Email Input -->
+          <div class="input-wrapper">
+            <i class="bi bi-envelope-fill newsletter-icon"></i>
+            <input type="email" name="email" 
+              placeholder="{{ __('changed_lang.enter_your_email_address') }}" required
+              class="newsletter-input">
+          </div>
+
+          <!-- Subscribe Button -->
+          <button type="submit" class="newsletter-btn">
+            {{ __('changed_lang.subscribe_to_newsletter') }}
+          </button>
+        </form>
+      </div>
+
     </div>
+  </div>
 </section>
+<style>
+    /* Newsletter Section */
+.newsletter-section {
+  background-color: #ffe6f0;
+  padding: 1rem 0;
+}
+
+.newsletter-wrapper {
+  background-color: #1C1E21;
+  border-radius: 15px;
+  padding: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .newsletter-wrapper {
+    text-align: left;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Left Column */
+.newsletter-left {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .newsletter-left {
+    width: 50%;
+    margin-bottom: 0;
+  }
+}
+
+.newsletter-title {
+  color: gold;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .newsletter-title {
+    text-align: left;
+  }
+}
+
+/* Right Column */
+.newsletter-right {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .newsletter-right {
+    width: 40%;
+    justify-content: flex-end;
+  }
+}
+
+.newsletter-form {
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Input Wrapper */
+.input-wrapper {
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.newsletter-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: black;
+  font-size: 1.1rem;
+}
+
+.newsletter-input {
+  width: 100%;
+  padding: 10px 10px 10px 40px;
+  border-radius: 30px;
+  border: 1px solid #000;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.newsletter-input::placeholder {
+  color: #666;
+}
+
+/* Button */
+.newsletter-btn {
+  background-color: gold;
+  color: black;
+  border: 1px solid #000;
+  border-radius: 30px;
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.newsletter-btn:hover {
+  background-color: #e6c200;
+  transform: translateY(-1px);
+}
+</style>
+
+
 
 @include('master.footer')
 

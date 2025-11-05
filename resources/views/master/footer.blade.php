@@ -20,15 +20,25 @@
               <a href="#" class="text-white fs-5"><i class="bi bi-github" aria-label="GitHub"></i></a>
             </div>
           </div>
-          <div class="col-12 col-md-2 mb-3">
-            <h5 class="text-warning fount">{{ __('changed_lang.about') }}</h5>
-            <ul class="list-unstyled mt-4">
-              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.about_us') }}</a></li>
-              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.our_story') }}</a></li>
-              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.careers') }}</a></li>
-            </ul>
+          <div class="col-12 col-md-2 mb-3 about-section">
+               <h5 class="text-warning fount">{{ __('changed_lang.about') }}</h5>
+                <ul class="list-unstyled mt-4">
+                  <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.about_us') }}</a></li>
+                  <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.our_story') }}</a></li>
+                  <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.careers') }}</a></li>
+                </ul>
           </div>
-          <div class="col-12 col-md-2 mb-2">
+          <!-- Policy (second on mobile) -->
+          <div class="col-12 col-md-2 mb-2 policy-section">
+            <h5 class="text-warning fount">{{ __('changed_lang.policy') }}</h5>
+              <ul class="list-unstyled mt-4">
+                <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.privacy_policy') }}</a></li>
+                <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.terms_of_service') }}</a></li>
+                <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.returns') }}</a></li>
+              </ul>
+          </div>
+             <!-- Shop (third on mobile) -->
+          <div class="col-12 col-md-2 mb-2 shop-section">
             <h5 class="text-warning fount">{{ __('changed_lang.shop') }}</h5>
             <ul class="list-unstyled mt-4">
               <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.dresses') }}</a></li>
@@ -36,31 +46,26 @@
               <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.perfumes') }}</a></li>
             </ul>
           </div>
-          <div class="col-12 col-md-2 mb-2">
-            <h5 class="text-warning fount">{{ __('changed_lang.policy') }}</h5>
-            <ul class="list-unstyled mt-4">
-              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.privacy_policy') }}</a></li>
-              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.terms_of_service') }}</a></li>
-              <li><a href="#" class="text-white text-decoration-none">{{ __('changed_lang.returns') }}</a></li>
-            </ul>
-          </div>
         </div>
+            <!-- Bottom Row -->
         <div class="d-flex justify-content-between align-items-center flex-wrap py-3 border-top mt-5">
-          <div>
+          <!-- Copyright (always visible, centered on mobile) -->
+          <div class="copyright">
             <p class="m-0 small text-white">{{ __('changed_lang.copyright') }}</p>
           </div>
-          <div class="d-flex gap-2 align-items-center">
-            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183916.png') }}" alt="Visa"
-                style="height: 25px; width: auto;"></a>
-            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183824.png') }}" alt="MasterCard"
-                style="height: 25px; width: auto;"></a>
-            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183730.png') }}" alt="PayPal"
-                style="height: 25px; width: auto;"></a>
-            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183628.png') }}" alt="Apple Pay"
-                style="height: 25px; width: auto;"></a>
-            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183524.png') }}" alt="Google Pay"
-                style="height: 25px; width: auto;"></a>
+
+          <!-- Payment icons (hidden on mobile) -->
+          <div class="d-flex gap-2 align-items-center payment-icons">
+            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183916.png') }}" alt="Visa"></a>
+            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183824.png') }}" alt="MasterCard"></a>
+            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183730.png') }}" alt="PayPal"></a>
+            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183628.png') }}" alt="Apple Pay"></a>
+            <a href="#"><img src="{{ asset('images/Screenshot 2025-10-15 183524.png') }}" alt="Google Pay"></a>
           </div>
         </div>
       </div>
     </section>
+
+
+       
+    

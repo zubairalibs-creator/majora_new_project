@@ -1,18 +1,34 @@
 <style>
-  /* Mobile font size */
-  .nav-responsive {
-    font-size: 0.85rem;
-    color: white;
-  }
-  .navbar{
-    background: #010101;
+  /* ========================================
+     Global Navbar Styles
+  ======================================== */
+  .navbar {
+    width: 100%;
+    height: 150px;
+    background-color: #161616;
+    border-radius: 0 0 20px 20px !important;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 1000;
   }
 
-  /* Remove hover effect on navbar links */
-  .navbar-nav .nav-link:hover,
-  .navbar-nav .nav-item:hover {
-    color: white !important;
+  .nav-link {
+  color: white;
+    
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    margin-top: 80px;
+   
+  }
+
+  .nav-link:hover,
+  .nav-link:focus,
+  .nav-link:active {
+    color: #fff !important;
     background: none !important;
+    outline: none !important;
     text-decoration: none !important;
   }
 
@@ -35,15 +51,8 @@
   .navbar-logo {
     height: 60px;
     z-index: 1;
-    position: relative;
   }
 
-  /* Fix icon vertical alignment */
-  .navbar-icons {
-    gap: 1rem;
-  }
-
-  /* Center logo safely */
   .navbar-center-logo {
     position: absolute;
     top: 0;
@@ -52,29 +61,139 @@
     z-index: 1;
   }
 
-  /* Make sure links stay clickable above logo area */
   .navbar-nav {
     position: relative;
     z-index: 5;
   }
 
+  /* Icons */
+  .navbar-icons i {
+    font-size: 1.4rem;
+    color: #fff;
+    cursor: pointer;
+    transition: color 0.3s ease;
+       margin-top: 80px;
+  }
+
+  .navbar-icons i:hover {
+    color: #ffb6c1;
+  }
+
+  /* Responsive Text */
+  .nav-responsive {
+    font-size: 0.85rem;
+    color: white;
+  }
+
+  /* ========================================
+     Desktop (min-width: 992px)
+  ======================================== */
+ /* ========================================
+   Fix: Center Logo on Large Screens
+======================================== */
+@media (min-width: 992px) {
+  .navbar-center-logo {
+    position: absolute;
+    top: 50%;                      /* Center vertically */
+    left: 50%;                     /* Center horizontally */
+    transform: translate(-50%, -50%); /* Perfect center */
+    z-index: 10;
+  }
+
+  .navbar-logo {
+    height: 70px;                  /* Adjust size if needed */
+    display: block;
+  }
+}
+
+/* ========================================
+   Tablet & Mobile (max-width: 768px)
+======================================== */
+@media screen and (max-width: 768px) {
   .navbar {
-    z-index: 1000; /* ensure above everything */
+    width: 100%;
+    padding: 0;
+   height: 120px;
+  
+   
+  }
+
+  .nav-link {
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 190;
+    
+  }
+
+  .navbar-icons i {
+    font-size: 1rem;
+  }
+
+  .navbar-nav {
+    gap: 5px !important;
+    flex-wrap: wrap;
+    justify-content: center;
+     align-items: left !important;
+  }
+
+  /* ✅ Collection Dropdown - Mobile Adjust */
+  #collectionDropdown + .dropdown-menu {
+    width: auto !important;                /* Auto adjust width */
+    min-width: 90px !important;           /* Minimum dropdown width */
+    max-width: 40% !important;             /* Limit max width */
+                   /* Center dropdown */
+    transform: translateX(-50%) !important;
+    font-size: 7px !important;
+   
+    text-align: left !important;
+    white-space: nowrap !important;        /* Prevent wrapping */
+    overflow-x: auto !important;  
+     background-color: #161616 !important;
+             /* Allow horizontal scroll if needed */
+  }
+
+  #collectionDropdown + .dropdown-menu .dropdown-item {
+    display: inline-block !important;      /* Keep each item inline */
+    white-space: nowrap !important;        /* Prevent text wrapping */
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;    /* Add “...” for long text */
+    font-size: 7px !important;
+    padding: 6px 10px !important;
+    color: #fff !important;
+     background-color: #161616 !important;
+  }
+
+
+}
+
+
+
+
+
+
+  /* ========================================
+     iPad Icons (sm to lg)
+  ======================================== */
+  @media (min-width: 576px) and (max-width: 991.98px) {
+    .navbar-icons.position-absolute {
+      top: -15%;
+    }
   }
 </style>
+
 @php
     $cart = session('cart', []);
     $uniqueProductCount = is_array($cart) ? count($cart) : 0;
 @endphp
-<nav class="navbar navbar-expand-lg navbar- position-relative py-3 px-4">
+
+<nav class="navbar navbar-expand-lg position-relative py-3 px-4">
   <div class="container-fluid position-relative">
 
-    <!-- ✅ Centered Logo -->
+    <!-- Centered Logo -->
     <div class="navbar-center-logo">
       <a class="navbar-brand" href="{{ route('home.index') }}">
         <img src="{{ asset('images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png') }}"
-             alt="Logo"
-             class="navbar-logo">
+             alt="Logo" class="navbar-logo">
       </a>
     </div>
 
@@ -89,11 +208,12 @@
           </span>
         @endif
       </a>
-      <a href="{{ route('dashboard') }}" class="text-white"><i class="bi bi-person fs-5"></i></a>
+
+      <a href="{{ route('dashboard') }}" class="text-white"><i class="bi bi-person" style="font-size:1.2rem;"></i></a>
 
       <div class="dropdown">
-        <a class="nav-link dropdown-toggle text-white p-0" href="#" id="languageDropdownMobile" data-bs-toggle="dropdown">
-          <i class="bi bi-translate fs-5"></i>
+        <a class="dropdown-toggle text-white p-0" href="#" id="languageDropdownMobile" data-bs-toggle="dropdown">
+          <i class="bi bi-translate" style="font-size:1.2rem;"></i>
         </a>
         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdownMobile">
           <li><a class="dropdown-item" href="{{ route('lang.switch', 'en') }}">English</a></li>
@@ -102,24 +222,29 @@
       </div>
     </div>
 
-    <!-- ✅ Navigation Menu -->
-    <div class="mt-5 mt-lg-7 d-flex justify-content-center w-100">
+    <!-- Navigation Menu -->
+    <div class="mt-5 mt-lg-0 d-flex justify-content-center w-100">
       <ul class="navbar-nav d-flex flex-row flex-wrap gap-2 text-center">
+        <!-- Collection Dropdown -->
         <li class="nav-item dropdown">
-          <a class="nav-link nav-responsive d-flex align-items-center" href="#" id="collectionDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <a class="nav-link nav-responsive d-flex align-items-center" 
+             href="#" id="collectionDropdown" data-bs-toggle="dropdown">
             {{ __('changed_lang.collection') }}
             <i class="bi bi-chevron-down ms-1"></i>
           </a>
-          <ul class="dropdown-menu bg-dark" aria-labelledby="collectionDropdown">
+          <ul class="dropdown-menu bg-black" aria-labelledby="collectionDropdown">
             @foreach($categories as $category)
-            <li>
-              <a class="dropdown-item text-white" href="{{ route('home.category', ['id' => $category->id]) }}">
-                {{ strtoupper($category->category) }}
-              </a>
-            </li>
+              <li>
+                <a class="dropdown-item text-white text-uppercase" 
+                   href="{{ route('home.category', ['id' => $category->id]) }}">
+                  {{ $category->category }}
+                </a>
+              </li>
             @endforeach
           </ul>
         </li>
+
+        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.categories') }}">{{ __('changed_lang.collection') }}</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.index') }}">{{ __('changed_lang.home') }}</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.about') }}">{{ __('changed_lang.about') }}</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.contact') }}">{{ __('changed_lang.contact') }}</a></li>
@@ -142,8 +267,8 @@
       <a href="{{ route('dashboard') }}" class="text-white"><i class="bi bi-person fs-5"></i></a>
 
       <div class="dropdown">
-        <a class="nav-link dropdown-toggle text-white p-0" href="#" id="languageDropdownDesktop" data-bs-toggle="dropdown">
-          <i class="bi bi-translate fs-5"></i>
+        <a class="dropdown-toggle text-white p-0" href="#" id="languageDropdownDesktop" data-bs-toggle="dropdown">
+          <i class="bi bi-translate"></i>
         </a>
         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdownDesktop">
           <li><a class="dropdown-item" href="{{ route('lang.switch', 'en') }}">English</a></li>
@@ -154,7 +279,7 @@
   </div>
 </nav>
 
-<!-- 🔍 Search Modal -->
+<!-- Search Modal -->
 <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content p-3 rounded-4">
@@ -165,7 +290,7 @@
       <div class="modal-body">
         <form id="searchForm">
           <div class="input-group">
-            <input type="text" id="searchInput" class="form-control" placeholder="Type product name..." required style="background-color: #fff !important; border-radius: 0px !important;">
+            <input type="text" id="searchInput" class="form-control" placeholder="Type product name..." required>
             <button class="btn btn-dark" type="submit"><i class="bi bi-search"></i></button>
           </div>
         </form>

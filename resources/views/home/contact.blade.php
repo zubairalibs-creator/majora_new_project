@@ -43,7 +43,7 @@
         }
 
         p {
-            color: #666;
+            color: #000;
             margin-bottom: 30px;
         }
 
@@ -117,6 +117,32 @@
             .field-row {
                 flex-direction: column;
             }
+              h1 {
+           
+            font-size: 40px !important; 
+        }
+           p {
+            color: #000;
+           font-size: 12px !important;
+        }
+            form {
+            border: 1px solid black !important;
+            padding: 30px;
+         
+            border-radius: 15px;
+            text-align: left !important;
+           
+        }
+
+           .contact-container {
+            width: 100% !important;
+            max-width: 600px;
+            padding: 30px;
+           
+            border-radius: 15px;
+           
+            text-align: center;
+        }
         }
     </style>
 </head>
@@ -171,7 +197,7 @@
         </div>
     </section>
 
-    @include('master.footer')
+   @include('master.footer')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/script.js') }}"></script>

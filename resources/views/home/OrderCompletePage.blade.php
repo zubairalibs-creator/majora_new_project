@@ -115,7 +115,7 @@
 <body>
   @include('master.navbar')
 
-  <div class="container">
+  <div class="container mt-5">
     <header class="brand-logo">
       <img src="{{ asset('images/40a02fa4144f2eee0d53bf57c96c14d50dc6d443 (1).png') }}" alt="Majora Logo">
     </header>

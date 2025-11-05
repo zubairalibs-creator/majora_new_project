@@ -58,12 +58,12 @@
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     }
 /* ✅ Responsive fix for mobile (below 768px) */
-@media (max-width: 660px) {
+@media (max-width: 768px) {
 
   /* Highlight box smaller and nicely placed */
   .highlight-box {
-    width: 70%;
-    top: -88px;
+    width: 75%;
+    top: -95px;
     right: -8px;
     padding: 10px;
     font-size: 12px;
@@ -74,6 +74,7 @@
   }
   h2{
     text-align: center;
+    font-size: 40px !important;
 
   }
 
@@ -86,7 +87,7 @@
 
   /* Reduce about section image height */
   .about-img {
-    height: 880px;
+    height: 1000px;
     object-fit: cover; /* prevent image stretch */
   }
 
@@ -109,6 +110,7 @@
   width: 100%;
   display: block;
 }
+
 }
 
 
@@ -128,7 +130,7 @@
       <div class="row align-items-center">
           <!-- Left Column -->
           <div class="col-7 col-md-7 text-start mb-4 mb-lg-0">
-              <h2 class="fw-bold fs-2 mb-3 fount">{{ __('changed_lang.we_help_to_get_solutions') }}</h2>
+              <h2 class="fw-bold fs-1 mb-3 fount">{{ __('changed_lang.we_help_to_get_solutions') }}</h2>
               <p class="fount" style="font-size: 16px; line-height: 1.8;">
                  {{ __('changed_lang.welcome_text') }}
               </p>

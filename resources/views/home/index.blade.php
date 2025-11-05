@@ -698,53 +698,204 @@
       </div>
     </div>
   </section>
+<!-- Black Bar -->
+<section class="black-bar py-2">
+  <div class="container-fluid">
+    <div class="row text-center align-items-center justify-content-center">
+      <div class="col-4">
+        <i class="bi bi-arrow-counterclockwise icon" aria-label="Return"></i>
+        <h2 class="small-heading fount">{{ __('changed_lang.return_exchange') }}</h2>
+        <p class="small-text">{{ __('changed_lang.return_policy_text') }}</p>
+      </div>
+      <div class="col-4">
+        <i class="bi bi-gift icon" aria-label="Gift Cards"></i>
+        <h2 class="small-heading fount">{{ __('changed_lang.receive_gift_cards') }}</h2>
+        <p class="small-text">{{ __('changed_lang.receive_gift_cards_text') }}</p>
+      </div>
+      <div class="col-4">
+        <i class="bi bi-headset icon" aria-label="Support"></i>
+        <h2 class="small-heading fount">{{ __('changed_lang.online_support') }}</h2>
+        <p class="small-text">{{ __('changed_lang.online_support_text') }}</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- Black Bar -->
-  <section class="black-bar py-2">
-    <div class="container-fluid">
-      <div class="row text-center align-items-center">
-        <div class="col-12 col-md-4 mb-2">
-          <i class="bi bi-arrow-counterclockwise icon" aria-label="Return"></i>
-          <h2 class="small-heading fount">{{ __('changed_lang.return_exchange') }}</h2>
-          <p class="small-text">{{ __('changed_lang.return_policy_text') }}</p>
+<style>
+.black-bar {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+}
+
+.black-bar .icon {
+  font-size: 28px;
+  color: gold;
+  margin-bottom: 5px;
+}
+
+.black-bar h2.small-heading {
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.black-bar p.small-text {
+  font-size: 11px;
+  color: #ccc;
+  margin-bottom: 0;
+}
+
+/* ✅ Responsive tweaks */
+@media (max-width: 768px) {
+  .black-bar .row {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+  }
+
+  .black-bar .col-4 {
+    flex: 0 0 33.33%;
+    max-width: 33.33%;
+    padding: 5px;
+  }
+
+  .black-bar h2.small-heading {
+    font-size: 12px;
+  }
+
+  .black-bar p.small-text {
+    font-size: 10px;
+  }
+
+  .black-bar .icon {
+    font-size: 22px;
+  }
+}
+</style>
+
+
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="container-fluid">
+    <h2 class="fs-1 text-center fount mt-5">OUR TEAM</h2>
+    <div class="row g-0 mt-4 shadowed-testimonial">
+      <div class="col-md-6 col-12 testimonial-image">
+        <img id="testimonial-img" src="{{ asset('images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg') }}" alt="Testimonial Image" class="img-fluid" loading="lazy">
+      </div>
+      <div class="col-md-6 col-12 testimonial-content">
+        <h2 class="mb-5 fount">{{ __('changed_lang.customer_experiences') }}</h2>
+        <div style="width: 60%;">
+          <p id="testimonial-text">"{{ __('changed_lang.loading_testimonials') }}"</p>
         </div>
-        <div class="col-12 col-md-4 mb-2">
-          <i class="bi bi-gift icon" aria-label="Gift Cards"></i>
-          <h2 class="small-heading fount">{{ __('changed_lang.receive_gift_cards') }}</h2>
-          <p class="small-text">{{ __('changed_lang.receive_gift_cards_text') }}</p>
-        </div>
-        <div class="col-12 col-md-4 mb-2">
-          <i class="bi bi-headset icon" aria-label="Support"></i>
-          <h2 class="small-heading fount">{{ __('changed_lang.online_support') }}</h2>
-          <p class="small-text">{{ __('changed_lang.online_support_text') }}</p>
+        <div class="indicators d-flex gap-2 mt-3" id="testimonial-dots">
+          @for ($i = 0; $i < $testimonials->count(); $i++)
+            <div class="indicator {{ $i === 0 ? 'active' : '' }}"
+              style="width:12px;height:12px;border-radius:50%;background-color: {{ $i === 0 ? 'white' : '#ccc' }};cursor:pointer;">
+            </div>
+          @endfor
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
+<style>
+  .testimonials {
+    background-color: #ffe6f0;
+  }
 
-  <!-- Testimonials -->
-  <section class="testimonials">
-    <div class="container-fluid">
-      <div class="row g-0 mt-4 shadowed-testimonial">
-        <div class="col-md-6 col-12 testimonial-image">
-          <img id="testimonial-img" src="{{ asset('images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg') }}" alt="Testimonial Image" class="img-fluid"
-            loading="lazy">
-        </div>
-        <div class="col-md-6 col-12 testimonial-content">
-          <h2 class="mb-5 fount">{{ __('changed_lang.customer_experiences') }}</h2>
-          <div style="width: 60%;">
-            <p id="testimonial-text">"{{ __('changed_lang.loading_testimonials') }}"</p>
-          </div>
-          <div class="indicators d-flex gap-2 mt-3" id="testimonial-dots">
-            @for ($i = 0; $i < $testimonials->count(); $i++)
-              <div class="indicator {{ $i === 0 ? 'active' : '' }}" style="width:12px;height:12px;border-radius:50%;background-color: {{ $i === 0 ? 'white' : '#ccc' }};cursor:pointer;"></div>
-            @endfor
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  .shadowed-testimonial {
+    box-shadow: 6px -6px 22px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+    border-radius: 50px;
+    overflow: hidden;
+  }
+
+  .testimonial-image {
+    height: 500px;
+    overflow: hidden;
+    position: relative;
+    
+  }
+
+  .testimonial-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+  
+  }
+
+  .testimonial-content {
+    background: #3C201B;
+    color: #fff;
+    height: 500px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .testimonial-content h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-content p {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  .testimonials .indicator {
+    width: 12px;
+    height: 12px;
+    background: #888;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: background 0.3s;
+  }
+
+  .testimonials .indicator.active {
+    background: #fff;
+  }
+
+  /* ✅ Responsive Fix */
+  @media (max-width: 768px) {
+    .shadowed-testimonial {
+      display: flex;
+      flex-direction: column; /* image upar, text niche */
+    }
+
+    .testimonial-image,
+    .testimonial-content {
+      height: auto;
+      width: 100%;
+    }
+
+    .testimonial-image img {
+      height: 280px;
+      object-fit: cover;
+      position: relative;
+      top: 30% !important;;
+    }
+
+    .testimonial-content {
+      padding: 1.5rem;
+    }
+
+    .testimonial-content h2 {
+      font-size: 24px;
+    }
+
+    .testimonial-content p {
+      font-size: 14px;
+    }
+  }
+</style>
+
 
 
 
