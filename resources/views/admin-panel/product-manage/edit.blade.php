@@ -101,18 +101,18 @@
                     <!-- Name, Price & Coupon -->
                     <div class="row mb-3">
                         <div class="col-lg-4">
-                            <label class="form-label">Name</label>
+                            <label class="form-label">{{ __('changed_lang.name') }}</label>
                             <input type="text" class="form-control" name="title" value="{{ old('title', $product->title) }}" required>
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Price</label>
+                            <label class="form-label">{{ __('changed_lang.price') }}</label>
                             <input type="number" class="form-control" name="price" value="{{ old('price', $product->price) }}" step="0.01" min="0" required>
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Is Coupon?</label>
+                            <label class="form-label">{{ __('changed_lang.is_coupon') }}</label>
                             <select name="is_coupon" class="form-select">
-                                <option value="1" {{ old('is_coupon', $product->is_coupon) == 1 ? 'selected' : '' }}>Yes</option>
-                                <option value="0" {{ old('is_coupon', $product->is_coupon) == 0 ? 'selected' : '' }}>No</option>
+                                <option value="1" {{ old('is_coupon', $product->is_coupon) == 1 ? 'selected' : '' }}>{{ __('changed_lang.yes') }}</option>
+                                <option value="0" {{ old('is_coupon', $product->is_coupon) == 0 ? 'selected' : '' }}>{{ __('changed_lang.no') }}</option>
                             </select>
                         </div>
                     </div>
@@ -120,13 +120,13 @@
                     <!-- Material & Brand -->
                     <div class="row mb-3">
                         <div class="col-lg-6">
-                            <label class="form-label">Material</label>
+                            <label class="form-label">{{ __('changed_lang.material') }}</label>
                             <input type="text" class="form-control" name="process" value="{{ old('process', $product->process) }}">
                         </div>
                         <div class="col-lg-6">
-                            <label class="form-label">Brand</label>
+                            <label class="form-label">{{ __('changed_lang.brand') }}</label>
                             <select name="brand_id" class="form-select">
-                                <option value="">Select Brand</option>
+                                <option value="">{{ __('changed_lang.select_brand') }}</option>
                                 @foreach($brands as $brand)
                                     <option value="{{ $brand->id }}" {{ old('brand_id', $product->brand_id) == $brand->id ? 'selected' : '' }}>
                                         {{ $brand->name }}
@@ -138,23 +138,23 @@
 
                     <!-- Categories (Search + Tags + Dropdown) -->
                     <div class="mb-3 position-relative">
-                        <label class="form-label fw-semibold">Categories</label>
-                        
+                        <label class="form-label fw-semibold">{{ __('changed_lang.categories') }}</label>
+
                         <!-- Clickable Input Area -->
                         <div class="custom-input tag-input-container" id="categoryInputBox" onclick="openDropdown()">
                             <div id="selectedTags"></div>
                             <div id="placeholder" style="color:#6b7280; pointer-events:none;">
-                                Click to select categories...
+                               {{ __('changed_lang.click_to_select_categories') }}
                             </div>
                         </div>
 
                         <!-- Dropdown -->
                         <div id="categoryDropdown" class="dropdown-menu-custom">
-                            <input 
-                                type="text" 
-                                id="searchCategory" 
-                                class="search-input mb-2" 
-                                placeholder="Search categories..." 
+                            <input
+                                type="text"
+                                id="searchCategory"
+                                class="search-input mb-2"
+                                placeholder="Search categories..."
                                 autocomplete="off"
                             >
                             <div id="categoryList"></div>
@@ -167,26 +167,26 @@
                     <!-- Dimensions -->
                     <div class="row mb-3">
                         <div class="col-lg-4">
-                            <label class="form-label">Length</label>
+                            <label class="form-label">{{ __('changed_lang.length') }}</label>
                             <input type="text" class="form-control" name="length" value="{{ old('length', $product->length) }}">
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Width</label>
+                            <label class="form-label">{{ __('changed_lang.width') }}</label>
                             <input type="text" class="form-control" name="width" value="{{ old('width', $product->width) }}">
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Height</label>
+                            <label class="form-label">{{ __('changed_lang.height') }}</label>
                             <input type="text" class="form-control" name="height" value="{{ old('height', $product->height) }}">
                         </div>
                     </div>
 
                     <!-- Description -->
                     <div class="mb-3">
-                        <label class="form-label">Description</label>
+                        <label class="form-label">{{ __('changed_lang.description') }}</label>
                         <textarea class="form-control" name="text" rows="4">{{ old('text', $product->description) }}</textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-success btn-lg">Update Product</button>
+                    <button type="submit" class="btn btn-success btn-lg">{{ __('changed_lang.update_product') }}</button>
                 </form>
             </div>
         </div>

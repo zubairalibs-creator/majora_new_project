@@ -141,7 +141,7 @@
                                 <div class="col-md-4 mb-3">
                                     <label>{{ __('changed_lang.country') }}</label>
                                     <select name="country_id" class="form-control" id="countrySelect">
-                                        <option value="">Select Country</option>
+                                        <option value="">{{ __('changed_lang.select_country') }}</option>
                                         @foreach($countries as $country)
                                             <option value="{{ $country->id }}" {{ optional(auth()->user()->detail)->country_id == $country->id ? 'selected' : '' }}>
                                                 {{ $country->name }}
@@ -152,14 +152,14 @@
                                 <div class="col-md-4 mb-3">
                                     <label>{{ __('changed_lang.state') }}</label>
                                     <select name="state_id" class="form-control" id="stateSelect">
-                                        <option value="">Select State</option>
+                                        <option value="">{{ __('changed_lang.select_state') }}</option>
                                         {{-- States will be populated via JS --}}
                                     </select>
                                 </div>
                                 <div class="col-md-4 mb-3">
-                                    <label>City</label>
+                                    <label>{{ __('changed_lang.city') }}</label>
                                     <select name="city_id" class="form-control" id="citySelect">
-                                        <option value="">Select City</option>
+                                        <option value="">{{ __('changed_lang.select_city') }}</option>
                                         {{-- Cities will be populated via JS --}}
                                     </select>
                                 </div>

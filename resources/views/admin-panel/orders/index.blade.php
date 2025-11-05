@@ -17,7 +17,7 @@
                     <div class="col-md-3">
                         <label class="form-label fw-semibold">{{ __('changed_lang.category') }}</label>
                         <select name="category" class="form-select">
-                            <option value="All">All Categories</option>
+                            <option value="All">{{ __('changed_lang.all_categories') }}</option>
                             @foreach($categories as $cat)
                                 <option value="{{ $cat->id }}" {{ request('category') == $cat->id ? 'selected' : '' }}>
                                     {{ $cat->category ?? 'N/A' }}
@@ -29,26 +29,26 @@
                     <div class="col-md-2">
                         <label class="form-label fw-semibold">{{ __('changed_lang.coupon') }}</label>
                         <select name="coupon_products" class="form-select">
-                            <option value="All">All</option>
-                            <option value="Yes" {{ request('coupon_products')=='Yes'?'selected':'' }}>With Coupon</option>
-                            <option value="No" {{ request('coupon_products')=='No'?'selected':'' }}>Without Coupon</option>
+                            <option value="All">{{ __('changed_lang.all') }}</option>
+                            <option value="Yes" {{ request('coupon_products')=='Yes'?'selected':'' }}>{{ __('changed_lang.with_coupon') }}</option>
+                            <option value="No" {{ request('coupon_products')=='No'?'selected':'' }}>{{ __('changed_lang.without_coupon') }}</option>
                         </select>
                     </div>
 
                     <div class="col-md-2">
                         <label class="form-label fw-semibold">{{ __('changed_lang.status') }}</label>
                         <select name="status" class="form-select">
-                            <option value="All">All</option>
-                            <option value="approved" {{ request('status')=='approved'?'selected':'' }}>Approved</option>
-                            <option value="pending" {{ request('status')=='pending'?'selected':'' }}>Pending</option>
-                            <option value="processing" {{ request('status')=='processing'?'selected':'' }}>Processing</option>
-                            <option value="completed" {{ request('status')=='completed'?'selected':'' }}>Completed</option>
+                            <option value="All">{{ __('changed_lang.all') }}</option>
+                            <option value="approved" {{ request('status')=='approved'?'selected':'' }}>{{ __('changed_lang.approved') }}</option>
+                            <option value="pending" {{ request('status')=='pending'?'selected':'' }}>{{ __('changed_lang.pending') }}</option>
+                            <option value="processing" {{ request('status')=='processing'?'selected':'' }}>{{ __('changed_lang.processing') }}</option>
+                            <option value="completed" {{ request('status')=='completed'?'selected':'' }}>{{ __('changed_lang.completed') }}</option>
                         </select>
                     </div>
 
                     <div class="col-md-3">
                         <label class="form-label fw-semibold">{{ __('changed_lang.search_coupon_code') }}</label>
-                        <input type="text" name="coupon_code" class="form-control" placeholder="Enter coupon code..." value="{{ request('coupon_code') }}">
+                        <input type="text" name="coupon_code" class="form-control" placeholder="{{ __('changed_lang.enter_coupon_code') }}"value="{{ request('coupon_code') }}">
                     </div>
 
                     <div class="col-md-2 d-flex gap-2">
@@ -139,7 +139,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title">Order Details</h5>
+                    <h5 class="modal-title">{{ __('changed_lang.order_details') }}</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body" id="orderDetails">{{ __('changed_lang.loading') }}</div>
@@ -168,19 +168,19 @@
                             let total = 0;
                             let html = `
                                 <div class="mb-3">
-                                    <p><strong>Order ID:</strong> ${order.id}</p>
-                                    <p><strong>Status:</strong> ${order.status}</p>
-                                    <p><strong>Name:</strong> ${order.user?.name ?? 'N/A'}</p>
-                                    <p><strong>Email:</strong> ${order.user?.email ?? 'N/A'}</p>
-                                    <p><strong>Phone:</strong> ${order.user_detail?.phone ?? 'N/A'}</p>
-                                    <p><strong>Address:</strong> ${order.user_detail?.address ?? 'N/A'}</p>
-                                    <p><strong>City:</strong> ${order.user_detail?.city ?? 'N/A'}</p>
-                                    <p><strong>Country:</strong> ${order.user_detail?.country ?? 'N/A'}</p>
+                                    <p><strong>{{ __('changed_lang.order_id') }}:</strong> ${order.id}</p>
+                                    <p><strong>{{ __('changed_lang.status') }}:</strong> ${order.status}</p>
+                                    <p><strong>{{ __('changed_lang.name') }}:</strong> ${order.user?.name ?? 'N/A'}</p>
+                                    <p><strong>{{ __('changed_lang.email') }}:</strong> ${order.user?.email ?? 'N/A'}</p>
+                                    <p><strong>{{ __('changed_lang.phone') }}:</strong> ${order.user_detail?.phone ?? 'N/A'}</p>
+                                    <p><strong>{{ __('changed_lang.address') }}:</strong> ${order.user_detail?.address ?? 'N/A'}</p>
+                                    <p><strong>{{ __('changed_lang.city') }}:</strong> ${order.user_detail?.city ?? 'N/A'}</p>
+                                    <p><strong>{{ __('changed_lang.country') }}:</strong> ${order.user_detail?.country ?? 'N/A'}</p>
                                 </div><hr>
-                                <h5>Items:</h5>
+                                <h5>{{ __('changed_lang.items') }}:</h5>
                                 <table class="table table-sm table-bordered">
                                     <thead class="bg-dark text-white">
-                                        <tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+                                        <tr><th>{{ __('changed_lang.product') }}</th><th>{{ __('changed_lang.quantity') }}</th><th>{{ __('changed_lang.price') }}</th><th>{{ __('changed_lang.total') }}</th></tr>
                                     </thead>
                                     <tbody>`;
                             order.items.forEach(item => {
@@ -195,16 +195,16 @@
                                     </tr>`;
                             });
                             html += `</tbody></table>
-                                    <h5 class="text-end fw-bold">Total: PKR ${total.toFixed(2)}</h5>`;
+                                    <h5 class="text-end fw-bold">{{ __('changed_lang.total_pkr') }}${total.toFixed(2)}</h5>`;
                             detailsDiv.innerHTML = html;
                         } else {
-                            detailsDiv.innerHTML = '<p class="text-danger">Failed to load order details.</p>';
+                            detailsDiv.innerHTML = '<p class="text-danger">{{ __('changed_lang.failed_to_load_order') }}</p>';
                         }
                         modal.show();
                     })
                     .catch(err => {
                         console.error(err);
-                        detailsDiv.innerHTML = '<p class="text-danger">Something went wrong.</p>';
+                        detailsDiv.innerHTML = '<p class="text-danger">{{ __('changed_lang.something_wrong') }}</p>';
                         modal.show();
                     });
             });
