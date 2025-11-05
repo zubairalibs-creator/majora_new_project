@@ -85,9 +85,6 @@
     color: white;
   }
 
-  /* ========================================
-     Desktop (min-width: 992px)
-  ======================================== */
  /* ========================================
    Fix: Center Logo on Large Screens
 ======================================== */
@@ -99,13 +96,11 @@
     transform: translate(-50%, -50%); /* Perfect center */
     z-index: 10;
   }
-
   .navbar-logo {
     height: 70px;                  /* Adjust size if needed */
     display: block;
   }
 }
-
 /* ========================================
    Tablet & Mobile (max-width: 768px)
 ======================================== */
@@ -114,21 +109,16 @@
     width: 100%;
     padding: 0;
    height: 120px;
-  
-   
   }
-
   .nav-link {
     margin-top: 10px;
     font-size: 11px;
     font-weight: 190;
     
   }
-
   .navbar-icons i {
     font-size: 1rem;
   }
-
   .navbar-nav {
     gap: 5px !important;
     flex-wrap: wrap;
@@ -162,15 +152,7 @@
     color: #fff !important;
      background-color: #161616 !important;
   }
-
-
 }
-
-
-
-
-
-
   /* ========================================
      iPad Icons (sm to lg)
   ======================================== */
@@ -243,8 +225,6 @@
             @endforeach
           </ul>
         </li>
-
-        <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.categories') }}">{{ __('changed_lang.collection') }}</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.index') }}">{{ __('changed_lang.home') }}</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.about') }}">{{ __('changed_lang.about') }}</a></li>
         <li class="nav-item"><a class="nav-link nav-responsive" href="{{ route('home.contact') }}">{{ __('changed_lang.contact') }}</a></li>

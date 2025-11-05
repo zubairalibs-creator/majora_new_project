@@ -1,14 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 @include('master.header')
-  <style>
+    <style>
     body {
-      margin: 0;
-      padding: 40px;
+       width: 100% !important;
       font-family: "Cormorant SC", serif;
-      background-color: #fcece3;
-      color: #000;
+      background-color:  #ffe6f0;
+      padding: 0px !important;
+      margin: 0px !important;
+     
     }
 
     h2 {
@@ -203,6 +205,13 @@
     }
 
     @media (max-width: 576px) {
+
+          body {
+       width: 100% !important;
+       margin-top:-20px;
+
+    }
+
       form {
         padding: 0;
       }
@@ -220,15 +229,13 @@
       }
     }
   </style>
+
 </head>
-
 <body>
-  @include('master.navbar')
+   @include('master.navbar')
 
-
-  <h2 class="mt-3">{{ __('changed_lang.payment_form') }}</h2>
-
-  <div class="container-fluid">
+   <h2 class="mt-3">{{ __('changed_lang.payment_form') }}</h2>
+  <div class="container-fluid mb-5">
     <div class="payment-box">
       <form id="nomodRedirectForm" action="{{ route('payment.create') }}" method="POST">
         @csrf
@@ -304,9 +311,13 @@
   </div>
 
   @include('master.footer')
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="{{ asset('js/script.js') }}"></script>
-
+  
 </body>
 </html>
+
+
+
+
+
+
+

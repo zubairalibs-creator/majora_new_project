@@ -166,20 +166,14 @@
                     </p>
                     </div>
                 </div>
-
                 </div>
-
-
                   <!-- Button -->
                 <div class="text-start mt-3 mt-lg-5 text-center text-lg-start">
                     <a href="/team" class="btn btn-dark our-team-btn" aria-label="Meet Our Team">
                         {{ __('changed_lang.our_team') }}
                     </a>
                 </div>
-
-
           </div>
-
           <!-- Right Column -->
           <div class="col-5 col-md-5 text-center">
               <img src="{{ asset('images/07cd30a5fbc750fab49f45fde83645f53cdbfdca.jpg') }}"
@@ -187,16 +181,14 @@
                    class="img-fluid shadow about-img">
           </div>
       </div>
-
-      <!-- Highlight Box -->
-<div class="highlight-box py-2 py-md-4">
-    <p class="fount text-dark mb-1">Lorem Ipsum is simply dummy</p>
-    <h5 class="text-dark mb-1 fount">{{ __('changed_lang.looking_for_help') }}</h5>
-    <p class="fount text-dark mb-0">
-        Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-    </p>
-</div>
-
+          <!-- Highlight Box -->
+    <div class="highlight-box py-2 py-md-4">
+        <p class="fount text-dark mb-1">Lorem Ipsum is simply dummy</p>
+        <h5 class="text-dark mb-1 fount">{{ __('changed_lang.looking_for_help') }}</h5>
+        <p class="fount text-dark mb-0">
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+        </p>
+    </div>
   </div>
 </section>
 
@@ -210,4 +202,5 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/script.js') }}"></script>
+</body>
 </html>

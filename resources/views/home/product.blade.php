@@ -32,8 +32,6 @@
 .qty-input[type=number] {
   -moz-appearance: textfield;
 }
-
-
 .qty-btn {
     transition:none !important;
     background: #F0F0F0 !important;
@@ -41,8 +39,6 @@
     border-color:#000 !important;
     margin-top:-10px !important;
 }
-
-
  .quantity-selector {
   display: flex;
   align-items: center;
@@ -51,7 +47,6 @@
   overflow: hidden;
   background: #F0F0F0 !important;
 }
-
 .qty-btn {
   width: 53px;
   height: 50px;
@@ -59,7 +54,6 @@
   font-size: 40px;
   line-height: 1;
 }
-
 .qty-input {
   width: 63px;
   height: 50px;
@@ -68,7 +62,6 @@
   font-size: 16px;
   background: #F0F0F0 !important;
 }
-
 /* ---------- ADD TO CART BUTTON (FULL-WIDTH ON LARGE, WIDER ON MOBILE) ---------- */
 .add-cart-btn {
   border-radius: 30px;
@@ -90,24 +83,19 @@
     border: none !important;
     overflow: hidden;
   }
-
   .qty-btn {
     width: 10px;           /* Smaller buttons */
     height: 40px;
     padding: 0px;
-   
     font-size: 28px;
   }
-
   .qty-input {
     width: 20px;           /* Reduced width for input */
     height: 40px;
     font-size: 14px;
      padding: 0px;
      font-size: 20px;
-
   }
-
   .add-cart-btn {
     width: auto !important;
     max-width: 210px !important;
@@ -117,17 +105,11 @@
   }
 }
 
-
-
     .btn-size {
         border-radius:30px; font-weight:500;
         font-size:1.1rem; min-width:70px; background:#F0F0F0;
         border:1px solid #000; color:#000; transition:none;
     }
-
-   
-
-
     .discount-badge {
         border-radius:30px; margin-left:50px; color:red; border:1px solid red;
         background:#f0a2a2; padding:.3rem .9rem; font-weight:500;
@@ -183,9 +165,6 @@
         border:1px solid #3c2f2f; border-radius:30px; background:transparent;
         padding:10px 15px; font-size:.95rem;
     }
-
-
-
      .large-img { border-radius:10px; width:100%; max-height:500px; object-fit:cover; }
     .small-images img {
         border-radius:10px; cursor:pointer; transition:transform .3s;
@@ -247,6 +226,244 @@
         .review-btn{ width:100%; }
         .col-12.col-md-8 > .d-flex{ flex-direction:column; gap:10px; }
     }
+  
+/* Default (Desktop) styles */
+.tab-item h5 {
+  font-size: 18px;
+}
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+  .tab-item h5 {
+    font-size: 13px !important; /* smaller font */
+  }
+
+  .mid .container {
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+  }
+
+  .tab-item {
+    flex: 1;
+  }
+
+  .tab-line-div {
+    margin-top: 4px !important;
+  }
+}
+
+    .div-dog{
+        display:flex;
+        gap: 20px;
+    }
+/* ===== Desktop Default ===== */
+.filter-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #F0F0F0 !important;
+  color: #000;
+}
+
+.review-dropdown button {
+  border: none;
+  background: #F0F0F0;
+  font-weight: 500;
+  color: #000;
+}
+
+.review-btn {
+  border-radius: 30px;
+  font-weight: bold;
+  background: #000;
+  color: #fff;
+  padding: 10px 20px;
+}
+
+/* ===== Remove Hover Effects ===== */
+.filter-btn:hover,
+.review-dropdown button:hover {
+  background: #F0F0F0 !important;
+  color: #000 !important;
+  box-shadow: none !important;
+}
+.review-btn:hover {
+  background: #000 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+/* ===== Mobile View ===== */
+@media (max-width: 768px) {
+      .div-dog{
+        display:flex;
+        gap: 20px;
+    }
+  .reviews-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .review-title-col,
+  .review-actions-col {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #sectionTitle {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+
+  .review-actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+  }
+
+  .review-dropdown {
+    display: none !important; /* hide dropdown on mobile */
+  }
+  .filter-btn {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 13px !important;
+    padding: 0 !important;
+   
+  }
+
+  .review-btn {
+    font-size: 10px !important;
+    padding: 5px 8px !important;
+    border-radius: 20px !important;
+    white-space: nowrap !important;
+  }
+}
+    /* Newsletter Section */
+.newsletter-section {
+  background-color: #ffe6f0;
+  padding: 1rem 0;
+}
+
+.newsletter-wrapper {
+  background-color: #1C1E21;
+  border-radius: 15px;
+  padding: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .newsletter-wrapper {
+    text-align: left;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Left Column */
+.newsletter-left {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .newsletter-left {
+    width: 50%;
+    margin-bottom: 0;
+  }
+}
+
+.newsletter-title {
+  color: gold;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .newsletter-title {
+    text-align: left;
+  }
+}
+
+/* Right Column */
+.newsletter-right {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .newsletter-right {
+    width: 40%;
+    justify-content: flex-end;
+  }
+}
+
+.newsletter-form {
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Input Wrapper */
+.input-wrapper {
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.newsletter-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: black;
+  font-size: 1.1rem;
+}
+
+.newsletter-input {
+  width: 100%;
+  padding: 10px 10px 10px 40px;
+  border-radius: 30px;
+  border: 1px solid #000;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.newsletter-input::placeholder {
+  color: #666;
+}
+
+/* Button */
+.newsletter-btn {
+  background-color: gold;
+  color: black;
+  border: 1px solid #000;
+  border-radius: 30px;
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.newsletter-btn:hover {
+  background-color: #e6c200;
+  transform: translateY(-1px);
+}
+
 </style>
 </head>
 <body>
@@ -353,33 +570,6 @@
     </div>
 </section>
 
-<style>
-/* Default (Desktop) styles */
-.tab-item h5 {
-  font-size: 18px;
-}
-
-/* Mobile (max-width: 768px) */
-@media (max-width: 768px) {
-  .tab-item h5 {
-    font-size: 13px !important; /* smaller font */
-  }
-
-  .mid .container {
-    flex-wrap: nowrap !important;
-    justify-content: space-between !important;
-  }
-
-  .tab-item {
-    flex: 1;
-  }
-
-  .tab-line-div {
-    margin-top: 4px !important;
-  }
-}
-</style>
-
 
 <!-- Reviews header -->
 <section style="background:#ffe6f0;">
@@ -424,111 +614,6 @@
     </div>
   </div>
 </section>
-
-<style>
-    .div-dog{
-        display:flex;
-        gap: 20px;
-    }
-/* ===== Desktop Default ===== */
-.filter-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: none;
-  background: #F0F0F0 !important;
-  color: #000;
-}
-
-.review-dropdown button {
-  border: none;
-  background: #F0F0F0;
-  font-weight: 500;
-  color: #000;
-}
-
-.review-btn {
-  border-radius: 30px;
-  font-weight: bold;
-  background: #000;
-  color: #fff;
-  padding: 10px 20px;
-}
-
-/* ===== Remove Hover Effects ===== */
-.filter-btn:hover,
-.review-dropdown button:hover {
-  background: #F0F0F0 !important;
-  color: #000 !important;
-  box-shadow: none !important;
-}
-.review-btn:hover {
-  background: #000 !important;
-  color: #fff !important;
-  box-shadow: none !important;
-}
-
-/* ===== Mobile View ===== */
-@media (max-width: 768px) {
-      .div-dog{
-        display:flex;
-        gap: 20px;
-    }
-  .reviews-row {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-  }
-
-  .review-title-col,
-  .review-actions-col {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  #sectionTitle {
-    font-size: 12px !important;
-    white-space: nowrap !important;
-    margin: 0 !important;
-  }
-
-  .review-actions {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 6px !important;
-  }
-
-  .review-dropdown {
-    display: none !important; /* hide dropdown on mobile */
-  }
-
-
-  .filter-btn {
-    width: 28px !important;
-    height: 28px !important;
-    font-size: 13px !important;
-    padding: 0 !important;
-   
-   
-  }
-
-  .review-btn {
-    font-size: 10px !important;
-    padding: 5px 8px !important;
-    border-radius: 20px !important;
-    white-space: nowrap !important;
-  }
-}
-</style>
-
-
-
-
 
  <div class="" style="height:50px;  background-color: #ffe6f0;"></div>
 
@@ -745,126 +830,6 @@
     </div>
   </div>
 </section>
-<style>
-    /* Newsletter Section */
-.newsletter-section {
-  background-color: #ffe6f0;
-  padding: 1rem 0;
-}
-
-.newsletter-wrapper {
-  background-color: #1C1E21;
-  border-radius: 15px;
-  padding: 30px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-@media (min-width: 768px) {
-  .newsletter-wrapper {
-    text-align: left;
-    flex-wrap: nowrap;
-  }
-}
-
-/* Left Column */
-.newsletter-left {
-  width: 100%;
-  margin-bottom: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .newsletter-left {
-    width: 50%;
-    margin-bottom: 0;
-  }
-}
-
-.newsletter-title {
-  color: gold;
-  font-weight: bold;
-  text-transform: uppercase;
-  margin: 0;
-  text-align: center;
-}
-
-@media (min-width: 768px) {
-  .newsletter-title {
-    text-align: left;
-  }
-}
-
-/* Right Column */
-.newsletter-right {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-@media (min-width: 768px) {
-  .newsletter-right {
-    width: 40%;
-    justify-content: flex-end;
-  }
-}
-
-.newsletter-form {
-  width: 75%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-/* Input Wrapper */
-.input-wrapper {
-  position: relative;
-  margin-bottom: 0.5rem;
-}
-
-.newsletter-icon {
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: black;
-  font-size: 1.1rem;
-}
-
-.newsletter-input {
-  width: 100%;
-  padding: 10px 10px 10px 40px;
-  border-radius: 30px;
-  border: 1px solid #000;
-  text-align: center;
-  font-size: 1rem;
-}
-
-.newsletter-input::placeholder {
-  color: #666;
-}
-
-/* Button */
-.newsletter-btn {
-  background-color: gold;
-  color: black;
-  border: 1px solid #000;
-  border-radius: 30px;
-  padding: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.newsletter-btn:hover {
-  background-color: #e6c200;
-  transform: translateY(-1px);
-}
-</style>
-
-
 
 @include('master.footer')
 

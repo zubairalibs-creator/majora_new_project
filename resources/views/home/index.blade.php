@@ -22,19 +22,12 @@
 />
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
-</head>
 
+<!-- Include jQuery and Slick Carousel (ensure these are loaded) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
 
-
-<body>
-
-
-
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
   @include('master.header')
   <style>
     /* =============================================================
@@ -477,6 +470,154 @@
           z-index: 4;
         }
     }
+
+  
+  .testimonials {
+    background-color: #ffe6f0;
+  }
+
+  .shadowed-testimonial {
+    box-shadow: 6px -6px 22px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+    border-radius: 50px;
+    overflow: hidden;
+  }
+
+  .testimonial-image {
+    height: 500px;
+    overflow: hidden;
+    position: relative;
+    
+  }
+
+  .testimonial-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+  
+  }
+
+  .testimonial-content {
+    background: #3C201B;
+    color: #fff;
+    height: 500px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .testimonial-content h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-content p {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  .testimonials .indicator {
+    width: 12px;
+    height: 12px;
+    background: #888;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: background 0.3s;
+  }
+
+  .testimonials .indicator.active {
+    background: #fff;
+  }
+
+  /* ✅ Responsive Fix */
+  @media (max-width: 768px) {
+    .shadowed-testimonial {
+      display: flex;
+      flex-direction: column; /* image upar, text niche */
+    }
+
+    .testimonial-image,
+    .testimonial-content {
+      height: auto;
+      width: 100%;
+    }
+
+    .testimonial-image img {
+      height: 280px;
+      object-fit: cover;
+      position: relative;
+      top: 30% !important;;
+    }
+
+    .testimonial-content {
+      padding: 1.5rem;
+    }
+
+    .testimonial-content h2 {
+      font-size: 24px;
+    }
+
+    .testimonial-content p {
+      font-size: 14px;
+    }
+  }
+
+
+.black-bar {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+}
+
+.black-bar .icon {
+  font-size: 28px;
+  color: gold;
+  margin-bottom: 5px;
+}
+
+.black-bar h2.small-heading {
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.black-bar p.small-text {
+  font-size: 11px;
+  color: #ccc;
+  margin-bottom: 0;
+}
+
+/* ✅ Responsive tweaks */
+@media (max-width: 768px) {
+  .black-bar .row {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+  }
+
+  .black-bar .col-4 {
+    flex: 0 0 33.33%;
+    max-width: 33.33%;
+    padding: 5px;
+  }
+
+  .black-bar h2.small-heading {
+    font-size: 12px;
+  }
+
+  .black-bar p.small-text {
+    font-size: 10px;
+  }
+
+  .black-bar .icon {
+    font-size: 22px;
+  }
+}
+
+
   </style>
 </head>
 
@@ -532,10 +673,6 @@
       </div>
     </div>
   </div>
-</body>
-</html>
-
-
 
 
 <!-- ✅ Navbar with Slick Slider -->
@@ -550,15 +687,6 @@
   </ul>
 </nav> --}}
 
-
-
-
-
-<!-- Include jQuery and Slick Carousel (ensure these are loaded) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-
 <!-- Brand Navbar -->
 <nav class="brand-navbar pt-1">
   <ul class="brand-slider">
@@ -571,13 +699,6 @@
     @endforeach
   </ul>
 </nav>
-
-
-
-
-
-
-
 
   <!-- Collections -->
   <div class="collections container-fluid">
@@ -617,14 +738,6 @@
     <a href="{{ route('home.categories') }}"><button class="shop-btn">{{ __('changed_lang.shop_now') }}</button></a>
   </div>
 </section>
-
-
-
-
-
-
-
-
   <!-- New Arrivals -->
   <section class="new-arrival">
     <div class="collections container-fluid">
@@ -721,60 +834,6 @@
   </div>
 </section>
 
-<style>
-.black-bar {
-  background-color: #000;
-  color: #fff;
-  text-align: center;
-}
-
-.black-bar .icon {
-  font-size: 28px;
-  color: gold;
-  margin-bottom: 5px;
-}
-
-.black-bar h2.small-heading {
-  font-size: 14px;
-  margin-bottom: 2px;
-}
-
-.black-bar p.small-text {
-  font-size: 11px;
-  color: #ccc;
-  margin-bottom: 0;
-}
-
-/* ✅ Responsive tweaks */
-@media (max-width: 768px) {
-  .black-bar .row {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-around;
-  }
-
-  .black-bar .col-4 {
-    flex: 0 0 33.33%;
-    max-width: 33.33%;
-    padding: 5px;
-  }
-
-  .black-bar h2.small-heading {
-    font-size: 12px;
-  }
-
-  .black-bar p.small-text {
-    font-size: 10px;
-  }
-
-  .black-bar .icon {
-    font-size: 22px;
-  }
-}
-</style>
-
-
-
 <!-- Testimonials -->
 <section class="testimonials">
   <div class="container-fluid">
@@ -800,105 +859,6 @@
   </div>
 </section>
 
-<style>
-  .testimonials {
-    background-color: #ffe6f0;
-  }
-
-  .shadowed-testimonial {
-    box-shadow: 6px -6px 22px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease;
-    border-radius: 50px;
-    overflow: hidden;
-  }
-
-  .testimonial-image {
-    height: 500px;
-    overflow: hidden;
-    position: relative;
-    
-  }
-
-  .testimonial-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: relative;
-  
-  }
-
-  .testimonial-content {
-    background: #3C201B;
-    color: #fff;
-    height: 500px;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-  }
-
-  .testimonial-content h2 {
-    font-size: 32px;
-    margin-bottom: 20px;
-  }
-
-  .testimonial-content p {
-    font-size: 16px;
-    margin-bottom: 15px;
-  }
-
-  .testimonials .indicator {
-    width: 12px;
-    height: 12px;
-    background: #888;
-    cursor: pointer;
-    border-radius: 50px;
-    transition: background 0.3s;
-  }
-
-  .testimonials .indicator.active {
-    background: #fff;
-  }
-
-  /* ✅ Responsive Fix */
-  @media (max-width: 768px) {
-    .shadowed-testimonial {
-      display: flex;
-      flex-direction: column; /* image upar, text niche */
-    }
-
-    .testimonial-image,
-    .testimonial-content {
-      height: auto;
-      width: 100%;
-    }
-
-    .testimonial-image img {
-      height: 280px;
-      object-fit: cover;
-      position: relative;
-      top: 30% !important;;
-    }
-
-    .testimonial-content {
-      padding: 1.5rem;
-    }
-
-    .testimonial-content h2 {
-      font-size: 24px;
-    }
-
-    .testimonial-content p {
-      font-size: 14px;
-    }
-  }
-</style>
-
-
-
-
 <!-- Second Last Section -->
 <section class="second-last mt-4">
   <img 
@@ -919,14 +879,6 @@
     </a>
   </div>
 </section>
-
-
-
-
-
-
-
-
 
     <!-- Last Section -->
     <section class="last-section">
