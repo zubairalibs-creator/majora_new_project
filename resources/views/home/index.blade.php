@@ -38,6 +38,7 @@
       display: flex;
       flex-direction: column;
       background: linear-gradient(#B1402A, #B1402A, #161616, #161616, #161616, #161616, #B1402A);
+      
       overflow: hidden;
       position: relative;
       color: #fff;
@@ -473,7 +474,7 @@
 
   
   .testimonials {
-    background-color: #ffe6f0;
+    background-color: #FDFBD4 !important;
   }
 
   .shadowed-testimonial {
@@ -616,7 +617,6 @@
     font-size: 22px;
   }
 }
-
 
   </style>
 </head>
@@ -769,8 +769,6 @@
       </div>
     </div>
   </section>
-
-
   <!-- Customer Reviews -->
   <section class="customer-reviews">
     <div class="container">
@@ -833,7 +831,6 @@
     </div>
   </div>
 </section>
-
 <!-- Testimonials -->
 <section class="testimonials">
   <div class="container-fluid">
@@ -913,7 +910,7 @@
     </section>
 
 <!-- Newsletter Section -->
-<section class="litel py-4" style="background-color: #ffe6f0;">
+<section class="litel py-4" style=" background-color: #FDFBD4 !important;">
   <div class="container">
     <div class="row justify-content-center align-items-center  text-center text-md-start"
       style="border-radius: 15px; padding: 30px; background-color: #1C1E21">
