@@ -373,23 +373,30 @@
     });
 
 
-       const box = document.getElementById('sortSelectBox');
-        const selected = box.querySelector('.selected');
-        const optionList = box.querySelector('.custom-options');
-        const input = document.getElementById('sortInput');
+   const box = document.getElementById('sortSelectBox');
+const selected = box.querySelector('.selected');
+const optionList = box.querySelector('.custom-options');
+const input = document.getElementById('sortInput');
 
-        box.addEventListener('click', () => {
-            optionList.classList.toggle('d-none');
-        });
+box.addEventListener('click', () => {
+    optionList.classList.toggle('d-none');
+});
 
-        optionList.querySelectorAll('li').forEach(li => {
-            li.addEventListener('click', () => {
-                selected.innerText = li.innerText;
-                input.value = li.getAttribute('data-value');
-                optionList.classList.add('d-none');
-                document.getElementById('sortInput').form?.submit(); // optional auto submit
-            });
-        });
+// ✅ Option click
+optionList.querySelectorAll('li').forEach(li => {
+    li.addEventListener('click', () => {
+        selected.innerText = li.innerText;
+        input.value = li.getAttribute('data-value');
+        optionList.classList.add('d-none');
+        document.getElementById('sortInput').form?.submit();
+    });
+});
+
+// ✅ Cursor bahir jate hi dropdown close
+box.addEventListener('mouseleave', () => {
+    optionList.classList.add('d-none');
+});
+
 
     </script>
 </body>
