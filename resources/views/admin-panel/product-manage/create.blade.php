@@ -47,7 +47,7 @@
             overflow-y: auto;
             border: 1px solid #ddd;
             border-radius: 0.375rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             margin-top: 4px;
             padding: 0.5rem;
             background: white;
@@ -82,7 +82,7 @@
     <main class="container my-5">
         <div class="card">
             <div class="card-body">
-                <h5 class="card-title fw-semibold mb-4">{{ __('Create Product') }}</h5>
+                <h5 class="card-title fw-semibold mb-4">{{ __('changed_lang.create_product') }}</h5>
 
                 @if ($errors->any())
                     <div class="alert alert-danger">
@@ -94,25 +94,27 @@
                     </div>
                 @endif
 
-                <form action="{{ route('admin.product.store') }}" method="POST" enctype="multipart/form-data" id="productForm">
+                <form action="{{ route('admin.product.store') }}" method="POST" enctype="multipart/form-data"
+                    id="productForm">
                     @csrf
 
                     <!-- Name, Price & Coupon -->
                     <div class="row mb-3">
                         <div class="col-lg-4">
-                            <label class="form-label">Name</label>
+                            <label class="form-label">{{ __('changed_lang.name') }}</label>
                             <input type="text" class="form-control" name="title" value="{{ old('title') }}" required>
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Price</label>
-                            <input type="number" class="form-control" name="price" value="{{ old('price') }}" step="0.01" min="0" required>
+                            <label class="form-label">{{ __('changed_lang.price') }}</label>
+                            <input type="number" class="form-control" name="price" value="{{ old('price') }}"
+                                step="0.01" min="0" required>
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Is Coupon?</label>
+                            <label class="form-label">{{ __('changed_lang.is_coupon') }}</label>
                             <select name="is_coupon" class="form-select">
-                                <option value="" disabled selected>Select</option>
-                                <option value="1" {{ old('is_coupon') == 1 ? 'selected' : '' }}>Yes</option>
-                                <option value="0" {{ old('is_coupon') == 0 ? 'selected' : '' }}>No</option>
+                                <option value="" disabled selected>{{ __('changed_lang.select') }}</option>
+                                <option value="1">{{ __('changed_lang.yes') }}</option>
+                                <option value="0">{{ __('changed_lang.no') }}</option>
                             </select>
                         </div>
                     </div>
@@ -120,13 +122,13 @@
                     <!-- Material & Brand -->
                     <div class="row mb-3">
                         <div class="col-lg-6">
-                            <label class="form-label">Material</label>
+                            <label class="form-label">{{ __('changed_lang.material') }}</label>
                             <input type="text" class="form-control" name="process" value="{{ old('process') }}">
                         </div>
                         <div class="col-lg-6">
-                            <label class="form-label">Brand</label>
+                            <label class="form-label">{{ __('changed_lang.brand') }}</label>
                             <select name="brand_id" class="form-select">
-                                <option value="">Select Brand</option>
+                                <option value="">{{ __('changed_lang.select_brand') }}</option>
                                 @foreach($brands as $brand)
                                     <option value="{{ $brand->id }}" {{ old('brand_id') == $brand->id ? 'selected' : '' }}>
                                         {{ $brand->name }}
@@ -138,25 +140,20 @@
 
                     <!-- Categories (Search + Tags + Dropdown) -->
                     <div class="mb-3 position-relative">
-                        <label class="form-label fw-semibold">Categories</label>
-                        
+                        <label class="form-label fw-semibold">{{ __('changed_lang.categories') }}</label>
+
                         <!-- Clickable Input Area -->
                         <div class="custom-input tag-input-container" id="categoryInputBox" onclick="openDropdown()">
                             <div id="selectedTags"></div>
                             <div id="placeholder" style="color:#6b7280; pointer-events:none;">
-                                Click to select categories...
+                                {{ __('changed_lang.click_to_select_categories') }}
                             </div>
                         </div>
 
                         <!-- Dropdown -->
                         <div id="categoryDropdown" class="dropdown-menu-custom">
-                            <input 
-                                type="text" 
-                                id="searchCategory" 
-                                class="search-input mb-2" 
-                                placeholder="Search categories..." 
-                                autocomplete="off"
-                            >
+                            <input type="text" id="searchCategory" class="search-input mb-2"
+                                placeholder="{{ __('changed_lang.search_categories') }}" autocomplete="off">
                             <div id="categoryList"></div>
                         </div>
 
@@ -167,26 +164,27 @@
                     <!-- Dimensions -->
                     <div class="row mb-3">
                         <div class="col-lg-4">
-                            <label class="form-label">Length</label>
+                            <label class="form-label">{{ __('changed_lang.length') }}</label>
                             <input type="text" class="form-control" name="length" value="{{ old('length') }}">
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Width</label>
+                            <label class="form-label">{{ __('changed_lang.width') }}</label>
                             <input type="text" class="form-control" name="width" value="{{ old('width') }}">
                         </div>
                         <div class="col-lg-4">
-                            <label class="form-label">Height</label>
+                            <label class="form-label">{{ __('changed_lang.height') }}</label>
                             <input type="text" class="form-control" name="height" value="{{ old('height') }}">
                         </div>
                     </div>
 
                     <!-- Description -->
                     <div class="mb-3">
-                        <label class="form-label">Description</label>
+                        <label class="form-label">{{ __('changed_lang.description') }}</label>
                         <textarea class="form-control" name="text" rows="4">{{ old('text') }}</textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-success btn-lg">Create Product</button>
+                    <button type="submit"
+                        class="btn btn-success btn-lg">{{ __('changed_lang.create_product') }}</button>
                 </form>
             </div>
         </div>
@@ -194,7 +192,7 @@
 
     <script>
         // All categories from Laravel - 100% SAFE
-        const allCategories = @json($categories->map(function($c) {
+        const allCategories = @json($categories->map(function ($c) {
             return ['id' => $c->id, 'name' => $c->category];
         })->toArray());
 
@@ -214,7 +212,7 @@
         }
 
         // Click outside to close
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             const dropdown = document.getElementById('categoryDropdown');
             const inputBox = document.getElementById('categoryInputBox');
             if (!dropdown.contains(e.target) && !inputBox.contains(e.target)) {
@@ -287,7 +285,7 @@
             if (filtered.length === 0) {
                 const item = document.createElement('div');
                 item.className = 'dropdown-item-custom text-muted';
-                item.textContent = query ? 'No results found' : 'No categories available';
+                item.textContent = query ? '{{ __('changed_lang.no_results_found') }}' : '{{ __('changed_lang.no_categories_available') }}';
                 list.appendChild(item);
                 return;
             }
@@ -305,7 +303,7 @@
         document.getElementById('searchCategory').addEventListener('input', renderCategoryList);
 
         // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             renderTags();
             renderCategoryList();
         });

@@ -47,7 +47,7 @@
             overflow-y: auto;
             border: 1px solid #ddd;
             border-radius: 0.375rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             margin-top: 4px;
             padding: 0.5rem;
             background: white;
@@ -82,7 +82,7 @@
     <main class="container my-5">
         <div class="card">
             <div class="card-body">
-                <h5 class="card-title fw-semibold mb-4">{{ __('Edit Product') }}</h5>
+                <h5 class="card-title fw-semibold mb-4">{{ __('changed_lang.edit_product') }}</h5>
 
                 @if ($errors->any())
                     <div class="alert alert-danger">
@@ -94,7 +94,8 @@
                     </div>
                 @endif
 
-                <form action="{{ route('admin.product.update', $product->id) }}" method="POST" enctype="multipart/form-data" id="productForm">
+                <form action="{{ route('admin.product.update', $product->id) }}" method="POST"
+                    enctype="multipart/form-data" id="productForm">
                     @csrf
                     @method('PUT')
 
@@ -109,6 +110,7 @@
                             <input type="number" class="form-control" name="price" value="{{ old('price', $product->price) }}" step="0.01" min="0" required>
                         </div>
                         <div class="col-lg-4">
+                            <label class="form-label">{{ __('changed_lang.is_coupon') }}</label>
                             <label class="form-label">{{ __('changed_lang.is_coupon') }}</label>
                             <select name="is_coupon" class="form-select">
                                 <option value="1" {{ old('is_coupon', $product->is_coupon) == 1 ? 'selected' : '' }}>{{ __('changed_lang.yes') }}</option>
@@ -125,7 +127,9 @@
                         </div>
                         <div class="col-lg-6">
                             <label class="form-label">{{ __('changed_lang.brand') }}</label>
+                            <label class="form-label">{{ __('changed_lang.brand') }}</label>
                             <select name="brand_id" class="form-select">
+                                <option value="">{{ __('changed_lang.select_brand') }}</option>
                                 <option value="">{{ __('changed_lang.select_brand') }}</option>
                                 @foreach($brands as $brand)
                                     <option value="{{ $brand->id }}" {{ old('brand_id', $product->brand_id) == $brand->id ? 'selected' : '' }}>
@@ -139,7 +143,6 @@
                     <!-- Categories (Search + Tags + Dropdown) -->
                     <div class="mb-3 position-relative">
                         <label class="form-label fw-semibold">{{ __('changed_lang.categories') }}</label>
-
                         <!-- Clickable Input Area -->
                         <div class="custom-input tag-input-container" id="categoryInputBox" onclick="openDropdown()">
                             <div id="selectedTags"></div>
@@ -194,12 +197,12 @@
 
     <script>
         // All categories from Laravel
-        const allCategories = @json($categories->map(function($c) {
+        const allCategories = @json($categories->map(function ($c) {
             return ['id' => $c->id, 'name' => $c->category];
         })->toArray());
 
         // Pre-selected categories from product
-        const preSelected = @json($product->categories->map(function($c) {
+        const preSelected = @json($product->categories->map(function ($c) {
             return ['id' => $c->id, 'name' => $c->category];
         })->toArray());
 
@@ -219,7 +222,7 @@
         }
 
         // Click outside to close
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             const dropdown = document.getElementById('categoryDropdown');
             const inputBox = document.getElementById('categoryInputBox');
             if (!dropdown.contains(e.target) && !inputBox.contains(e.target)) {
@@ -292,7 +295,7 @@
             if (filtered.length === 0) {
                 const item = document.createElement('div');
                 item.className = 'dropdown-item-custom text-muted';
-                item.textContent = query ? 'No results found' : 'No categories available';
+                item.textContent = query ? '{{ __('changed_lang.no_results_found') }}' : '{{ __('changed_lang.no_categories_available') }}';
                 list.appendChild(item);
                 return;
             }
@@ -310,7 +313,7 @@
         document.getElementById('searchCategory').addEventListener('input', renderCategoryList);
 
         // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             renderTags();
             renderCategoryList();
         });

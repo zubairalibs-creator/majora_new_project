@@ -30,9 +30,15 @@
                         <tbody>
                             @forelse ($brands as $brand)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
+                                    <td>
+                                        @if(App::getLocale() == 'ar')
+                                            {{ arabic_number($loop->iteration) }}
+                                        @else
+                                            {{ $loop->iteration }}
+                                        @endif
+                                    </td>
                                     <td>{{ $brand->name }}</td>
-                                    <td>{{ $brand->slug }}</td>
+                                    <td>{{ $brand->localized_slug }}</td>
                                     <td class="text-center">
                                         <div class="d-flex justify-content-center gap-1">
                                             <a href="{{ route('admin.brands.edit', $brand->id) }}" class="btn btn-sm btn-primary"><i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i></a>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Models\Product;
 use App\Models\ProductFaq;
 use Illuminate\Http\Request;
+use App\Helpers\TranslationHelper;
 use App\Http\Controllers\Controller;
 
 class ProductFaqController extends Controller
@@ -31,10 +32,20 @@ class ProductFaqController extends Controller
             'answer' => 'required|string',
         ]);
 
+        $question = [
+            'en' => $request->question,
+            'ar' => TranslationHelper::translateToArabic($request->question),
+        ];
+
+        $answer = [
+            'en' => $request->answer,
+            'ar' => TranslationHelper::translateToArabic($request->answer),
+        ];
+
         ProductFaq::create([
             'product_id' => $product_id,
-            'question' => $request->question,
-            'answer' => $request->answer,
+            'question' => $question,
+            'answer' => $answer,
         ]);
 
         return redirect()->route('admin.product.faqs.manage', $product_id)
@@ -52,6 +63,7 @@ class ProductFaqController extends Controller
     // ✅ Update FAQ
     public function update(Request $request, $faq_id)
     {
+        dd($request->all());
         $faq = ProductFaq::findOrFail($faq_id);
 
         $request->validate([
@@ -60,11 +72,18 @@ class ProductFaqController extends Controller
         ]);
 
         $faq->update([
-            'question' => $request->question,
-            'answer' => $request->answer,
+            'question' => [
+                'en' => $request->question,
+                'ar' => TranslationHelper::translateToArabic($request->question),
+            ],
+            'answer' => [
+                'en' => $request->answer,
+                'ar' => TranslationHelper::translateToArabic($request->answer),
+            ],
         ]);
 
-        return redirect()->route('admin.product.faqs.manage', $faq->product_id)
+        return redirect()
+            ->route('admin.product.faqs.manage', $faq->product_id)
             ->with('success', 'FAQ updated successfully!');
     }
 

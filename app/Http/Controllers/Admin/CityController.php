@@ -34,9 +34,9 @@ class CityController extends Controller
      */
     public function store(Request $request)
     {
-        $data = $request->validate(['state_id'=>'required|exists:states,id','name'=>'required|string']);
+        $data = $request->validate(['state_id' => 'required|exists:states,id', 'name' => 'required|string']);
         City::create($data);
-        return redirect()->route('admin.cities.index')->with('success','City created');
+        return redirect()->route('admin.cities.index')->with('success', 'City created');
     }
 
     /**
@@ -53,7 +53,13 @@ class CityController extends Controller
     public function edit(City $city)
     {
         $countries = Country::orderBy('name')->get();
-        return view('admin-panel.cities.edit', compact('city','countries'));
+
+        // Load all states of the selected country (or all if not set)
+        $states = $city->state
+            ? State::where('country_id', $city->state->country_id)->orderBy('name')->get()
+            : collect(); // empty collection if no state yet
+
+        return view('admin-panel.cities.edit', compact('city', 'countries', 'states'));
     }
 
     /**
@@ -61,9 +67,9 @@ class CityController extends Controller
      */
     public function update(Request $request, City $city)
     {
-        $data = $request->validate(['state_id'=>'required|exists:states,id','name'=>'required|string']);
+        $data = $request->validate(['state_id' => 'required|exists:states,id', 'name' => 'required|string']);
         $city->update($data);
-        return redirect()->route('admin.cities.index')->with('success','City updated');
+        return redirect()->route('admin.cities.index')->with('success', 'City updated');
     }
 
     /**
@@ -72,6 +78,6 @@ class CityController extends Controller
     public function destroy(City $city)
     {
         $city->delete();
-        return back()->with('success','City deleted');
+        return back()->with('success', 'City deleted');
     }
 }

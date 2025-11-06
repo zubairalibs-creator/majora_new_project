@@ -5,7 +5,7 @@
         <table class="table table-bordered table-hover align-middle">
             <thead class="table-dark">
                 <tr>
-                    <th>#</th>
+                    <th>{{ __('changed_lang.id') }}</th>
                     <th>{{ __('changed_lang.name') }}</th>
                     <th>{{ __('changed_lang.email') }}</th>
                     <th>{{ __('changed_lang.phone') }}</th>
@@ -13,13 +13,19 @@
                     <th>{{ __('changed_lang.total_spent') }}</th>
                     <th>{{ __('changed_lang.joined') }}</th>
                     <th>{{ __('changed_lang.action') }}
-</th>
+                    </th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($customers as $customer)
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
+                        <td>
+                            @if(App::getLocale() == 'ar')
+                                {{ arabic_number($loop->iteration) }}
+                            @else
+                                {{ $loop->iteration }}
+                            @endif
+                        </td>
                         <td>{{ $customer->name }}</td>
                         <td>{{ $customer->email }}</td>
                         <td>{{ $customer->detail->phone ?? '-' }}</td>
@@ -28,7 +34,7 @@
                         <td>{{ $customer->created_at->format('d M Y') }}</td>
                         <td>
                             <a href="{{ route('admin.customers.orders', $customer->id) }}" class="btn btn-sm btn-primary">
-                               {{ __('changed_lang.view_orders') }}
+                                {{ __('changed_lang.view_orders') }}
 
                             </a>
                         </td>

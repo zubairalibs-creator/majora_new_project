@@ -11,7 +11,8 @@
 
             <div class="card-body px-4 pt-3 pb-4">
                 <div class="d-flex justify-content-end mb-3">
-                    <a href="{{ route('admin.category.create') }}" class="btn btn-dark btn-sm">{{ __('changed_lang.add_more') }}</a>
+                    <a href="{{ route('admin.category.create') }}"
+                        class="btn btn-dark btn-sm">{{ __('changed_lang.add_more') }}</a>
                 </div>
 
                 <div class="table-responsive">
@@ -29,13 +30,21 @@
                         <tbody>
                             @forelse ($categories as $key => $category)
                                 <tr>
-                                    <td>{{ $key + 1 }}</td>
+                                    <td>
+                                        @if(app()->getLocale() == 'ar')
+                                            {{ \App\Helpers\TranslationHelper::arabicNumber($key + 1) }}
+                                        @else
+                                            {{ $key + 1 }}
+                                        @endif
+                                    </td>
 
                                     <td>
                                         @if ($category->image)
-                                            <img src="{{ asset('uploads/categories/' . $category->image) }}" alt="Category Image" class="rounded" width="60" height="60">
+                                            <img src="{{ asset('uploads/categories/' . $category->image) }}"
+                                                alt="Category Image" class="rounded" width="60" height="60">
                                         @else
-                                            <img src="{{ asset('assets/images/no-image.png') }}" alt="No Image" class="rounded" width="60" height="60">
+                                            <img src="{{ asset('assets/images/no-image.png') }}" alt="No Image" class="rounded"
+                                                width="60" height="60">
                                         @endif
                                     </td>
 
@@ -52,11 +61,13 @@
                                     </td>
 
                                     <td class="text-center">
-                                        <a href="{{ route('admin.category.edit', $category->id) }}" class="btn btn-sm btn-primary">
+                                        <a href="{{ route('admin.category.edit', $category->id) }}"
+                                            class="btn btn-sm btn-primary">
                                             <i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i>
                                         </a>
 
-                                        <form action="{{ route('admin.category.destroy', $category->id) }}" method="POST" class="d-inline">
+                                        <form action="{{ route('admin.category.destroy', $category->id) }}" method="POST"
+                                            class="d-inline">
                                             @csrf
                                             @method('DELETE')
                                             <button onclick="return confirm('Are you sure?')" class="btn btn-sm btn-danger">
@@ -65,14 +76,18 @@
                                         </form>
 
                                         @if ($category->status == 1)
-                                            <a href="{{ route('admin.category.status_change', $category->id) }}" class="btn btn-sm btn-warning">  {{ __('changed_lang.deactivate') }} </a>
+                                            <a href="{{ route('admin.category.status_change', $category->id) }}"
+                                                class="btn btn-sm btn-warning"> {{ __('changed_lang.deactivate') }} </a>
                                         @else
-                                            <a href="{{ route('admin.category.status_change', $category->id) }}" class="btn btn-sm btn-success">{{ __('changed_lang.activate') }}</a>
+                                            <a href="{{ route('admin.category.status_change', $category->id) }}"
+                                                class="btn btn-sm btn-success">{{ __('changed_lang.activate') }}</a>
                                         @endif
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="6" class="text-center text-muted py-3">No categories found.</td></tr>
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-3">No categories found.</td>
+                                </tr>
                             @endforelse
                         </tbody>
                     </table>

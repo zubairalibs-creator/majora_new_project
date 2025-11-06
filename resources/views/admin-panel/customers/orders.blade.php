@@ -12,7 +12,7 @@
         <table class="table table-bordered table-hover align-middle">
             <thead class="table-dark">
                 <tr>
-                    <th>#</th>
+                    <th>{{ __('changed_lang.id') }}</th>
                     <th>{{ __('changed_lang.order_id') }}</th>
                     <th>{{ __('changed_lang.status') }}</th>
                     <th>{{ __('changed_lang.total') }}</th>
@@ -22,7 +22,13 @@
             <tbody>
                 @forelse ($orders as $order)
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
+                        <td>
+                            @if(App::getLocale() == 'ar')
+                                {{ arabic_number($loop->iteration) }}
+                            @else
+                                {{ $loop->iteration }}
+                            @endif
+                        </td>
                         <td>{{ $order->id }}</td>
                         <td>{{ ucfirst($order->status) }}</td>
                         <td>${{ number_format($order->total, 2) }}</td>
@@ -36,6 +42,7 @@
             </tbody>
         </table>
 
-        <a href="{{ route('admin.customers.index') }}" class="btn btn-dark mt-3">{{ __('changed_lang.back_to_customers') }}</a>
+        <a href="{{ route('admin.customers.index') }}"
+            class="btn btn-dark mt-3">{{ __('changed_lang.back_to_customers') }}</a>
     </div>
 </x-app-layout>

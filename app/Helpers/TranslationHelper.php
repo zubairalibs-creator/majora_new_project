@@ -8,7 +8,8 @@ class TranslationHelper
 {
     public static function translateToArabic($text)
     {
-        if (empty($text)) return ['en' => null, 'ar' => null];
+        if (empty($text))
+            return ['en' => null, 'ar' => null];
 
         // Detect if input already contains Arabic characters
         if (preg_match('/[\x{0600}-\x{06FF}]/u', $text)) {
@@ -30,5 +31,27 @@ class TranslationHelper
             'en' => $text,
             'ar' => $translated,
         ];
+    }
+
+    /**
+     * Convert English digits (0-9) to Arabic numerals.
+     */
+    public static function arabicNumber($number)
+    {
+        $western = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        $eastern = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        return str_replace($western, $eastern, (string) $number);
+    }
+
+    /**
+     * Convert text to Arabic slug (replace spaces with hyphens, keep Arabic letters)
+     */
+    public static function convertToSlugArabic($text)
+    {
+        // Remove unwanted characters except Arabic letters and numbers
+        $slug = preg_replace('/[^\p{Arabic}0-9\s]/u', '', $text);
+        // Replace spaces with hyphens
+        $slug = preg_replace('/\s+/u', '-', $slug);
+        return $slug;
     }
 }

@@ -10,17 +10,6 @@
             </div>
             <div class="card-body px-0 pb-2">
                 <div class="table-responsive p-3">
-
-                    @if (session('success'))
-                        <div class="alert alert-success alert-dismissible fade show">{{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    @endif
-                    @if (session('cancel'))
-                        <div class="alert alert-danger alert-dismissible fade show">{{ session('cancel') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    @endif
                     @if ($errors->any())
                         <div class="alert alert-danger alert-dismissible fade show">
                             <ul class="mb-0">
@@ -40,7 +29,7 @@
                             <div class="col-md-6 mb-3">
                                 <label>{{ __('changed_lang.parent_category') }}</label>
                                 <select name="parent_id" class="form-control">
-                                    <option value="">-- None (Main Category) --</option>
+                                    <option value="">{{ __('changed_lang.none_main_category') }}</option>
                                     @foreach($categories as $cat)
                                         <option value="{{ $cat->id }}"
                                             {{ (old('parent_id', $category->parent_id) == $cat->id) ? 'selected' : '' }}>
@@ -51,7 +40,7 @@
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>{{ __('changed_lang.category') }} <span class="text-danger">*</span></label>
+                                <label>{{ __('changed_lang.category') }}  <span class="text-danger">*</span></label>
                                 <input type="text"
                                        name="category"
                                        value="{{ old('category', $category->category) }}"

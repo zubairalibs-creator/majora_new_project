@@ -74,7 +74,7 @@
                                 <input type="file" name="image" class="form-control @error('image') is-invalid @enderror"
                                     accept="image/*" onchange="previewImage(event)">
                                 @error('image')<span class="invalid-feedback">{{ $message }}</span>@enderror
-                                <img id="imagePreview" src="#" alt="Image Preview" style="max-height:150px; display:none; margin-top:10px;">
+                                <img id="imagePreview" src="#" alt="{{ __('changed_lang.category_image') }}" style="max-height:150px; display:none; margin-top:10px;">
                             </div>
                         </div>
 

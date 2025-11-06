@@ -24,20 +24,28 @@
                         </thead>
                         <tbody>
                             @forelse ($reviews as $review)
-                            <tr id="review-{{ $review->id }}">
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $review->user->name ?? 'Guest' }}</td>
-                                <td>{{ $review->rating }} ⭐</td>
-                                <td>{{ $review->review }}</td>
-                                <td>{{ $review->product->title }}</td> <!-- product name -->
-                                <td>
-                                    <button class="btn btn-sm btn-danger delete-review-btn" data-id="{{ $review->id }}"><i class="bi bi-trash" style="font-size: 1rem; line-height: 1;"></i></button>
-                                </td>
-                            </tr>
+                                <tr id="review-{{ $review->id }}">
+                                    <td>
+                                        @if(App::getLocale() == 'ar')
+                                            {{ arabic_number($loop->iteration) }}
+                                        @else
+                                            {{ $loop->iteration }}
+                                        @endif
+                                    </td>
+                                    <td>{{ $review->user->name ?? 'Guest' }}</td>
+                                    <td>{{ $review->rating }} ⭐</td>
+                                    <td>{{ $review->review }}</td>
+                                    <td>{{ $review->product->title }}</td> <!-- product name -->
+                                    <td>
+                                        <button class="btn btn-sm btn-danger delete-review-btn"
+                                            data-id="{{ $review->id }}"><i class="bi bi-trash"
+                                                style="font-size: 1rem; line-height: 1;"></i></button>
+                                    </td>
+                                </tr>
                             @empty
-                            <tr>
-                                <td colspan="6" class="text-center">{{ __('changed_lang.no_reviews_found') }}</td>
-                            </tr>
+                                <tr>
+                                    <td colspan="6" class="text-center">{{ __('changed_lang.no_reviews_found') }}</td>
+                                </tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -51,7 +59,7 @@
     <script>
         document.querySelectorAll('.delete-review-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                if(!confirm('Are you sure to delete this review?')) return;
+                if (!confirm('Are you sure to delete this review?')) return;
                 const reviewId = btn.dataset.id;
 
                 fetch(`/admin/product/reviews/${reviewId}`, {
@@ -61,10 +69,10 @@
                         'Accept': 'application/json'
                     }
                 }).then(res => res.json())
-                  .then(data => {
-                      alert(data.message);
-                      document.getElementById('review-' + reviewId).remove();
-                  });
+                    .then(data => {
+                        alert(data.message);
+                        document.getElementById('review-' + reviewId).remove();
+                    });
             });
         });
     </script>

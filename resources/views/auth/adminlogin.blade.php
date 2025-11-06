@@ -12,8 +12,8 @@
 
     body {
       background-color: #f5d8ca;
-      font-family: 'Cormorant SC', serif;
-      padding: 20px;
+      /* font-family: 'Cormorant SC', serif; */
+      /* padding: 20px; */
     }
 
     /* ✅ Center only login section, not entire body */

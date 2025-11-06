@@ -67,4 +67,20 @@ class Brand extends Model
 
         return $value;
     }
+
+    /**
+     * Get the slug based on current locale
+     */
+    public function getLocalizedSlugAttribute()
+    {
+        $locale = App::getLocale();
+
+        if ($locale === 'ar') {
+            // Arabic slug via helper
+            return TranslationHelper::convertToSlugArabic($this->name);
+        }
+
+        // Default English slug from DB
+        return $this->slug;
+    }
 }
