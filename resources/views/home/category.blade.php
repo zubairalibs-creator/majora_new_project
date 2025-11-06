@@ -25,41 +25,7 @@
         #products-container.loading > * { opacity: 0.5; }
 
 
- .custom-select {
-    width: 200px;
-    background: #fff;
-    color: #000;
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    position: relative;
-    user-select: none;
-}
-
-.custom-select .selected {
-    color: #000;
-}
-
-.custom-options {
-    position: absolute;
-    width: 100%;
-    left: 0;
-    top: 100%;
-    
-    background: #000;
-    color: #fff;
-    padding: 0;
-    list-style: none;
-    border-radius: 6px;
-    overflow: hidden;
-    z-index: 999;
-}
-
-.custom-options li {
-    padding: 8px 12px;
-    cursor: pointer;
-}
-
+ 
 
 
     </style>
@@ -215,30 +181,15 @@
                             @elseif(isset($category)) {{ $category->category }}
                             @else {{ __('changed_lang.all_categories') }} @endif
                         </h5>
-                      <div class="d-flex align-items-center gap-2 position-relative">
-                        <p class="mb-0">
-                            {{ __('changed_lang.showing') }} {{ $products->count() }} {{ __('changed_lang.products') }}
-                        </p>
-
-                        <div class="custom-select" id="sortSelectBox">
-                            <div class="selected">
-                                {{ request('sort')=='low_high' ? __('changed_lang.low_high') :
-                                (request('sort')=='high_low' ? __('changed_lang.high_low') :
-                                (request('sort')=='newest' ? __('changed_lang.newest') : __('changed_lang.most_popular')))
-                                }}
-                            </div>
-                            <ul class="custom-options d-none">
-                                <li data-value="">{{ __('changed_lang.most_popular') }}</li>
-                                <li data-value="low_high">{{ __('changed_lang.low_high') }}</li>
-                                <li data-value="high_low">{{ __('changed_lang.high_low') }}</li>
-                                <li data-value="newest">{{ __('changed_lang.newest') }}</li>
-                            </ul>
+                        <div class="d-flex align-items-center gap-2">
+                            <p class="mb-0">{{ __('changed_lang.showing') }} {{ $products->count() }} {{ __('changed_lang.products') }}</p>
+                            <select class="form-select form-select-sm" id="sortSelect" style="max-width: 200px; ">
+                                <option value="">{{ __('changed_lang.most_popular') }}</option>
+                                <option value="low_high" {{ request('sort')=='low_high'?'selected':'' }}> {{ __('changed_lang.low_high') }}</option>
+                                <option value="high_low" {{ request('sort')=='high_low'?'selected':'' }}>  {{ __('changed_lang.high_low') }}</option>
+                                <option value="newest" {{ request('sort')=='newest'?'selected':'' }}>{{ __('changed_lang.newest') }}</option>
+                            </select>
                         </div>
-
-                        <!-- Hidden input to submit value -->
-                        <input type="hidden" name="sort" id="sortInput" value="{{ request('sort') }}">
-                    </div>
-
                     </div>
 
                     <!-- PRODUCTS GRID (AJAX TARGET) -->
@@ -371,33 +322,6 @@
 
         updatePrice();
     });
-
-
-   const box = document.getElementById('sortSelectBox');
-const selected = box.querySelector('.selected');
-const optionList = box.querySelector('.custom-options');
-const input = document.getElementById('sortInput');
-
-box.addEventListener('click', () => {
-    optionList.classList.toggle('d-none');
-});
-
-// ✅ Option click
-optionList.querySelectorAll('li').forEach(li => {
-    li.addEventListener('click', () => {
-        selected.innerText = li.innerText;
-        input.value = li.getAttribute('data-value');
-        optionList.classList.add('d-none');
-        document.getElementById('sortInput').form?.submit();
-    });
-});
-
-// ✅ Cursor bahir jate hi dropdown close
-box.addEventListener('mouseleave', () => {
-    optionList.classList.add('d-none');
-});
-
-
     </script>
 </body>
 </html>
