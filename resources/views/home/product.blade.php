@@ -165,7 +165,7 @@
         border:1px solid #3c2f2f; border-radius:30px; background:transparent;
         padding:10px 15px; font-size:.95rem;
     }
-     .large-img { border-radius:10px; width:100%; max-height:500px; object-fit:cover; }
+     .large-img { border-radius:10px; width:100%; height:500px !important; object-fit:cover; }
     .small-images img {
         border-radius:10px; cursor:pointer; transition:transform .3s;
         height:155px !important; width:100% !important; object-fit:cover;
