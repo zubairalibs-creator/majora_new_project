@@ -30,4 +30,19 @@
             </form>
         </div>
     </div>
+
+    <script>
+        tinymce.init({
+            selector: '#answer',
+            setup: function (editor) {
+                editor.on('change', function () {
+                    tinymce.triggerSave();
+                });
+            }
+        });
+
+        $('form').on('submit', function () {
+            tinymce.triggerSave();
+        });
+    </script>
 </x-app-layout>

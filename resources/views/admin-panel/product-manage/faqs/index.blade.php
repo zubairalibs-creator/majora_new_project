@@ -40,7 +40,7 @@
                                         @endif
                                     </td>
                                     <td>{{ $faq->question }}</td>
-                                    <td>{{ $faq->answer }}</td>
+                                    <td>{!! $faq->answer !!}</td>
                                     <td class="text-center">
                                         <div class="d-flex justify-content-center gap-1">
                                             <a href="{{ route('admin.product.faqs.edit', $faq->id) }}" class="btn btn-sm btn-primary">

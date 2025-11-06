@@ -18,13 +18,16 @@
 
                 <ul class="nav nav-tabs" id="settingsTab" role="tablist">
                     <li class="nav-item">
-                        <a class="nav-link active" data-bs-toggle="tab" href="#profileTab">{{ __('changed_lang.profile_info') }}</a>
+                        <a class="nav-link active" data-bs-toggle="tab"
+                            href="#profileTab">{{ __('changed_lang.profile_info') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="tab" href="#passwordTab">{{ __('changed_lang.change_password') }}</a>
+                        <a class="nav-link" data-bs-toggle="tab"
+                            href="#passwordTab">{{ __('changed_lang.change_password') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" data-bs-toggle="tab" href="#addressTab">{{ __('changed_lang.address_location') }}</a>
+                        <a class="nav-link" data-bs-toggle="tab"
+                            href="#addressTab">{{ __('changed_lang.address_location') }}</a>
                     </li>
                 </ul>
 
@@ -52,24 +55,26 @@
                                 <div class="col-md-6 mb-3">
                                     <label>{{ __('changed_lang.phone') }}</label>
                                     <input type="text" name="phone" class="form-control"
-                                        value="{{ old('phone', optional(auth()->user()->details)->phone) }}">
+                                        value="{{ \App\Helpers\TranslationHelper::arabicNumber(old('phone', optional(auth()->user()->details)->phone)) }}">
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label>{{ __('changed_lang.date_of_birth') }}</label>
                                     <input type="date" name="dob" class="form-control"
-                                        value="{{ old('dob', optional(auth()->user()->details)->dob) }}">
+                                        value="{{ \App\Helpers\TranslationHelper::arabicNumber(old('dob', optional(auth()->user()->details)->dob)) }}">
                                 </div>
                             </div>
 
                             <div class="mb-3">
                                 <label>{{ __('changed_lang.about') }}</label>
-                                <textarea name="about" class="form-control" rows="3" placeholder="Tell something about yourself...">{{ old('about', optional(auth()->user()->details)->about) }}</textarea>
+                                <textarea name="about" class="form-control" rows="3"
+                                    placeholder="Tell something about yourself...">{{ old('about', optional(auth()->user()->details)->about) }}</textarea>
                             </div>
 
                             {{-- ============= Profile Picture ============= --}}
                             <div class="mb-3">
                                 <label>{{ __('changed_lang.profile_picture') }}</label>
-                                <input type="file" name="profile_image" class="form-control" onchange="previewImage(event)">
+                                <input type="file" name="profile_image" class="form-control"
+                                    onchange="previewImage(event)">
 
                                 @php
                                     $profileImage = optional(auth()->user()->detail)->profile_image;
@@ -78,10 +83,8 @@
                                         : asset('admin/assets/images/default-avatar.png');
                                 @endphp
 
-                                <img id="imagePreview"
-                                     src="{{ $profilePath }}"
-                                     alt="Profile Image"
-                                     style="max-height:120px; margin-top:10px; border-radius:10px;">
+                                <img id="imagePreview" src="{{ $profilePath }}" alt="Profile Image"
+                                    style="max-height:120px; margin-top:10px; border-radius:10px;">
                             </div>
 
                             <button type="submit" class="btn btn-dark">{{ __('changed_lang.save_changes') }}</button>
@@ -122,21 +125,23 @@
 
                             <div class="mb-3">
                                 <label>{{ __('changed_lang.address') }}</label>
-                                <textarea name="address" class="form-control" rows="2">{{ old('address', optional(auth()->user()->details)->address) }}</textarea>
+                                <textarea name="address" class="form-control"
+                                    rows="2">{{ old('address', optional(auth()->user()->details)->address) }}</textarea>
                             </div>
 
                             <div class="mb-3">
                                 <label>{{ __('changed_lang.address_2') }}</label>
-                                <textarea name="address2" class="form-control" rows="2">{{ old('address2', optional(auth()->user()->details)->address2) }}</textarea>
+                                <textarea name="address2" class="form-control"
+                                    rows="2">{{ old('address2', optional(auth()->user()->details)->address2) }}</textarea>
                             </div>
 
                             <div class="row">
                                 <div class="col-md-4 mb-3">
                                     <label>{{ __('changed_lang.country') }}</label>
                                     <select name="country_id" id="countrySelect" class="form-control">
-                                        <option value="">Select Country</option>
+                                        <option value="">{{ __('changed_lang.select_country') }}</option>
                                         @foreach($countries as $country)
-                                            <option value="{{ $country->id }}" {{ optional(auth()->user()->details)->country_id == $country->id ? 'selected' : '' }}>
+                                            <option value="{{ $country->id }}" {{ optional(auth()->user()->detail)->country_id == $country->id ? 'selected' : '' }}>
                                                 {{ $country->name }}
                                             </option>
                                         @endforeach
@@ -146,14 +151,14 @@
                                 <div class="col-md-4 mb-3">
                                     <label>{{ __('changed_lang.state') }}</label>
                                     <select name="state_id" id="stateSelect" class="form-control">
-                                        <option value="">Select State</option>
+                                        <option value="">{{ __('changed_lang.select_state') }}</option>
                                     </select>
                                 </div>
 
                                 <div class="col-md-4 mb-3">
                                     <label>{{ __('changed_lang.city') }}</label>
                                     <select name="city_id" id="citySelect" class="form-control">
-                                        <option value="">Select City</option>
+                                        <option value="">{{ __('changed_lang.select_city') }}</option>
                                     </select>
                                 </div>
                             </div>
@@ -161,11 +166,11 @@
                             <div class="mb-3">
                                 <label>{{ __('changed_lang.zip_code') }}</label>
                                 <input type="text" name="zip_code" class="form-control"
-                                       value="{{ old('zip_code', optional(auth()->user()->details)->zip_code) }}">
+                                    value="{{ \App\Helpers\TranslationHelper::arabicNumber(old('zip_code', optional(auth()->user()->details)->zip_code)) }}">
                             </div>
 
                             <button type="submit" class="btn btn-dark">{{ __('changed_lang.update_address') }}
-</button>
+                            </button>
                         </form>
                     </div>
                 </div>
@@ -183,39 +188,39 @@
 
         const states = @json(App\Models\State::all());
         const cities = @json(App\Models\City::all());
-        const selectedStateId = @json(optional(auth()->user()->details)->state_id);
-        const selectedCityId = @json(optional(auth()->user()->details)->city_id);
+        const currentLang = "{{ app()->getLocale() }}"; // detect language (en/ar)
 
-        document.getElementById('countrySelect').addEventListener('change', function() {
+        document.getElementById('countrySelect').addEventListener('change', function () {
             const countryId = this.value;
             const stateSelect = document.getElementById('stateSelect');
-            stateSelect.innerHTML = '<option value="">Select State</option>';
+            stateSelect.innerHTML = `<option value="">${currentLang === 'ar' ? 'اختر الولاية' : 'Select State'}</option>`;
 
             states.filter(s => s.country_id == countryId).forEach(s => {
                 const option = document.createElement('option');
                 option.value = s.id;
-                option.textContent = s.name;
-                if (selectedStateId == s.id) option.selected = true;
+                option.textContent = s.name?.[currentLang] || s.name?.en || s.name;
+                if ({{ optional(auth()->user()->detail)->state_id ?? 'null' }} == s.id) option.selected = true;
                 stateSelect.appendChild(option);
             });
 
-            stateSelect.dispatchEvent(new Event('change'));
+            stateSelect.dispatchEvent(new Event('change')); // populate cities
         });
 
-        document.getElementById('stateSelect').addEventListener('change', function() {
+        document.getElementById('stateSelect').addEventListener('change', function () {
             const stateId = this.value;
             const citySelect = document.getElementById('citySelect');
-            citySelect.innerHTML = '<option value="">Select City</option>';
+            citySelect.innerHTML = `<option value="">${currentLang === 'ar' ? 'اختر المدينة' : 'Select City'}</option>`;
 
             cities.filter(c => c.state_id == stateId).forEach(c => {
                 const option = document.createElement('option');
                 option.value = c.id;
-                option.textContent = c.name;
-                if (selectedCityId == c.id) option.selected = true;
+                option.textContent = c.name?.[currentLang] || c.name?.en || c.name;
+                if ({{ optional(auth()->user()->detail)->city_id ?? 'null' }} == c.id) option.selected = true;
                 citySelect.appendChild(option);
             });
         });
 
+        // Trigger on page load
         document.getElementById('countrySelect').dispatchEvent(new Event('change'));
     </script>
 </x-app-layout>

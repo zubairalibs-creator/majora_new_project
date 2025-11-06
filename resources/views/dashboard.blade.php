@@ -223,85 +223,124 @@
                 beginAtZero: true,
                 ticks: {
                   @if($isArabic)
-                                    callback: function (value) {
+                                                callback: function (value) {
                       const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
                       return value.toString().replace(/\d/g, d => arabicDigits[d]);
                     }
                   @endif
-                          }
-                      }
-                  }
-              }
-          });
+                                }
+                            }
+                        }
+                    }
+                });
       </script>
 
       {{-- ✅ USER DASHBOARD --}}
     @else
+      {{-- USER DASHBOARD --}}
       <div class="row g-3 mb-4">
         <div class="col-md-3">
           <div class="card shadow-sm border-0">
             <div class="card-body">
               <p class="text-muted mb-1">{{ __('changed_lang.total_orders') }}</p>
-              <h3 class="fw-bold">{{ $totalOrders }}</h3>
+              <h3 class="fw-bold">
+                {{ $isArabic ? arabic_number($totalOrders) : $totalOrders }}
+              </h3>
             </div>
           </div>
         </div>
+
         <div class="col-md-3">
           <div class="card shadow-sm border-0">
             <div class="card-body">
               <p class="text-muted mb-1">{{ __('changed_lang.pending_orders') }}</p>
-              <h3 class="fw-bold text-warning">{{ $pendingOrders }}</h3>
+              <h3 class="fw-bold text-warning">
+                {{ $isArabic ? arabic_number($pendingOrders) : $pendingOrders }}
+              </h3>
             </div>
           </div>
         </div>
+
         <div class="col-md-3">
           <div class="card shadow-sm border-0">
             <div class="card-body">
               <p class="text-muted mb-1">{{ __('changed_lang.completed_orders') }}</p>
-              <h3 class="fw-bold text-success">{{ $completedOrders }}</h3>
+              <h3 class="fw-bold text-success">
+                {{ $isArabic ? arabic_number($completedOrders) : $completedOrders }}
+              </h3>
             </div>
           </div>
         </div>
+
         <div class="col-md-3">
           <div class="card shadow-sm border-0">
             <div class="card-body">
               <p class="text-muted mb-1">{{ __('changed_lang.total_spent') }}</p>
-              <h3 class="fw-bold">${{ number_format($totalSpent, 2) }}</h3>
+              <h3 class="fw-bold d-flex align-items-center gap-2">
+                <img src="{{ asset('images/dirham.jpg') }}" width="28" alt="AED">
+                {{ $isArabic ? arabic_number(number_format($totalSpent, 2)) : number_format($totalSpent, 2) }}
+              </h3>
             </div>
           </div>
         </div>
       </div>
 
-      {{-- User Order History --}}
+      {{-- Recent Orders Table --}}
       <div class="card shadow-sm border-0">
         <div class="card-body">
           <h6 class="fw-semibold mb-3">{{ __('changed_lang.your_recent_orders') }}</h6>
-          <table class="table table-striped table-bordered align-middle">
-            <thead class="table-dark">
-              <tr>
-                <th>{{ __('changed_lang.order_id') }}</th>
-                <th>{{ __('changed_lang.status') }}</th>
-                <th>{{ __('changed_lang.total') }}</th>
-                <th>{{ __('changed_lang.date') }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              @foreach($userOrders as $order)
+          <div class="table-responsive">
+            <table class="table table-striped align-middle">
+              <thead class="table-dark">
                 <tr>
-                  <td>#{{ $order->id }}</td>
-                  <td>
-                    <span
-                      class="badge
-                          {{ $order->status == 'completed' ? 'bg-success' : ($order->status == 'pending' ? 'bg-warning text-dark' : 'bg-secondary') }}">
-                      {{ ucfirst($order->status) }}
-                    </span>
-                  </td>
-                  <td>${{ number_format($order->total_amount, 2) }}</td>
-                  <td>{{ $order->created_at->format('d M, Y') }}</td>
+                  <th>#</th>
+                  <th>{{ __('changed_lang.order_id') }}</th>
+                  <th>{{ __('changed_lang.status') }}</th>
+                  <th>{{ __('changed_lang.total') }}</th>
+                  <th>{{ __('changed_lang.date') }}</th>
                 </tr>
-              @endforeach
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                @forelse($userOrders as $index => $order)
+                          @php
+                            $statusAr = [
+                              'pending' => 'قيد الانتظار',
+                              'completed' => 'مكتمل',
+                              'cancelled' => 'ملغى'
+                            ];
+                            $date = $order->created_at;
+                            $arabicDate = $isArabic
+                              ? arabic_number($date->format('d')) . ' ' .
+                              ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][$date->month - 1] . ' ' .
+                              arabic_number($date->format('Y'))
+                              : $date->format('d M Y');
+                          @endphp
+                          <tr>
+                            <td>{{ $isArabic ? arabic_number($index + 1) : $index + 1 }}</td>
+                            <td><strong>{{ $order->order_number ?? 'ORD-' . $order->id }}</strong></td>
+                            <td>
+                              <span class="badge 
+                                {{ $order->status == 'completed' ? 'bg-success' :
+                                ($order->status == 'pending' ? 'bg-warning text-dark' : 'bg-danger') }}">
+                                {{ $isArabic ? ($statusAr[$order->status] ?? 'غير معروف') : ucfirst($order->status) }}
+                              </span>
+                            </td>
+                            <td>
+                              <img src="{{ asset('images/dirham.jpg') }}" width="18" alt="AED">
+                              {{ $isArabic ? arabic_number(number_format($order->total_amount, 2)) : number_format($order->total_amount, 2) }}
+                            </td>
+                            <td>{{ $arabicDate }}</td>
+                          </tr>
+                @empty
+                  <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                      {{ __('changed_lang.no_orders_yet') }}
+                    </td>
+                  </tr>
+                @endforelse
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     @endif

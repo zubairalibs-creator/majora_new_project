@@ -27,7 +27,13 @@
                         <tbody>
                             @forelse ($cities as $key => $city)
                                 <tr>
-                                    <td>{{ $key + 1 }}</td>
+                                    <td>
+                                        @if(app()->getLocale() == 'ar')
+                                            {{ \App\Helpers\TranslationHelper::arabicNumber($key + 1) }}
+                                        @else
+                                            {{ $key + 1 }}
+                                        @endif
+                                    </td>
                                     <td>{{ $city->name }}</td>
                                     <td>{{ $city->state->name ?? '—' }}</td>
                                     <td>{{ $city->state->country->name ?? '—' }}</td>

@@ -13,7 +13,8 @@
             <div class="card-body px-4 pt-3 pb-4">
                 <!-- Add New Coupon Button -->
                 <div class="d-flex justify-content-end mb-3">
-                    <a href="{{ route('admin.coupons.create') }}" class="btn btn-dark btn-sm">{{ __('changed_lang.add_more') }}</a>
+                    <a href="{{ route('admin.coupons.create') }}"
+                        class="btn btn-dark btn-sm">{{ __('changed_lang.add_more') }}</a>
                 </div>
 
                 <!-- Coupons Table -->
@@ -31,43 +32,83 @@
                         <tbody>
                             @forelse ($coupons as $key => $coupon)
                                 <tr>
-                                    <td>{{ $key + 1 }}</td>
+                                    <td>
+                                        @if(app()->getLocale() == 'ar')
+                                            {{ \App\Helpers\TranslationHelper::arabicNumber($key + 1) }}
+                                        @else
+                                            {{ $key + 1 }}
+                                        @endif
+                                    </td>
                                     <td>{{ $coupon->promo_code }}</td>
-                                    <td>{{ $coupon->discount }}%</td>
+                                    <td>
+                                        @if(app()->getLocale() == 'ar')
+                                            {{ \App\Helpers\TranslationHelper::arabicNumber($coupon->discount) }}%
+                                        @else
+                                            {{ $coupon->discount }}%
+                                        @endif
+                                    </td>
                                     <td>
                                         @if ($coupon->status == 1)
-                                            <span class="badge bg-success">Active</span>
+                                            <span class="badge bg-success">
+                                                @if(app()->getLocale() == 'ar')
+                                                    مفعل
+                                                @else
+                                                    Active
+                                                @endif
+                                            </span>
                                         @elseif ($coupon->status == 0)
-                                            <span class="badge bg-warning text-dark">{{ __('changed_lang.pending') }}</span>
+                                            <span class="badge bg-warning text-dark">
+                                                @if(app()->getLocale() == 'ar')
+                                                    معلق
+                                                @else
+                                                    {{ __('changed_lang.pending') }}
+                                                @endif
+                                            </span>
                                         @elseif ($coupon->status == 2)
-                                            <span class="badge bg-danger">{{ __('changed_lang.deactivated') }}</span>
+                                            <span class="badge bg-danger">
+                                                @if(app()->getLocale() == 'ar')
+                                                    معطل
+                                                @else
+                                                    {{ __('changed_lang.deactivated') }}
+                                                @endif
+                                            </span>
                                         @endif
                                     </td>
 
                                     <td class="text-center">
                                         <!-- Edit -->
                                         <a href="{{ route('admin.coupons.edit', $coupon->id) }}"
-                                           class="btn btn-sm btn-primary mb-1"><i class="bi bi-pencil-square" style="font-size: 1rem; line-height: 1;"></i></a>
+                                            class="btn btn-sm btn-primary mb-1"><i class="bi bi-pencil-square"
+                                                style="font-size: 1rem; line-height: 1;"></i></a>
 
                                         <!-- Delete -->
-                                        <form action="{{ route('admin.coupons.destroy', $coupon->id) }}"
-                                              method="POST" class="d-inline">
+                                        <form action="{{ route('admin.coupons.destroy', $coupon->id) }}" method="POST"
+                                            class="d-inline">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" onclick="return confirm('Are you sure?')"
-                                                    class="btn btn-sm btn-danger mb-1"><i class="bi bi-trash" style="font-size: 1rem; line-height: 1;"></i></button>
+                                                class="btn btn-sm btn-danger mb-1"><i class="bi bi-trash"
+                                                    style="font-size: 1rem; line-height: 1;"></i></button>
                                         </form>
 
                                         <!-- Status Toggle -->
                                         @if ($coupon->status == 1)
                                             <a href="{{ route('admin.coupons.status_change', $coupon->id) }}"
-                                               class="btn btn-sm btn-warning mb-1">
-                                                Deactivate
+                                                class="btn btn-sm btn-warning mb-1">
+                                                @if(app()->getLocale() == 'ar')
+                                                    تعطيل
+                                                @else
+                                                    Deactivate
+                                                @endif
                                             </a>
                                         @else
                                             <a href="{{ route('admin.coupons.status_change', $coupon->id) }}"
-                                               class="btn btn-sm btn-success mb-1">
-                                                Activate
+                                                class="btn btn-sm btn-success mb-1">
+                                                @if(app()->getLocale() == 'ar')
+                                                    تفعيل
+                                                @else
+                                                    Activate
+                                                @endif
                                             </a>
                                         @endif
                                     </td>
@@ -75,7 +116,7 @@
                             @empty
                                 <tr>
                                     <td colspan="5" class="text-center text-muted py-3">
-                                      {{ __('changed_lang.no_coupons_found') }}
+                                        {{ __('changed_lang.no_coupons_found') }}
                                     </td>
                                 </tr>
                             @endforelse

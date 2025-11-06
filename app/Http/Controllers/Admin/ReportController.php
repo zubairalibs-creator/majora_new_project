@@ -64,20 +64,37 @@ class ReportController extends Controller
             ));
         }
 
-        // ✅ If USER — show personal analytics
-        $userOrders = Order::where('user_id', $user->id)->get();
-        $totalSpent = $userOrders->sum('total_amount');
+        // USER DASHBOARD — بالکل صحیح طریقے سے
+        $userOrders = Order::where('user_id', $user->id)
+            ->orWhere('email', $user->email)           // ای میل سے بھی ڈھونڈو
+            ->orWhere('phone', $user->phone)           // فون سے بھی
+            ->orWhereNull('user_id')                   // guest آرڈرز
+            ->latest()
+            ->take(10)
+            ->get();
+
+        // اگر اب بھی خالی ہے تو order_number میں ID یا ای میل ڈھونڈو
+        if ($userOrders->isEmpty()) {
+            $userOrders = Order::where('order_number', 'like', "%{$user->id}%")
+                ->orWhere('order_number', 'like', "%{$user->email}%")
+                ->latest()
+                ->take(10)
+                ->get();
+        }
+
+        // اب یہاں سب کچھ صحیح سیٹ کرو
         $totalOrders = $userOrders->count();
         $pendingOrders = $userOrders->where('status', 'pending')->count();
         $completedOrders = $userOrders->where('status', 'completed')->count();
+        $totalSpent = $userOrders->where('status', 'completed')->sum('total_amount');
 
         return view('dashboard', compact(
             'user',
-            'totalSpent',
+            'userOrders',
             'totalOrders',
             'pendingOrders',
             'completedOrders',
-            'userOrders'
+            'totalSpent'
         ));
     }
 

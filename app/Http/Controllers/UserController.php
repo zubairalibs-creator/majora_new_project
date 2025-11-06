@@ -163,7 +163,7 @@ class UserController extends Controller
         $orders = Order::where('user_id', Auth::id())
                     ->latest()
                     ->paginate(10);
-        return view('user-panel.order.index', compact('orders'));
+        return view('user-panel.order.index', data: compact('orders'));
     }
 
     // JSON for single order (for modal)

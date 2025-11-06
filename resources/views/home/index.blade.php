@@ -776,16 +776,30 @@
       <div class="row">
         @forelse($customerReviews as $review)
           @php
-              $decodedName = json_decode($review->user_name, true);
-              $userName = is_array($decodedName)
-                  ? ($decodedName[app()->getLocale()] ?? $decodedName['en'] ?? '')
-                  : $review->user_name;
+            // Decode if JSON, otherwise use plain text
+            $decodedName = json_decode($review->user_name, true);
 
-              // Profile Image Path
-              $imagePath = $review->profile_image
-                  && file_exists(public_path('uploads/user_profile/' . $review->profile_image))
-                  ? asset('uploads/user_profile/' . $review->profile_image)
-                  : asset('images/default-avatar.png'); // fallback avatar
+            $userName = '';
+
+            if (is_array($decodedName)) {
+                $userName = $decodedName[app()->getLocale()] ?? $decodedName['en'] ?? 'Guest';
+            } elseif (!empty($review->user_name)) {
+                $userName = $review->user_name;
+            } else {
+                $userName = 'Guest';
+            }
+
+            // Profile image
+            $imagePath = !empty($review->profile_image)
+                && file_exists(public_path('uploads/user_profile/' . $review->profile_image))
+                ? asset('uploads/user_profile/' . $review->profile_image)
+                : asset('images/default-avatar.png');
+
+            // Review text
+            $decodedReview = json_decode($review->review, true);
+            $reviewText = is_array($decodedReview)
+                ? ($decodedReview[app()->getLocale()] ?? $decodedReview['en'] ?? '')
+                : $review->review;
           @endphp
           <div class="col-6 text-center">
             <div class=" review-card">
@@ -799,7 +813,7 @@
             <div class="stars" style="color:#ffc107;">
               {!! str_repeat('★', $review->rating) . str_repeat('☆', 5 - $review->rating) !!}
             </div>
-            <p>{{ $review->review }}</p>
+            <p>{{ $reviewText }}</p>
           </div>
           @empty
             <div class="col-12 text-center">
@@ -833,6 +847,24 @@
 </section>
 <!-- Testimonials -->
 <section class="testimonials">
+    @php
+    $firstTestimonial = $testimonials->first();
+
+    $decodedReview = $firstTestimonial ? json_decode($firstTestimonial->review, true) : null;
+    $reviewText = '';
+
+    if (is_array($decodedReview)) {
+        $reviewText = $decodedReview[app()->getLocale()] ?? $decodedReview['en'] ?? '';
+    } else {
+        $reviewText = $firstTestimonial->review ?? '';
+    }
+
+    // First user name decode
+    $decodedName = $firstTestimonial ? json_decode($firstTestimonial->user_name, true) : null;
+    $userName = is_array($decodedName)
+        ? ($decodedName[app()->getLocale()] ?? $decodedName['en'] ?? '')
+        : ($firstTestimonial->user_name ?? '');
+  @endphp
   <div class="container-fluid">
     <h2 class="fs-1 text-center fount mt-5">OUR TEAM</h2>
     <div class="row g-0 mt-4 shadowed-testimonial">
@@ -842,7 +874,7 @@
       <div class="col-md-6 col-12 testimonial-content">
         <h2 class="mb-5 fount">{{ __('changed_lang.customer_experiences') }}</h2>
         <div style="width: 60%;">
-          <p id="testimonial-text">"{{ __('changed_lang.loading_testimonials') }}"</p>
+          <p id="testimonial-text">{{ $reviewText }}</p>
         </div>
         <div class="indicators d-flex gap-2 mt-3" id="testimonial-dots">
           @for ($i = 0; $i < $testimonials->count(); $i++)
@@ -1000,17 +1032,25 @@
         const testimonials = [
           @foreach($testimonials as $review)
             @php
+              // Decode review text
+              $decodedReview = json_decode($review->review, true);
+              $reviewText = is_array($decodedReview)
+                  ? ($decodedReview[app()->getLocale()] ?? $decodedReview['en'] ?? '')
+                  : $review->review;
+
+              // Decode user name
               $decodedName = json_decode($review->user_name, true);
               $userName = is_array($decodedName)
                   ? ($decodedName[app()->getLocale()] ?? $decodedName['en'] ?? '')
                   : $review->user_name;
 
+              // Profile image
               $imagePath = $review->profile_image
                   && file_exists(public_path('uploads/user_profile/' . $review->profile_image))
                   ? asset('uploads/user_profile/' . $review->profile_image)
                   : asset('images/default-avatar.png');
             @endphp
-            { text: "{{ $review->review }}", img: "{{ $imagePath }}", name: "{{ $userName }}" },
+            { text: @json($reviewText), img: "{{ $imagePath }}", name: @json($userName) },
           @endforeach
         ];
 

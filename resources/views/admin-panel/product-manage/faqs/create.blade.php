@@ -14,10 +14,25 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">{{ __('changed_lang.answer') }}</label>
-                    <textarea name="answer" class="form-control" required></textarea>
+                    <textarea name="answer" id="answer" class="form-control" required></textarea>
                 </div>
                 <button type="submit" class="btn btn-success">{{ __('changed_lang.save_faq') }}</button>
             </form>
         </div>
     </div>
+
+    <script>
+    tinymce.init({
+        selector: '#answer',
+        setup: function (editor) {
+            editor.on('change', function () {
+                tinymce.triggerSave();
+            });
+        }
+    });
+
+    $('form').on('submit', function () {
+        tinymce.triggerSave();
+    });
+</script>
 </x-app-layout>

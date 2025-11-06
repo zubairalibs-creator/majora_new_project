@@ -18,9 +18,10 @@ class ProductReview extends Model
         'review',
     ];
 
-    protected $casts = [
-        'review' => 'array',
-    ];
+    // Remove cast for now, text column can't be cast to array unless it's JSON
+    // protected $casts = [
+    //     'review' => 'array',
+    // ];
 
     public function product()
     {
@@ -36,31 +37,37 @@ class ProductReview extends Model
     {
         parent::boot();
 
-        // Translate on create
         static::creating(function ($model) {
-            if (is_string($model->review)) {
-                $model->review = TranslationHelper::translateToArabic($model->review);
+            if (!empty($model->review) && is_string($model->review)) {
+                $translated = TranslationHelper::translateToArabic($model->review);
+                $model->review = json_encode([
+                    'en' => $model->review,       // original English stays
+                    'ar' => $translated['ar']     // Arabic translation
+                ]);
             }
         });
 
-        // Translate on update
         static::updating(function ($model) {
-            if (is_string($model->review)) {
-                $model->review = TranslationHelper::translateToArabic($model->review);
+            if (!empty($model->review) && is_string($model->review)) {
+                $translated = TranslationHelper::translateToArabic($model->review);
+                $model->review = json_encode([
+                    'en' => $model->review,       // keep English
+                    'ar' => $translated['ar']     // Arabic translation
+                ]);
             }
         });
     }
 
     // Automatically return value in current locale
-    public function getAttributeValue($key)
+    public function getReviewAttribute($value)
     {
-        $value = parent::getAttributeValue($key);
+        $decoded = json_decode($value, true);
 
-        if (is_array($value)) {
+        if (is_array($decoded)) {
             $locale = App::getLocale();
-            return $value[$locale] ?? $value['en'] ?? null;
+            return $decoded[$locale] ?? $decoded['en'] ?? null;
         }
 
-        return $value;
+        return $value; // fallback
     }
 }

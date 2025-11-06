@@ -54,4 +54,34 @@ class TranslationHelper
         $slug = preg_replace('/\s+/u', '-', $slug);
         return $slug;
     }
+
+    public static function translateToFullArabic($text)
+    {
+        if (empty($text)) {
+            return ['en' => null, 'ar' => null];
+        }
+
+        $tr = new GoogleTranslate();
+        $tr->setSource('en')->setTarget('ar');
+
+        try {
+            $translated = $tr->translate($text);
+        } catch (\Exception $e) {
+            $translated = $text;
+        }
+
+        // Numbers ko Arabic numerals me convert
+        $translated = self::arabicNumber($translated);
+
+        return [
+            'en' => $text,
+            'ar' => $translated,
+        ];
+    }
+
+    public static function translatePromoCode($text)
+    {
+        return self::translateToFullArabic($text);
+    }
+    
 }

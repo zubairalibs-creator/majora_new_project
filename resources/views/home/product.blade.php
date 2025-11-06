@@ -165,7 +165,7 @@
         border:1px solid #3c2f2f; border-radius:30px; background:transparent;
         padding:10px 15px; font-size:.95rem;
     }
-     .large-img { border-radius:10px; width:100%; height:500px !important; object-fit:cover; }
+     .large-img { border-radius:10px; width:100%; max-height:500px; object-fit:cover; }
     .small-images img {
         border-radius:10px; cursor:pointer; transition:transform .3s;
         height:155px !important; width:100% !important; object-fit:cover;
@@ -619,7 +619,7 @@
 
 <!-- Filter Modal -->
 <div class="modal fade" id="filterModal" tabindex="-1" style="margin: 20px !important;" >
-    <div class="modal-dialog modal-dialog-centered ">
+    <div class="modal-dialog modal-dialog-centered bg-dark">
         <div class="modal-content" style=" border: 1px solid black !important; border-radius: 15px !important;" >
             <div class="modal-header"><h5 class="fount modal-title">{{ __('changed_lang.filter_reviews') }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
             <div class="modal-body">
@@ -749,7 +749,7 @@
                 <div class="col-12">
                     <div class="faq-card p-3 border h-100" style="background:#ffe6f0;border-radius:30px;">
                         <h5 class="fount fw-bold mb-2">{{ $faq->question }}</h5>
-                        <p style="font-size:.95rem;line-height:1.4;">{{ $faq->answer }}</p>
+                        <p style="font-size:.95rem;line-height:1.4;">{!! $faq->answer !!}</p>
                     </div>
                 </div>
             @endforeach

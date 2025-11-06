@@ -32,24 +32,25 @@ class ProductFaqController extends Controller
             'answer' => 'required|string',
         ]);
 
-        $question = [
+        // Translation (English + Arabic)
+        $translatedQuestion = [
             'en' => $request->question,
             'ar' => TranslationHelper::translateToArabic($request->question),
         ];
 
-        $answer = [
+        $translatedAnswer = [
             'en' => $request->answer,
             'ar' => TranslationHelper::translateToArabic($request->answer),
         ];
 
         ProductFaq::create([
             'product_id' => $product_id,
-            'question' => $question,
-            'answer' => $answer,
+            'question' => $translatedQuestion,
+            'answer' => $translatedAnswer,
         ]);
 
         return redirect()->route('admin.product.faqs.manage', $product_id)
-            ->with('success', 'FAQ added successfully!');
+            ->with('success', 'FAQ added successfully with both languages!');
     }
 
     // ✅ Edit Page
@@ -63,28 +64,31 @@ class ProductFaqController extends Controller
     // ✅ Update FAQ
     public function update(Request $request, $faq_id)
     {
-        dd($request->all());
-        $faq = ProductFaq::findOrFail($faq_id);
-
         $request->validate([
             'question' => 'required|string',
             'answer' => 'required|string',
         ]);
 
+        $faq = ProductFaq::findOrFail($faq_id);
+
+        // Translation (English + Arabic)
+        $translatedQuestion = [
+            'en' => $request->question,
+            'ar' => TranslationHelper::translateToArabic($request->question),
+        ];
+
+        $translatedAnswer = [
+            'en' => $request->answer,
+            'ar' => TranslationHelper::translateToArabic($request->answer),
+        ];
+
         $faq->update([
-            'question' => [
-                'en' => $request->question,
-                'ar' => TranslationHelper::translateToArabic($request->question),
-            ],
-            'answer' => [
-                'en' => $request->answer,
-                'ar' => TranslationHelper::translateToArabic($request->answer),
-            ],
+            'question' => $translatedQuestion,
+            'answer' => $translatedAnswer,
         ]);
 
-        return redirect()
-            ->route('admin.product.faqs.manage', $faq->product_id)
-            ->with('success', 'FAQ updated successfully!');
+        return redirect()->route('admin.product.faqs.manage', $faq->product_id)
+            ->with('success', 'FAQ updated successfully in both languages!');
     }
 
     // ✅ Delete

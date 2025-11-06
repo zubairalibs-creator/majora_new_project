@@ -33,7 +33,13 @@
                                         @endif
                                     </td>
                                     <td>{{ $review->user->name ?? 'Guest' }}</td>
-                                    <td>{{ $review->rating }} ⭐</td>
+                                    <td>
+                                        @if(App::getLocale() == 'ar')
+                                            {{ arabic_number($review->rating) }} ⭐
+                                        @else
+                                            {{ $review->rating }} ⭐
+                                        @endif
+                                    </td>
                                     <td>{{ $review->review }}</td>
                                     <td>{{ $review->product->title }}</td> <!-- product name -->
                                     <td>
