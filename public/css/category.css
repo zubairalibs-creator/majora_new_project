@@ -174,7 +174,7 @@
 
 
     .sort-dropdown select.form-select {
-      background-color: #ffe6f0;
+      background-color: #000 !important;
       border: none;
       border-radius: 30px;
       appearance: none;
@@ -188,6 +188,13 @@
       color: #000;
       cursor: pointer;
     }
+
+    .form-select option{
+      background-color: #000 !important;
+      color: #fff !important;
+
+    }
+
 
 
     ul li {

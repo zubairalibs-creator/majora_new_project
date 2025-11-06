@@ -178,7 +178,7 @@
                         </h5>
                         <div class="d-flex align-items-center gap-2">
                             <p class="mb-0">{{ __('changed_lang.showing') }} {{ $products->count() }} {{ __('changed_lang.products') }}</p>
-                            <select class="form-select form-select-sm" id="sortSelect" style="max-width: 200px;">
+                            <select class="form-select form-select-sm" id="sortSelect" style="max-width: 200px; ">
                                 <option value="">{{ __('changed_lang.most_popular') }}</option>
                                 <option value="low_high" {{ request('sort')=='low_high'?'selected':'' }}> {{ __('changed_lang.low_high') }}</option>
                                 <option value="high_low" {{ request('sort')=='high_low'?'selected':'' }}>  {{ __('changed_lang.high_low') }}</option>
