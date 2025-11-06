@@ -1,3 +1,5 @@
+
+
 <style>
   /* ========================================
      Global Navbar Styles
@@ -84,6 +86,22 @@
     font-size: 0.85rem;
     color: white;
   }
+
+
+
+  .dropdown-menu {
+    background-color: #000 !important;
+}
+
+.dropdown-menu .dropdown-item {
+    color: #fff !important;
+}
+
+.dropdown-menu .dropdown-item:hover {
+    background-color: transparent !important;
+    color: #fff !important;
+}
+
 
  /* ========================================
    Fix: Center Logo on Large Screens
@@ -197,9 +215,9 @@
         <a class="dropdown-toggle text-white p-0" href="#" id="languageDropdownMobile" data-bs-toggle="dropdown">
           <i class="bi bi-translate" style="font-size:1.2rem;"></i>
         </a>
-        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdownMobile">
-          <li><a class="dropdown-item" href="{{ route('lang.switch', 'en') }}">English</a></li>
-          <li><a class="dropdown-item" href="{{ route('lang.switch', 'ar') }}">العربية</a></li>
+        <ul class="dropdown-menu dropdown-menu-end bg-black text-white" aria-labelledby="languageDropdownMobile">
+          <li><a class="dropdown-item text-white" href="{{ route('lang.switch', 'en') }}">English</a></li>
+          <li><a class="dropdown-item text-white" href="{{ route('lang.switch', 'ar') }}">العربية</a></li>
         </ul>
       </div>
     </div>
@@ -250,9 +268,9 @@
         <a class="dropdown-toggle text-white p-0" href="#" id="languageDropdownDesktop" data-bs-toggle="dropdown">
           <i class="bi bi-translate"></i>
         </a>
-        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdownDesktop">
-          <li><a class="dropdown-item" href="{{ route('lang.switch', 'en') }}">English</a></li>
-          <li><a class="dropdown-item" href="{{ route('lang.switch', 'ar') }}">العربية</a></li>
+        <ul class="dropdown-menu dropdown-menu-end bg-black" aria-labelledby="languageDropdownDesktop">
+          <li><a class="dropdown-item text-white" href="{{ route('lang.switch', 'en') }}">English</a></li>
+          <li><a class="dropdown-item text-white" href="{{ route('lang.switch', 'ar') }}">العربية</a></li>
         </ul>
       </div>
     </div>

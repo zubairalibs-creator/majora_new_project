@@ -173,29 +173,6 @@
     }
 
 
-    .sort-dropdown select.form-select {
-      background-color: #000 !important;
-      border: none;
-      border-radius: 30px;
-      appearance: none;
-      /* remove default arrow */
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      padding-left: 12px;
-      padding-right: 2.5rem;
-      /* space for icon */
-      height: 36px;
-      color: #000;
-      cursor: pointer;
-    }
-
-    .form-select option{
-      background-color: #000 !important;
-      color: #fff !important;
-
-    }
-
-
 
     ul li {
       font-size: 14px;

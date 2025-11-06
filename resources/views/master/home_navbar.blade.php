@@ -8,22 +8,16 @@
    .navbar{
     background: #010101;
   }
+.dropdown-menu {
+    background-color: black !important;
+    border: none !important;
+}
 
-  /* Remove hover effect on navbar links */
-  .navbar-nav .nav-link:hover,
-  .navbar-nav .nav-item:hover {
-    color: white !important;
-    background: none !important;
-    text-decoration: none !important;
-  }
 
-  /* Remove focus or active styles too */
-  .navbar-nav .nav-link:focus,
-  .navbar-nav .nav-link:active {
-    color: white !important;
-    background: none !important;
-    outline: none !important;
-  }
+
+
+
+
 
   /* Large screen font size */
   @media (min-width: 992px) {
@@ -93,7 +87,7 @@
         <a class="nav-link dropdown-toggle text-white p-0" href="#" id="languageDropdownMobile" data-bs-toggle="dropdown">
           <i class="bi bi-translate fs-5"></i>
         </a>
-        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdownMobile">
+        <ul class="dropdown-menu dropdown-menu-end bg-black text-white" aria-labelledby="languageDropdownMobile">
           <li><a class="dropdown-item" href="{{ route('lang.switch', 'en') }}">English</a></li>
           <li><a class="dropdown-item" href="{{ route('lang.switch', 'ar') }}">العربية</a></li>
         </ul>
@@ -129,7 +123,7 @@
         <a class="nav-link dropdown-toggle text-white p-0" href="#" id="languageDropdownDesktop" data-bs-toggle="dropdown">
           <i class="bi bi-translate fs-5"></i>
         </a>
-        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdownDesktop">
+        <ul class="dropdown-menu dropdown-menu-end bg-black text-white" aria-labelledby="languageDropdownDesktop">
           <li><a class="dropdown-item" href="{{ route('lang.switch', 'en') }}">English</a></li>
           <li><a class="dropdown-item" href="{{ route('lang.switch', 'ar') }}">العربية</a></li>
         </ul>
