@@ -24,7 +24,14 @@
         #products-container { min-height: 300px; }
         #products-container.loading > * { opacity: 0.5; }
 
-
+      select option{
+        background: #000;
+        color: #fff;
+      }
+      select option:hover {
+        background: #000 !important;
+      
+      }
  
 
 

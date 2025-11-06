@@ -619,7 +619,7 @@
 
 <!-- Filter Modal -->
 <div class="modal fade" id="filterModal" tabindex="-1" style="margin: 20px !important;" >
-    <div class="modal-dialog modal-dialog-centered bg-dark">
+    <div class="modal-dialog modal-dialog-centered ">
         <div class="modal-content" style=" border: 1px solid black !important; border-radius: 15px !important;" >
             <div class="modal-header"><h5 class="fount modal-title">{{ __('changed_lang.filter_reviews') }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
             <div class="modal-body">
