@@ -137,12 +137,6 @@
             </div>
         </div>
     </div>
-
-
-
-
-
-
  <!-- Newsletter Section -->
 <section class="litel py-4" style="background-color: #ffe6f0;">
   <div class="container">

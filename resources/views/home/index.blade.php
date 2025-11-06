@@ -22,19 +22,12 @@
 />
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
-</head>
 
+<!-- Include jQuery and Slick Carousel (ensure these are loaded) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
 
-
-<body>
-
-
-
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
   @include('master.header')
   <style>
     /* =============================================================
@@ -45,6 +38,7 @@
       display: flex;
       flex-direction: column;
       background: linear-gradient(#B1402A, #B1402A, #161616, #161616, #161616, #161616, #B1402A);
+      
       overflow: hidden;
       position: relative;
       color: #fff;
@@ -477,332 +471,10 @@
           z-index: 4;
         }
     }
-  </style>
-</head>
 
-<body>
-  <!-- ==================== HERO SECTION ==================== -->
-  <div class="hero-section text-white position-relative">
-    @include('master.home_navbar')
-    <img src="{{ asset('images/header-line.png') }}" alt="Header Line" class="header-line">
-
-    <div class="container-fluid h-100">
-      <div class="row h-100 align-items-center">
-
-        <!-- Left Column: Model Image -->
-        <div class="col-lg-5 text-center position-relative">
-          <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}"
-               alt="Elegant Model"
-               class="img-fluid hero-img"
-               loading="lazy">
-        </div>
-
-        <!-- Right Column: Content -->
-        <div class="col-lg-7 hero-content">
-          <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
-            <div class="d-flex flex-column align-items-start  p-3">
-              <div class="d-flex align-items-center">
-                <h1 class="display-3 elegant-text font mb-0">{{ __('changed_lang.elegant') }}</h1>
-                <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
-                  <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star">
-                </div>
-              </div>
-              <h1 class="display-3 elegant-text font mt-2 mb-0">{{ __('changed_lang.and') }}</h1>
-              <h1 class="display-3 elegant-text font mt-0">{{ __('changed_lang.luxury') }}</h1>
-            </div>
-          </div>
-
-          <!-- Button -->
-          <a href="{{ route('home.categories') }}"
-             class="btn btn-outline-light px-4 py-2 text-uppercase hero-btn">
-            {{ __('changed_lang.shop_collection') }}
-          </a>
-
-          <!-- Indicators -->
-          <div class="indicators-wrapper">
-            <div class="d-flex gap-2">
-              <div class="indicator active"></div>
-              <div class="indicator"></div>
-              <div class="indicator"></div>
-              <div class="indicator"></div>
-            </div>
-            <i class="bi bi-arrow-down fs-2 text-white"></i>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</body>
-</html>
-
-
-
-
-<!-- ✅ Navbar with Slick Slider -->
-{{-- <nav class="brand-navbar">
-  <ul class="brand-slider">
-    <li><a href="" class="brand-gucci" style="font-weight: 400 !important;">GUCCI</a></li>
-    <li><a href="" class="brand-louis">LOUIS VUITTON</a></li>
-    <li><a href="" class="brand-chenal">CHENAL</a></li>
-    <li><a href="" class="brand-prada fs-4">PRADA</a></li>
-    <li><a href="" class="brand-fendi">FENDI</a></li>
-    <li><a href="" class="brand-zara fs-2">ZARA</a></li>
-  </ul>
-</nav> --}}
-
-
-
-
-
-<!-- Include jQuery and Slick Carousel (ensure these are loaded) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-
-<!-- Brand Navbar -->
-<nav class="brand-navbar pt-1">
-  <ul class="brand-slider">
-    @foreach ($brands as $brand)
-      <li class="brand">
-        <a href="{{ url('category?brand=' . $brand->slug) }}" class="text-decoration-none text-light">
-          {{ $brand->name }}
-        </a>
-      </li>
-    @endforeach
-  </ul>
-</nav>
-
-
-
-
-
-
-
-
-  <!-- Collections -->
-  <div class="collections container-fluid">
-    <div class="d-flex align-items-center justify-content-center">
-
-      <h2 class="text-center fount">{{ __('changed_lang.collections') }}</h2>
-
-    </div>
-    <div class="collection-carousel position-relative">
-      <i class="bi bi-chevron-left carousel-icon left"></i>
-      <div class="cards-div d-flex">
-        @foreach ($categories as $category)
-            <a href="{{ route('home.category', $category->id) }}">
-                <div class="collection-item1">
-                    @if($category->image && file_exists(public_path('uploads/categories/' . $category->image)))
-                        <img src="{{ asset('uploads/categories/' . $category->image) }}" alt="{{ $category->category }}" loading="lazy">
-                    @else
-                        <img src="{{ asset('images/default.jpg') }}" alt="No Image" loading="lazy">
-                    @endif
-                </div>
-                <p>{{ is_array($category->category) ? ($category->category[app()->getLocale()] ?? $category->category['en'] ?? '') : $category->category }}</p>
-            </a>
-        @endforeach
-      </div>
-      <i class="bi bi-chevron-right carousel-icon right"></i>
-    </div>
-  </div>
-<!-- Banner Section -->
-<section class="banner midil">
-  <img src="{{ asset('images/8239682a3ee23f2fae74500e9b2297e02b9f949f.jpg') }}"
-       alt="Luxury Perfumes" loading="lazy">
-  <div class="banner-content text-center text-white">
-    <div>
-      <h1 class="font text-start"><span class="line1">{{ __('changed_lang.luxury') }}</span> <span class="line2">{{ __('changed_lang.perfumes') }}</span></h1>
-    </div>
-    <p class="fount text-start">{{ __('changed_lang.feel_the_luxury_with_our_perfumes_collection') }}</p>
-    <a href="{{ route('home.categories') }}"><button class="shop-btn">{{ __('changed_lang.shop_now') }}</button></a>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-  <!-- New Arrivals -->
-  <section class="new-arrival">
-    <div class="collections container-fluid">
-      <div class="d-flex align-items-center justify-content-center p-3">
-        {{-- <i class="bi bi-chevron-left"></i> --}}
-        <h2 class="m-0 text-center fount">{{ __('changed_lang.new_arrivals') }}</h2>
-        {{-- <i class="bi bi-chevron-right"></i> --}}
-      </div>
-      <div class="collection-carousel position-relative">
-        <i class="bi bi-chevron-left carousel-icon left"></i>
-        <div class="cards-div d-flex">
-          @foreach ($categories as $category)
-            <a href="{{ route('home.category', $category->id) }}">
-                <div class="collection-item1">
-                    @if($category->image && file_exists(public_path('uploads/categories/' . $category->image)))
-                        <img src="{{ asset('uploads/categories/' . $category->image) }}" alt="{{ $category->category }}" loading="lazy">
-                    @else
-                        <img src="{{ asset('images/default.jpg') }}" alt="No Image" loading="lazy">
-                    @endif
-                </div>
-                <p>{{ is_array($category->category) ? ($category->category[app()->getLocale()] ?? $category->category['en'] ?? '') : $category->category }}</p>
-            </a>
-          @endforeach
-        </div>
-        <i class="bi bi-chevron-right carousel-icon right"></i>
-      </div>
-      <div class="text-center mt-3">
-        <a href="{{ route('home.categories')}}"><button class="view-all-btn">{{ __('changed_lang.view_all') }}</button></a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Customer Reviews -->
-  <section class="customer-reviews">
-    <div class="container">
-      <h2 class="fount">{{ __('changed_lang.customer_reviews') }}</h2>
-      <div class="row">
-        @forelse($customerReviews as $review)
-          @php
-              $decodedName = json_decode($review->user_name, true);
-              $userName = is_array($decodedName)
-                  ? ($decodedName[app()->getLocale()] ?? $decodedName['en'] ?? '')
-                  : $review->user_name;
-
-              // Profile Image Path
-              $imagePath = $review->profile_image
-                  && file_exists(public_path('uploads/user_profile/' . $review->profile_image))
-                  ? asset('uploads/user_profile/' . $review->profile_image)
-                  : asset('images/default-avatar.png'); // fallback avatar
-          @endphp
-          <div class="col-6 text-center">
-            <div class=" review-card">
-              <img
-                src="{{ $imagePath }}"
-                alt="{{ $userName }}"
-                class="customer-img"
-                loading="lazy"
-              />
-            </div>
-            <div class="stars" style="color:#ffc107;">
-              {!! str_repeat('★', $review->rating) . str_repeat('☆', 5 - $review->rating) !!}
-            </div>
-            <p>{{ $review->review }}</p>
-          </div>
-          @empty
-            <div class="col-12 text-center">
-                <p>{{ __('changed_lang.no_reviews_yet') }}</p>
-            </div>
-        @endforelse
-      </div>
-    </div>
-  </section>
-<!-- Black Bar -->
-<section class="black-bar py-2">
-  <div class="container-fluid">
-    <div class="row text-center align-items-center justify-content-center">
-      <div class="col-4">
-        <i class="bi bi-arrow-counterclockwise icon" aria-label="Return"></i>
-        <h2 class="small-heading fount">{{ __('changed_lang.return_exchange') }}</h2>
-        <p class="small-text">{{ __('changed_lang.return_policy_text') }}</p>
-      </div>
-      <div class="col-4">
-        <i class="bi bi-gift icon" aria-label="Gift Cards"></i>
-        <h2 class="small-heading fount">{{ __('changed_lang.receive_gift_cards') }}</h2>
-        <p class="small-text">{{ __('changed_lang.receive_gift_cards_text') }}</p>
-      </div>
-      <div class="col-4">
-        <i class="bi bi-headset icon" aria-label="Support"></i>
-        <h2 class="small-heading fount">{{ __('changed_lang.online_support') }}</h2>
-        <p class="small-text">{{ __('changed_lang.online_support_text') }}</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.black-bar {
-  background-color: #000;
-  color: #fff;
-  text-align: center;
-}
-
-.black-bar .icon {
-  font-size: 28px;
-  color: gold;
-  margin-bottom: 5px;
-}
-
-.black-bar h2.small-heading {
-  font-size: 14px;
-  margin-bottom: 2px;
-}
-
-.black-bar p.small-text {
-  font-size: 11px;
-  color: #ccc;
-  margin-bottom: 0;
-}
-
-/* ✅ Responsive tweaks */
-@media (max-width: 768px) {
-  .black-bar .row {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-around;
-  }
-
-  .black-bar .col-4 {
-    flex: 0 0 33.33%;
-    max-width: 33.33%;
-    padding: 5px;
-  }
-
-  .black-bar h2.small-heading {
-    font-size: 12px;
-  }
-
-  .black-bar p.small-text {
-    font-size: 10px;
-  }
-
-  .black-bar .icon {
-    font-size: 22px;
-  }
-}
-</style>
-
-
-
-<!-- Testimonials -->
-<section class="testimonials">
-  <div class="container-fluid">
-    <h2 class="fs-1 text-center fount mt-5">OUR TEAM</h2>
-    <div class="row g-0 mt-4 shadowed-testimonial">
-      <div class="col-md-6 col-12 testimonial-image">
-        <img id="testimonial-img" src="{{ asset('images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg') }}" alt="Testimonial Image" class="img-fluid" loading="lazy">
-      </div>
-      <div class="col-md-6 col-12 testimonial-content">
-        <h2 class="mb-5 fount">{{ __('changed_lang.customer_experiences') }}</h2>
-        <div style="width: 60%;">
-          <p id="testimonial-text">"{{ __('changed_lang.loading_testimonials') }}"</p>
-        </div>
-        <div class="indicators d-flex gap-2 mt-3" id="testimonial-dots">
-          @for ($i = 0; $i < $testimonials->count(); $i++)
-            <div class="indicator {{ $i === 0 ? 'active' : '' }}"
-              style="width:12px;height:12px;border-radius:50%;background-color: {{ $i === 0 ? 'white' : '#ccc' }};cursor:pointer;">
-            </div>
-          @endfor
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
+  
   .testimonials {
-    background-color: #ffe6f0;
+    background-color: #FDFBD4 !important;
   }
 
   .shadowed-testimonial {
@@ -894,10 +566,295 @@
       font-size: 14px;
     }
   }
-</style>
 
 
+.black-bar {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+}
 
+.black-bar .icon {
+  font-size: 28px;
+  color: gold;
+  margin-bottom: 5px;
+}
+
+.black-bar h2.small-heading {
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.black-bar p.small-text {
+  font-size: 11px;
+  color: #ccc;
+  margin-bottom: 0;
+}
+
+/* ✅ Responsive tweaks */
+@media (max-width: 768px) {
+  .black-bar .row {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+  }
+
+  .black-bar .col-4 {
+    flex: 0 0 33.33%;
+    max-width: 33.33%;
+    padding: 5px;
+  }
+
+  .black-bar h2.small-heading {
+    font-size: 12px;
+  }
+
+  .black-bar p.small-text {
+    font-size: 10px;
+  }
+
+  .black-bar .icon {
+    font-size: 22px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- ==================== HERO SECTION ==================== -->
+  <div class="hero-section text-white position-relative">
+    @include('master.home_navbar')
+    <img src="{{ asset('images/header-line.png') }}" alt="Header Line" class="header-line">
+
+    <div class="container-fluid h-100">
+      <div class="row h-100 align-items-center">
+
+        <!-- Left Column: Model Image -->
+        <div class="col-lg-5 text-center position-relative">
+          <img src="{{ asset('images/d133edc0b899ad4063080f69bfacbd39d709c147.jpg') }}"
+               alt="Elegant Model"
+               class="img-fluid hero-img"
+               loading="lazy">
+        </div>
+
+        <!-- Right Column: Content -->
+        <div class="col-lg-7 hero-content">
+          <div class="d-flex align-items-center justify-content-center justify-content-lg-start">
+            <div class="d-flex flex-column align-items-start  p-3">
+              <div class="d-flex align-items-center">
+                <h1 class="display-3 elegant-text font mb-0">{{ __('changed_lang.elegant') }}</h1>
+                <div class="circle-bg d-flex align-items-center justify-content-center ms-3">
+                  <img src="{{ asset('images/header-star.png') }}" alt="Star" class="header-star">
+                </div>
+              </div>
+              <h1 class="display-3 elegant-text font mt-2 mb-0">{{ __('changed_lang.and') }}</h1>
+              <h1 class="display-3 elegant-text font mt-0">{{ __('changed_lang.luxury') }}</h1>
+            </div>
+          </div>
+
+          <!-- Button -->
+          <a href="{{ route('home.categories') }}"
+             class="btn btn-outline-light px-4 py-2 text-uppercase hero-btn">
+            {{ __('changed_lang.shop_collection') }}
+          </a>
+
+          <!-- Indicators -->
+          <div class="indicators-wrapper">
+            <div class="d-flex gap-2">
+              <div class="indicator active"></div>
+              <div class="indicator"></div>
+              <div class="indicator"></div>
+              <div class="indicator"></div>
+            </div>
+            <i class="bi bi-arrow-down fs-2 text-white"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- ✅ Navbar with Slick Slider -->
+{{-- <nav class="brand-navbar">
+  <ul class="brand-slider">
+    <li><a href="" class="brand-gucci" style="font-weight: 400 !important;">GUCCI</a></li>
+    <li><a href="" class="brand-louis">LOUIS VUITTON</a></li>
+    <li><a href="" class="brand-chenal">CHENAL</a></li>
+    <li><a href="" class="brand-prada fs-4">PRADA</a></li>
+    <li><a href="" class="brand-fendi">FENDI</a></li>
+    <li><a href="" class="brand-zara fs-2">ZARA</a></li>
+  </ul>
+</nav> --}}
+
+<!-- Brand Navbar -->
+<nav class="brand-navbar pt-1">
+  <ul class="brand-slider">
+    @foreach ($brands as $brand)
+      <li class="brand">
+        <a href="{{ url('category?brand=' . $brand->slug) }}" class="text-decoration-none text-light">
+          {{ $brand->name }}
+        </a>
+      </li>
+    @endforeach
+  </ul>
+</nav>
+
+  <!-- Collections -->
+  <div class="collections container-fluid">
+    <div class="d-flex align-items-center justify-content-center">
+
+      <h2 class="text-center fount">{{ __('changed_lang.collections') }}</h2>
+
+    </div>
+    <div class="collection-carousel position-relative">
+      <i class="bi bi-chevron-left carousel-icon left"></i>
+      <div class="cards-div d-flex">
+        @foreach ($categories as $category)
+            <a href="{{ route('home.category', $category->id) }}">
+                <div class="collection-item1">
+                    @if($category->image && file_exists(public_path('uploads/categories/' . $category->image)))
+                        <img src="{{ asset('uploads/categories/' . $category->image) }}" alt="{{ $category->category }}" loading="lazy">
+                    @else
+                        <img src="{{ asset('images/default.jpg') }}" alt="No Image" loading="lazy">
+                    @endif
+                </div>
+                <p>{{ is_array($category->category) ? ($category->category[app()->getLocale()] ?? $category->category['en'] ?? '') : $category->category }}</p>
+            </a>
+        @endforeach
+      </div>
+      <i class="bi bi-chevron-right carousel-icon right"></i>
+    </div>
+  </div>
+<!-- Banner Section -->
+<section class="banner midil">
+  <img src="{{ asset('images/8239682a3ee23f2fae74500e9b2297e02b9f949f.jpg') }}"
+       alt="Luxury Perfumes" loading="lazy">
+  <div class="banner-content text-center text-white">
+    <div>
+      <h1 class="font text-start"><span class="line1">{{ __('changed_lang.luxury') }}</span> <span class="line2">{{ __('changed_lang.perfumes') }}</span></h1>
+    </div>
+    <p class="fount text-start">{{ __('changed_lang.feel_the_luxury_with_our_perfumes_collection') }}</p>
+    <a href="{{ route('home.categories') }}"><button class="shop-btn">{{ __('changed_lang.shop_now') }}</button></a>
+  </div>
+</section>
+  <!-- New Arrivals -->
+  <section class="new-arrival">
+    <div class="collections container-fluid">
+      <div class="d-flex align-items-center justify-content-center p-3">
+        {{-- <i class="bi bi-chevron-left"></i> --}}
+        <h2 class="m-0 text-center fount">{{ __('changed_lang.new_arrivals') }}</h2>
+        {{-- <i class="bi bi-chevron-right"></i> --}}
+      </div>
+      <div class="collection-carousel position-relative">
+        <i class="bi bi-chevron-left carousel-icon left"></i>
+        <div class="cards-div d-flex">
+          @foreach ($categories as $category)
+            <a href="{{ route('home.category', $category->id) }}">
+                <div class="collection-item1">
+                    @if($category->image && file_exists(public_path('uploads/categories/' . $category->image)))
+                        <img src="{{ asset('uploads/categories/' . $category->image) }}" alt="{{ $category->category }}" loading="lazy">
+                    @else
+                        <img src="{{ asset('images/default.jpg') }}" alt="No Image" loading="lazy">
+                    @endif
+                </div>
+                <p>{{ is_array($category->category) ? ($category->category[app()->getLocale()] ?? $category->category['en'] ?? '') : $category->category }}</p>
+            </a>
+          @endforeach
+        </div>
+        <i class="bi bi-chevron-right carousel-icon right"></i>
+      </div>
+      <div class="text-center mt-3">
+        <a href="{{ route('home.categories')}}"><button class="view-all-btn">{{ __('changed_lang.view_all') }}</button></a>
+      </div>
+    </div>
+  </section>
+  <!-- Customer Reviews -->
+  <section class="customer-reviews">
+    <div class="container">
+      <h2 class="fount">{{ __('changed_lang.customer_reviews') }}</h2>
+      <div class="row">
+        @forelse($customerReviews as $review)
+          @php
+              $decodedName = json_decode($review->user_name, true);
+              $userName = is_array($decodedName)
+                  ? ($decodedName[app()->getLocale()] ?? $decodedName['en'] ?? '')
+                  : $review->user_name;
+
+              // Profile Image Path
+              $imagePath = $review->profile_image
+                  && file_exists(public_path('uploads/user_profile/' . $review->profile_image))
+                  ? asset('uploads/user_profile/' . $review->profile_image)
+                  : asset('images/default-avatar.png'); // fallback avatar
+          @endphp
+          <div class="col-6 text-center">
+            <div class=" review-card">
+              <img
+                src="{{ $imagePath }}"
+                alt="{{ $userName }}"
+                class="customer-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="stars" style="color:#ffc107;">
+              {!! str_repeat('★', $review->rating) . str_repeat('☆', 5 - $review->rating) !!}
+            </div>
+            <p>{{ $review->review }}</p>
+          </div>
+          @empty
+            <div class="col-12 text-center">
+                <p>{{ __('changed_lang.no_reviews_yet') }}</p>
+            </div>
+        @endforelse
+      </div>
+    </div>
+  </section>
+<!-- Black Bar -->
+<section class="black-bar py-2">
+  <div class="container-fluid">
+    <div class="row text-center align-items-center justify-content-center">
+      <div class="col-4">
+        <i class="bi bi-arrow-counterclockwise icon" aria-label="Return"></i>
+        <h2 class="small-heading fount">{{ __('changed_lang.return_exchange') }}</h2>
+        <p class="small-text">{{ __('changed_lang.return_policy_text') }}</p>
+      </div>
+      <div class="col-4">
+        <i class="bi bi-gift icon" aria-label="Gift Cards"></i>
+        <h2 class="small-heading fount">{{ __('changed_lang.receive_gift_cards') }}</h2>
+        <p class="small-text">{{ __('changed_lang.receive_gift_cards_text') }}</p>
+      </div>
+      <div class="col-4">
+        <i class="bi bi-headset icon" aria-label="Support"></i>
+        <h2 class="small-heading fount">{{ __('changed_lang.online_support') }}</h2>
+        <p class="small-text">{{ __('changed_lang.online_support_text') }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="container-fluid">
+    <h2 class="fs-1 text-center fount mt-5">OUR TEAM</h2>
+    <div class="row g-0 mt-4 shadowed-testimonial">
+      <div class="col-md-6 col-12 testimonial-image">
+        <img id="testimonial-img" src="{{ asset('images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg') }}" alt="Testimonial Image" class="img-fluid" loading="lazy">
+      </div>
+      <div class="col-md-6 col-12 testimonial-content">
+        <h2 class="mb-5 fount">{{ __('changed_lang.customer_experiences') }}</h2>
+        <div style="width: 60%;">
+          <p id="testimonial-text">"{{ __('changed_lang.loading_testimonials') }}"</p>
+        </div>
+        <div class="indicators d-flex gap-2 mt-3" id="testimonial-dots">
+          @for ($i = 0; $i < $testimonials->count(); $i++)
+            <div class="indicator {{ $i === 0 ? 'active' : '' }}"
+              style="width:12px;height:12px;border-radius:50%;background-color: {{ $i === 0 ? 'white' : '#ccc' }};cursor:pointer;">
+            </div>
+          @endfor
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Second Last Section -->
 <section class="second-last mt-4">
@@ -919,14 +876,6 @@
     </a>
   </div>
 </section>
-
-
-
-
-
-
-
-
 
     <!-- Last Section -->
     <section class="last-section">
@@ -961,7 +910,7 @@
     </section>
 
 <!-- Newsletter Section -->
-<section class="litel py-4" style="background-color: #ffe6f0;">
+<section class="litel py-4" style=" background-color: #FDFBD4 !important;">
   <div class="container">
     <div class="row justify-content-center align-items-center  text-center text-md-start"
       style="border-radius: 15px; padding: 30px; background-color: #1C1E21">
