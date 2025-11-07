@@ -8,15 +8,18 @@
    .navbar{
     background: #010101;
   }
-.dropdown-menu {
-    background-color: black !important;
-    border: none !important;
+  .dropdown-menu {
+    background-color: #010101 !important;
 }
 
+.dropdown-menu .dropdown-item {
+    color: #fff !important;
+}
 
-
-
-
+.dropdown-menu .dropdown-item:hover {
+    background-color: transparent !important;
+    color: #fff !important;
+}
 
 
   /* Large screen font size */
@@ -87,9 +90,9 @@
         <a class="nav-link dropdown-toggle text-white p-0" href="#" id="languageDropdownMobile" data-bs-toggle="dropdown">
           <i class="bi bi-translate fs-5"></i>
         </a>
-        <ul class="dropdown-menu dropdown-menu-end bg-black text-white" aria-labelledby="languageDropdownMobile">
-          <li><a class="dropdown-item" href="{{ route('lang.switch', 'en') }}">English</a></li>
-          <li><a class="dropdown-item" href="{{ route('lang.switch', 'ar') }}">العربية</a></li>
+        <ul class="dropdown-menu dropdown-menu-end text-white" aria-labelledby="languageDropdownMobile">
+          <li><a class="dropdown-item text-white" href="{{ route('lang.switch', 'en') }}">English</a></li>
+          <li><a class="dropdown-item text-white" href="{{ route('lang.switch', 'ar') }}">العربية</a></li>
         </ul>
       </div>
     </div>

@@ -464,6 +464,14 @@
   transform: translateY(-1px);
 }
 
+.latest {
+  background:red !important;
+
+}
+
+
+
+
 </style>
 </head>
 <body>
@@ -632,7 +640,7 @@
                 <hr>
                 <h6 class="fount">{{ __('changed_lang.sort_by') }}</h6>
                 <select class="form-select mt-2" id="sortSelect">
-                    <option value="latest">{{ __('changed_lang.latest') }}</option>
+                    <option  value="latest">{{ __('changed_lang.latest') }}</option>
                     <option value="oldest">{{ __('changed_lang.oldest') }}</option>
                     <option value="top">{{ __('changed_lang.top_rated') }}</option>
                 </select>
