@@ -343,8 +343,17 @@
 
     @media (max-width: 768px) {
       .banner.midil {
-        height: 400px;
+        height: 370px !important; 
+        position: relative;
+       width: 100%;
+      overflow: hidden;
       }
+
+      .banner.midil img {
+      width: 100%;
+      height: 100%; 
+      object-fit: cover;
+    }
 
       .banner.midil .banner-content {
         left: 5%;
@@ -363,6 +372,7 @@
       .banner.midil .banner-content button {
         font-size: 14px;
         padding: 10px 20px;
+       
       }
     }
 
@@ -898,7 +908,7 @@
 --------------------------------*/
 @media (max-width: 767px) {
   .second-last {
-    height: 400px;
+    height: 400px !important;
   }
 
   .second-last-img {

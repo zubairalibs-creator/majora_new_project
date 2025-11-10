@@ -1,4 +1,7 @@
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
+</head>
 
 <style>
   /* ========================================
@@ -122,7 +125,7 @@
 /* ========================================
    Tablet & Mobile (max-width: 768px)
 ======================================== */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 576px) and (min-width: 360px) {
   .navbar {
     width: 100%;
     padding: 0;
@@ -130,7 +133,7 @@
   }
   .nav-link {
     margin-top: 10px;
-    font-size: 11px;
+    font-size: 8px;
     font-weight: 190;
     
   }

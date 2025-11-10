@@ -3,6 +3,8 @@
 <html lang="en">
 
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 @include('master.home_header')
  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -268,7 +270,7 @@
 @media (min-width: 993px) {
 
    .hero-section {
-      height: 130vh;
+      height: 130vh !important;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -372,6 +374,116 @@
     .bi-arrow-down:hover {
       transform: translateY(6px);
     }
+}
+
+@media (min-width: 768px){
+  
+   .hero-section {
+      height: 100vh !important;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+    }
+
+    .header-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      z-index: 1;
+      opacity: 0.8;
+    }
+
+    .hero-img {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: 80%;
+      object-fit: cover;
+      margin-top: 57px;
+      transform: scaleX(-1);
+      border-top-left-radius: 60%;
+      left: -15%;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      height: 100%;
+      padding-left: 4rem;
+      position: relative;
+      z-index: 3;
+      left: -10%;
+      font-weight: 400;
+    }
+
+    .hero-content h1 {
+      font-size: 120px !important;
+      line-height: 1;
+    }
+
+    .elegant-text {
+      letter-spacing: 4px;
+    }
+
+    .header-star {
+      width: 60px;
+      position: relative;
+      top: -45px;
+      z-index: 4;
+    }
+
+    .hero-btn {
+      margin-top: 10%;
+      background-color: #fff;
+      color: #000;
+      border-radius: 0 10px 0 10px !important;
+      border: 1px solid #fff;
+      transition: 0.3s ease;
+    }
+
+    .hero-btn:hover {
+      background-color: transparent;
+      color: #fff;
+    }
+
+    .indicators-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 80%;
+      margin-top: 3rem;
+      position: relative;
+      left: 18%;
+    }
+
+    .indicator {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #fff;
+      transition: 0.3s;
+      opacity: 0.6;
+    }
+
+    .indicator.active {
+      background-color: #fff;
+      opacity: 1;
+    }
+
+    .bi-arrow-down {
+      transition: transform 0.4s ease;
+      cursor: pointer;
+    }
+
+    .bi-arrow-down:hover {
+      transform: translateY(6px);
+    }
+
 }
 
 
