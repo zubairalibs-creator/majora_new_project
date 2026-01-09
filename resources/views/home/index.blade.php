@@ -379,7 +379,7 @@
 @media (min-width: 768px){
   
    .hero-section {
-      height: 100vh !important;
+      height: 130vh !important;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -400,8 +400,8 @@
     .hero-img {
       position: relative;
       z-index: 2;
-      height: 100%;
-      width: 80%;
+      height: 110vh !important;
+      width: 60% !important;
       object-fit: cover;
       margin-top: 57px;
       transform: scaleX(-1);
